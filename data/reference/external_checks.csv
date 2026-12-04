@@ -1,0 +1,8 @@
+check_id,name,country,lat,lon,check_type,value_t_yr,year,source,caveats
+motagua_toc_claim,Rio Motagua (mouth),GTM,15.725,-88.230,claim_upper,20000,,The Ocean Cleanup public communications ("up to" ~20000 t/yr),Method unpublished; "up to" figure - treat as an upper claim not a measurement. Total waste vs plastic unclear
+motagua_int006,Las Vacas (Interceptor 006),GTM,,,interceptor_lower_bound,,,The Ocean Cleanup - TODO obtain catch series,Las Vacas is an inland tributary (Guatemala City) - not an outfall. Catch is total waste incl. organics: loose bound on plastic
+motagua_int021,El Quetzalito (Interceptor 021),GTM,15.725,-88.230,interceptor_lower_bound,,,The Ocean Cleanup - TODO obtain catch series,Catch is total waste incl. organics: loose bound on plastic
+klang,Klang River,MYS,3.00,101.37,literature_estimate,4234,2025,DEV_NOTES 2026-06-30 literature scan - primary source TODO confirm,Convertibility to annual plastic mass not yet verified
+kingston,Kingston gullies (Interceptors),JAM,17.97,-76.79,interceptor_lower_bound,,,The Ocean Cleanup - TODO obtain catch series,Urban gullies; catch is total waste incl. organics
+ozama,Rio Ozama (Interceptor),DOM,18.47,-69.88,interceptor_lower_bound,,,The Ocean Cleanup - TODO obtain catch series,Catch is total waste incl. organics
+pasig_sink,Pasig River,PHL,14.596,120.957,qualitative,,2020,van Emmerik et al. 2020,Meijer strongly overestimates; river mouths act as temporary sinks - expect large positive model residual

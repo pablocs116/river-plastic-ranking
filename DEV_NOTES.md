@@ -346,3 +346,42 @@ Kuantan (1 month) is the largest LOO residual (−1.67 dex; obs 12 t/yr vs E ~4,
 excluding it lifts R² 0.62 → 0.68 — treat as exclude-by-default with sensitivity.
 Motagua is 7 months annualised (+1.07 dex residual, under-predicted) — consistent with
 missing the rainy-season peak *and* the landfill hypothesis (Phase 4.1).
+
+## V2 Phase 2 — Evaluation framework (2026-12-04)
+
+`src/eval/cv.py` (models: raw, log-log [+dNL], Huber, country random intercept,
+Japan-as-one-group weights, n_months weights; schemes: in-sample, LOO, leave-one-
+country-out = LOCO; cluster bootstrap by country). Driver: `scripts/v2_phase2_evaluation.py`
+→ `results/v2/phase2_{cv_table,bootstrap_coefs,external_checks}.csv`. Data: the 64
+location-matched observations (`src/v2/obs_dataset.py`). Predictors: `E_raw` (Meijer),
+`E_plastic_only` (× WaW 3.0 plastic ratio), `E_corrected` (nb08: + endorheic + HI fix).
+
+**LOCO is the headline metric** (does the model transfer to an unseen country?).
+
+| Model (n=64) | LOCO RMSE | LOO RMSE | LOCO ρ | LOCO calib. slope |
+|---|---|---|---|---|
+| raw Meijer (baseline a) | 0.634 | 0.634 | 0.696 | 0.64 |
+| log-log on E_raw (baseline b) | 0.537 | 0.521 | 0.664 | 0.89 |
+| log-log + dNL on E_corrected (baseline c, v1 model) | 0.569 | 0.526 | 0.666 | 0.90 |
+| **log-log on E_plastic_only** | **0.521** | 0.513 | 0.684 | 0.93 |
+| log-log on E_corrected | 0.548 | 0.502 | 0.679 | 0.95 |
+| Huber / mixed / Japan-one-group (best predictor each) | 0.541 / 0.566 / 0.552 | | | |
+
+Without Kuantan the same ordering holds; best = log-log on `E_plastic_only`, LOCO 0.473.
+
+**Findings / decisions**
+- **New baseline to beat in Phase 4: log-log on `E_plastic_only`** (LOCO RMSE 0.521
+  all / 0.473 no-Kuantan). WaW 3.0 plastic correction helps out of sample (0.537 → 0.521).
+- nb08's extra fixes (endorheic + HI 50→3 %) win LOO but lose LOCO (0.548): they fit
+  within-country but don't transfer. Consistent with the Phase 1 HI-fix concern → 3.1.
+- dNL makes every model worse under both LOO and LOCO. Dropped.
+- Robust (Huber), mixed-model and Japan-down-weighted variants do not beat OLS out of
+  sample; mixed-model LOCO calibration slope > 1 (over-shrunk).
+- Cluster bootstrap (countries resampled), log-log on E_raw: slope 0.64 [0.44, 0.98],
+  P(slope<1) = 0.98; with Japan as one group 0.73 [0.51, 1.09], P = 0.94. The
+  overestimation signal survives but its CI touches 1 once Japan is down-weighted.
+- External checks (`data/reference/external_checks.csv`, never fitted): Motagua TOC
+  "up to 20,000 t/yr" vs raw Meijer 232 and calibrated ~94–110 t/yr → **+2.3 dex**
+  gap. Klang 4,234 t/yr vs calibrated ~1,200–2,100 (+0.3–0.5 dex) vs raw Meijer
+  12,816 (−0.48). Interceptor catch values are **TODO** (need TOC data) — left blank,
+  not guessed.

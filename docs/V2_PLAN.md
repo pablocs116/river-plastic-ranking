@@ -50,19 +50,19 @@ Work top to bottom: each phase depends on the one before it. Tick boxes as you g
 
 ## Phase 2 — Evaluation framework (before adding anything)
 
-- [ ] **2.1** `src/eval/cv.py`:
+- [x] **2.1** `src/eval/cv.py`:
   - Leave-one-out and **grouped k-fold by country**. Japan has 37/64 points and dominates, so grouped CV is the honest metric.
   - Metrics: log₁₀ RMSE, R², Spearman ρ, slope.
-- [ ] **2.2** Baselines to beat:
+- [x] **2.2** Baselines to beat:
   - (a) raw Meijer;
   - (b) log-log calibration;
   - (c) log-log + corrected-match nightlight.
-- [ ] **2.3** Robustness variants:
+- [x] **2.3** Robustness variants:
   - Huber/robust regression;
   - country random intercept (mixed model);
   - Japan down-weighted to one effective group;
   - bootstrap CIs on coefficients.
-- [ ] **2.4** External checks (not used in fitting). Store them in `data/reference/external_checks.csv` with source, date and caveats:
+- [~] **2.4** External checks (framework + Motagua/Klang done; interceptor catch values TODO) (not used in fitting). Store them in `data/reference/external_checks.csv` with source, date and caveats:
   - **Rio Motagua:** TOC claims "up to" ~20,000 t/yr (method unpublished). The model gives ~232 t/yr at the mouth.
   - **Interceptor catches as lower bounds:** 006 Las Vacas and 021 El Quetzalito (Guatemala), Klang (MY), Kingston (JM), Ozama (DO). Catch is *total waste including organics*, so it is only a loose bound on plastic.
   - **Pasig (Manila):** strongly overestimated; river mouths act as temporary sinks (van Emmerik et al. 2020).
@@ -73,7 +73,7 @@ Work top to bottom: each phase depends on the one before it. Tick boxes as you g
 ## Phase 3 — Data quality improvements
 
 - [ ] **3.1** Replace the hard-coded `high_income` list in notebook 08 with the World Bank income classification (by ISO3, in a versioned CSV).
-- [ ] **3.2** Country assignment: use Natural Earth **10m** (not 110m) or GADM. Re-check the 1,944 outfalls that are still unassigned.
+- [~] **3.2** (NE 10m assignment done in `src/v2/geo.py`: 31,817/31,819 outfalls; not yet wired into the ranking) Country assignment: use Natural Earth **10m** (not 110m) or GADM. Re-check the 1,944 outfalls that are still unassigned.
 - [ ] **3.3** WaW 3.0: document year coverage per country. Flag countries whose waste data predates 2018.
 - [ ] **3.4** MERIT coverage: extract the missing tiles so the elevation/slope/upstream-area coverage goes up from ~30–43 %. See `CLAUDE.md` → MERIT pipeline.
 - [ ] **3.5** ERA5-Land: make sure runoff forcing covers 2015–2025 and is aggregated *upstream*, not only at the outfall pixel.
