@@ -1,0 +1,43 @@
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/v2_phase3_data_quality.py:79: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  t[c] = t[c].fillna(False).astype(bool)
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/v2_phase3_data_quality.py:79: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  t[c] = t[c].fillna(False).astype(bool)
+=== 3.1 income adjustment ===
+mismanaged_pct == 50 placeholder: 4,045 outfalls; WB-HIC among them: 2,283 (v1 list: 2,147)
+observations in WB-HIC countries: 49/64 (DEU, ESP, FRA, ITA, JPN, NLD, USA)
+fitted HIC offset (all data): -0.662 dex (= x0.22; v1 imposed x0.06 = -1.22 dex)
+                                      rmse_loco  rmse_loo  rmse_country_mean_loco  rmse_country_mean_loo  spearman_loco  spearman_loo
+dataset    model      predictor                                                                                                      
+all        loglog     E_hi_v1list         0.548     0.502                   0.681                  0.673          0.679         0.685
+                      E_hi_wb             0.548     0.502                   0.681                  0.673          0.679         0.685
+                      E_plastic_only      0.521     0.513                   0.689                  0.685          0.684         0.683
+           loglog+hic E_plastic_only      0.554     0.500                   0.663                  0.643          0.617         0.673
+no_kuantan loglog     E_hi_v1list         0.525     0.457                   0.602                  0.594          0.732         0.738
+                      E_hi_wb             0.525     0.457                   0.602                  0.594          0.732         0.738
+                      E_plastic_only      0.473     0.465                   0.608                  0.603          0.741         0.737
+           loglog+hic E_plastic_only      0.502     0.443                   0.592                  0.568          0.695         0.731 
+
+=== 3.3 WaW 3.0 year coverage ===
+WaW countries: 217; MSW year reported: 201; pre-2018: 29; plastic % reported: 174
+Meijer emission share in countries with pre-2018 MSW data: 10.9%
+Meijer emission share in countries without reported plastic % (filled 12 %): 2.1%
+Meijer emission share in countries absent from WaW: 0.0%
+MSW year distribution: {Interval(1989.999, 2010.0, closed='right'): 1, Interval(2010.0, 2014.0, closed='right'): 12, Interval(2014.0, 2018.0, closed='right'): 23, Interval(2018.0, 2020.0, closed='right'): 35, Interval(2020.0, 2025.0, closed='right'): 130}
+
+Top-15 emitting countries:
+iso3     country  msw_year  pre_2018  plastic_pct_reported  meijer_share
+ PHL Philippines    2020.0     False                  True         0.354
+ IND       India    2021.0     False                  True         0.126
+ MYS    Malaysia    2012.0      True                  True         0.072
+ CHN       China    2022.0     False                  True         0.070
+ IDN   Indonesia    2023.0     False                  True         0.055
+ MMR     Myanmar    2019.0     False                  True         0.039
+ BRA      Brazil    2022.0     False                  True         0.038
+ VNM    Viet Nam    2015.0      True                  True         0.028
+ BGD  Bangladesh    2021.0     False                  True         0.024
+ THA    Thailand    2023.0     False                  True         0.021
+ NGA     Nigeria    2021.0     False                  True         0.019
+ TUR     Türkiye    2022.0     False                  True         0.014
+ CMR    Cameroon    2022.0     False                  True         0.010
+ LKA   Sri Lanka    2021.0     False                  True         0.010
+ HTI       Haiti    2021.0     False                  True         0.007

@@ -1,0 +1,221 @@
+iso3,country,msw_year,plastic_pct_reported,pre_2018,meijer_share,in_waw
+PHL,Philippines,2020.0,True,False,0.3542502508752547,True
+IND,India,2021.0,True,False,0.12572453770660874,True
+MYS,Malaysia,2012.0,True,True,0.07239838664395438,True
+CHN,China,2022.0,True,False,0.07023846381193817,True
+IDN,Indonesia,2023.0,True,False,0.05488228928134296,True
+MMR,Myanmar,2019.0,True,False,0.038599874564855106,True
+BRA,Brazil,2022.0,True,False,0.03757174446017882,True
+VNM,Viet Nam,2015.0,True,True,0.027952827784201238,True
+BGD,Bangladesh,2021.0,True,False,0.023632130870173625,True
+THA,Thailand,2023.0,True,False,0.021378918299633863,True
+NGA,Nigeria,2021.0,True,False,0.018521566697656425,True
+TUR,Türkiye,2022.0,True,False,0.013949995351024749,True
+CMR,Cameroon,2022.0,True,False,0.010478360644232368,True
+LKA,Sri Lanka,2021.0,True,False,0.009596326436284807,True
+HTI,Haiti,2021.0,True,False,0.006867425333681589,True
+GTM,Guatemala,2021.0,True,False,0.006567479487612127,True
+DOM,Dominican Republic,2021.0,True,False,0.006010938820581441,True
+VEN,"Venezuela, RB",2020.0,True,False,0.005926966754738118,True
+TZA,Tanzania,2021.0,True,False,0.005657039476158514,True
+DZA,Algeria,2020.0,True,False,0.005422924536292098,True
+PAN,Panama,2021.0,True,False,0.0052052646052397795,True
+CIV,Côte d’Ivoire,2021.0,False,False,0.004754183561358304,True
+ZAF,South Africa,2023.0,True,False,0.0042401737912034715,True
+GHA,Ghana,2017.0,False,True,0.004159726812720425,True
+ARG,Argentina,2022.0,True,False,0.004028997234687129,True
+SLE,Sierra Leone,,False,False,0.003598340144869323,True
+TTO,Trinidad and Tobago,2021.0,True,False,0.0035358886696556352,True
+PNG,Papua New Guinea,2019.0,True,False,0.0030315668175782745,True
+EGY,"Egypt, Arab Rep.",2021.0,True,False,0.0024559118095671714,True
+MOZ,Mozambique,2023.0,False,False,0.0024182147035777682,True
+USA,United States,2018.0,True,False,0.0023926609310997876,True
+LBR,Liberia,,False,False,0.002365097666716068,True
+GIN,Guinea,,True,False,0.0023254556662603734,True
+JAM,Jamaica,2021.0,True,False,0.002320577161945635,True
+MEX,Mexico,2021.0,True,False,0.0022668735094777508,True
+HND,Honduras,2021.0,True,False,0.002062705145907057,True
+JPN,Japan,2022.0,True,False,0.0018242069769264704,True
+MAR,Morocco,2021.0,True,False,0.0018166828692899927,True
+SUR,Suriname,2022.0,True,False,0.001597805014472098,True
+ALB,Albania,2021.0,True,False,0.001553466097056305,True
+BEN,Benin,,True,False,0.0013668132888337166,True
+GUY,Guyana,2021.0,True,False,0.0012294555954149152,True
+NIC,Nicaragua,2021.0,False,False,0.00113383884606541,True
+ECU,Ecuador,2022.0,True,False,0.0011273726069883341,True
+URY,Uruguay,2021.0,True,False,0.0009786204487182242,True
+IRN,"Iran, Islamic Rep.",2022.0,True,False,0.0009127986808301602,True
+LBY,Libya,2014.0,True,True,0.0008735375104315546,True
+KHM,Cambodia,2020.0,True,False,0.0008496152318548078,True
+PAK,Pakistan,2022.0,True,False,0.0008491848582734339,True
+MDG,Madagascar,2019.0,True,False,0.0007699463242813321,True
+TLS,Timor-Leste,2021.0,True,False,0.0007084592797728689,True
+GBR,United Kingdom,2021.0,True,False,0.0006940705092856066,True
+UKR,Ukraine,2023.0,True,False,0.0006843746556954067,True
+LBN,Lebanon,2021.0,True,False,0.0006792211410826228,True
+COG,"Congo, Rep.",2012.0,False,True,0.0006694993039815623,True
+TUN,Tunisia,2020.0,True,False,0.0006657226589791097,True
+RUS,Russian Federation,2022.0,True,False,0.0006425282487315377,True
+SLV,El Salvador,2021.0,True,False,0.0005766880968559512,True
+TWN,"Taiwan, China",2023.0,True,False,0.0005160564932635938,True
+AGO,Angola,2014.0,True,True,0.00044781657394829717,True
+LCA,St. Lucia,2022.0,True,False,0.0004462507818776743,True
+GAB,Gabon,2017.0,False,True,0.0004397031836655938,True
+COL,Colombia,2022.0,True,False,0.00042607751566116375,True
+COD,"Congo, Dem. Rep.",2012.0,False,True,0.00041772331243840934,True
+ITA,Italy,2022.0,True,False,0.0004099390317158336,True
+GMB,"Gambia, The",2014.0,False,True,0.00039890150191285043,True
+CRI,Costa Rica,2021.0,True,False,0.00038744424481952655,True
+KOR,"Korea, Rep.",2022.0,True,False,0.00038427811540227855,True
+FJI,Fiji,2021.0,True,False,0.00036254133746917226,True
+BLZ,Belize,2015.0,True,True,0.00032893318856094133,True
+CHL,Chile,2022.0,True,False,0.00031608424154421324,True
+SLB,Solomon Islands,2017.0,True,True,0.00029375075838270165,True
+FRA,France,2022.0,True,False,0.00028234528938183765,True
+HKG,"Hong Kong SAR, China",2022.0,True,False,0.00027447518523919377,True
+NLD,Netherlands,2022.0,True,False,0.00026491677417277533,True
+TGO,Togo,2023.0,True,False,0.0002623834857422554,True
+SGP,Singapore,2023.0,True,False,0.0002596021993678013,True
+PER,Peru,2021.0,True,False,0.00025376329323836713,True
+KEN,Kenya,2021.0,True,False,0.000252779703185489,True
+GNQ,Equatorial Guinea,2016.0,False,True,0.0002491828184711102,True
+YEM,"Yemen, Rep.",2016.0,True,True,0.0002487639828449204,True
+GNB,Guinea-Bissau,,False,False,0.00024019395415342216,True
+CAN,Canada,2018.0,True,False,0.00023528306861268907,True
+HRV,Croatia,2022.0,True,False,0.00022274818718143912,True
+ESP,Spain,2021.0,True,False,0.00021545036541711698,True
+GRC,Greece,2021.0,True,False,0.0001704799619067228,True
+SEN,Senegal,2021.0,True,False,0.0001664654294576373,True
+BRN,Brunei Darussalam,2019.0,True,False,0.00013326229488423068,True
+DEU,Germany,2022.0,True,False,0.0001293649282974426,True
+GRD,Grenada,2022.0,True,False,0.00012878558020141184,True
+VUT,Vanuatu,2019.0,True,False,0.00011751505964924042,True
+MRT,Mauritania,2016.0,False,True,0.00011672250143383167,True
+IRL,Ireland,2021.0,True,False,0.00010684224036502743,True
+SDN,Sudan,2018.0,True,False,0.00010330211996466892,True
+GEO,Georgia,2019.0,True,False,9.037825228418e-05,True
+VCT,St. Vincent and the Grenadines,2022.0,True,False,8.079674642041578e-05,True
+STP,São Tomé and Príncipe,2015.0,True,True,7.624967277594175e-05,True
+PRT,Portugal,2022.0,True,False,7.53401067524162e-05,True
+PRI,Puerto Rico,2007.0,True,True,7.020059037215604e-05,True
+NZL,New Zealand,2022.0,True,False,6.789307090703764e-05,True
+DMA,Dominica,2022.0,False,False,5.256367724678683e-05,True
+ERI,Eritrea,,False,False,4.80427948699264e-05,True
+BRB,Barbados,2021.0,True,False,4.458626326197566e-05,True
+AZE,Azerbaijan,2020.0,True,False,4.390526048247859e-05,True
+FSM,"Micronesia, Fed. Sts.",2022.0,True,False,3.6798621651446285e-05,True
+SWE,Sweden,2022.0,True,False,3.545522374155109e-05,True
+BEL,Belgium,2022.0,True,False,3.144665858332203e-05,True
+ISR,Israel,2022.0,True,False,3.14032165468392e-05,True
+AUS,Australia,2021.0,True,False,3.079296339121729e-05,True
+POL,Poland,2022.0,True,False,2.812458436264737e-05,True
+PRK,,,False,False,2.0448930600410572e-05,False
+BHS,"Bahamas, The",2021.0,False,False,2.0290542418518952e-05,True
+ARE,United Arab Emirates,2022.0,True,False,1.3937896582827946e-05,True
+KAZ,Kazakhstan,2023.0,True,False,1.2382294533622546e-05,True
+ROU,Romania,2022.0,True,False,1.0819363343073772e-05,True
+LVA,Latvia,2021.0,True,False,8.62490530181433e-06,True
+LTU,Lithuania,2022.0,True,False,7.249022784573423e-06,True
+PLW,Palau,2017.0,True,True,7.012964392609371e-06,True
+EST,Estonia,2022.0,True,False,6.994498892867826e-06,True
+SYR,Syrian Arab Republic,2018.0,True,False,6.773436761083628e-06,True
+DNK,Denmark,2021.0,True,False,5.106637134488671e-06,True
+KWT,Kuwait,2023.0,True,False,4.054992331217261e-06,True
+DJI,Djibouti,,False,False,3.7808746913739827e-06,True
+BGR,Bulgaria,2018.0,True,False,3.499488547325808e-06,True
+SAU,Saudi Arabia,2022.0,True,False,3.450656763879231e-06,True
+IRQ,Iraq,2019.0,True,False,2.7006886828603666e-06,True
+ATG,Antigua and Barbuda,2012.0,True,True,1.791634595831746e-06,True
+CYN,,,False,False,1.7464440228477702e-06,False
+TKM,Turkmenistan,2017.0,True,True,1.6503858490469177e-06,True
+SOL,,,False,False,1.3765425674039341e-06,False
+OMN,Oman,2022.0,True,False,1.3152791765193862e-06,True
+NAM,Namibia,,False,False,1.2399012490914386e-06,True
+CYP,Cyprus,2022.0,True,False,1.0141591230790312e-06,True
+JOR,Jordan,2020.0,True,False,7.669902180545124e-07,True
+SVN,Slovenia,2022.0,True,False,7.283305630992801e-07,True
+PSE,West Bank and Gaza,2019.0,True,False,5.732138045307373e-07,True
+KNA,St. Kitts and Nevis,2022.0,True,False,5.364070614789416e-07,True
+BIH,Bosnia and Herzegovina,2022.0,False,False,3.751242017639302e-07,True
+SOM,"Somalia, Fed. Rep.",,False,False,3.579807904513403e-07,True
+CUW,Curaçao,2023.0,True,False,0.0,True
+CHI,Channel Islands,2023.0,False,False,0.0,True
+CAF,Central African Republic,2014.0,False,True,0.0,True
+BWA,Botswana,2017.0,False,True,0.0,True
+BFA,Burkina Faso,2021.0,True,False,0.0,True
+AFG,Afghanistan,2017.0,True,True,0.0,True
+ABW,Aruba,2019.0,False,False,0.0,True
+AND,Andorra,2021.0,False,False,0.0,True
+ARM,Armenia,2022.0,True,False,0.0,True
+AUT,Austria,2022.0,False,False,0.0,True
+ASM,American Samoa,2019.0,True,False,0.0,True
+BDI,Burundi,,True,False,0.0,True
+BMU,Bermuda,2021.0,True,False,0.0,True
+BHR,Bahrain,2022.0,True,False,0.0,True
+BLR,Belarus,2022.0,False,False,0.0,True
+BOL,Bolivia,2022.0,True,False,0.0,True
+CYM,Cayman Islands,2022.0,False,False,0.0,True
+IMN,Isle of Man,2023.0,False,False,0.0,True
+HUN,Hungary,2022.0,True,False,0.0,True
+GRL,Greenland,2022.0,False,False,0.0,True
+GUM,Guam,2012.0,True,True,0.0,True
+FRO,Faroe Islands,2014.0,False,True,0.0,True
+FIN,Finland,2022.0,True,False,0.0,True
+ETH,Ethiopia,2020.0,True,False,0.0,True
+GIB,Gibraltar,2021.0,True,False,0.0,True
+CPV,Cabo Verde,2015.0,True,True,0.0,True
+COM,Comoros,2023.0,True,False,0.0,True
+CHE,Switzerland,2022.0,True,False,0.0,True
+BTN,Bhutan,2019.0,True,False,0.0,True
+CZE,Czech Republic,2021.0,True,False,0.0,True
+CUB,Cuba,2021.0,True,False,0.0,True
+MLT,Malta,2022.0,True,False,0.0,True
+MLI,Mali,,True,False,0.0,True
+LSO,Lesotho,,False,False,0.0,True
+LIE,Liechtenstein,2022.0,True,False,0.0,True
+LAO,Lao PDR,2015.0,False,True,0.0,True
+LUX,Luxembourg,2022.0,True,False,0.0,True
+MAC,"Macao SAR, China",2022.0,True,False,0.0,True
+KIR,Kiribati,2021.0,True,False,0.0,True
+ISL,Iceland,2022.0,False,False,0.0,True
+KGZ,Kyrgyz Republic,2023.0,True,False,0.0,True
+MCO,Monaco,2024.0,False,False,0.0,True
+MAF,St. Martin (French),2020.0,True,False,0.0,True
+MKD,North Macedonia,2023.0,True,False,0.0,True
+MNE,Montenegro,2022.0,True,False,0.0,True
+MNP,Northern Mariana Islands,2022.0,True,False,0.0,True
+MWI,Malawi,2018.0,True,False,0.0,True
+MUS,Mauritius,2022.0,True,False,0.0,True
+MDA,Moldova,2020.0,True,False,0.0,True
+NRU,Nauru,2020.0,True,False,0.0,True
+NCL,New Caledonia,2023.0,False,False,0.0,True
+NOR,Norway,2022.0,True,False,0.0,True
+NPL,Nepal,2020.0,True,False,0.0,True
+NER,Niger,2019.0,False,False,0.0,True
+MNG,Mongolia,2019.0,True,False,0.0,True
+MHL,Marshall Islands,2019.0,True,False,0.0,True
+MDV,Maldives,2019.0,True,False,0.0,True
+PYF,French Polynesia,2020.0,True,False,0.0,True
+PRY,Paraguay,2022.0,False,False,0.0,True
+RWA,Rwanda,,False,False,0.0,True
+SVK,Slovak Republic,2022.0,True,False,0.0,True
+SRB,Serbia,2021.0,True,False,0.0,True
+SMR,San Marino,2019.0,False,False,0.0,True
+SSD,South Sudan,,False,False,0.0,True
+QAT,Qatar,2020.0,True,False,0.0,True
+SYC,Seychelles,2012.0,True,True,0.0,True
+SXM,Sint Maarten (Dutch),2020.0,True,False,0.0,True
+SWZ,Eswatini,2017.0,False,True,0.0,True
+TUV,Tuvalu,2019.0,True,False,0.0,True
+TCD,Chad,,True,False,0.0,True
+TCA,Turks and Caicos Islands,,True,False,0.0,True
+TON,Tonga,2021.0,True,False,0.0,True
+TJK,Tajikistan,2018.0,False,False,0.0,True
+UGA,Uganda,2022.0,True,False,0.0,True
+VIR,Virgin Islands (US),2011.0,True,True,0.0,True
+UZB,Uzbekistan,2022.0,True,False,0.0,True
+VGB,British Virgin Islands,2019.0,True,False,0.0,True
+XKX,Kosovo,2022.0,True,False,0.0,True
+WSM,Samoa,2020.0,True,False,0.0,True
+ZMB,Zambia,2022.0,True,False,0.0,True
+ZWE,Zimbabwe,2020.0,True,False,0.0,True

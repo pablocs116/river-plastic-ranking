@@ -389,3 +389,47 @@ Without Kuantan the same ordering holds; best = log-log on `E_plastic_only`, LOC
   gap. Klang 4,234 t/yr vs calibrated ~1,200–2,100 (+0.3–0.5 dex) vs raw Meijer
   12,816 (−0.48). Interceptor catch values are **TODO** (need TOC data) — left blank,
   not guessed.
+
+## V2 Phase 3.1 / 3.3 — Income fix and WaW year coverage (2026-12-04)
+
+Script: `scripts/v2_phase3_data_quality.py` → `results/v2/phase3_{income_cv,waw_year_coverage}.csv`.
+
+### 3.1 The v1 high-income fix has no physical basis — dropped
+
+The `mismanaged_pct == 50` that nb08 "fixes" is **our own placeholder**: notebook 02 sets
+`mismanaged = 100 − collection.fillna(50)` when WaW 3.0 has no treatment/collection data
+(91 countries, 4,045 outfalls, incl. DEU, FRA, GBR, USA, ITA, ESP, NLD — but also MYS,
+NGA, PAK, GHA). Meijer never used this number, so multiplying Meijer's output by 3/50
+rescales it by a ratio of our own fill value.
+
+Replaced the hard-coded list with the World Bank FY27 classification
+(`data/reference/wb_income_class_FY27.csv`, from CLASS.xlsx; Taiwan added manually as HIC)
+and tested every option under the Phase 2 CV framework (log-log on `E_plastic_only`):
+
+| Variant | LOCO RMSE (all / no Kuantan) | LOO RMSE |
+|---|---|---|
+| **no income adjustment (baseline)** | **0.521 / 0.473** | 0.513 |
+| v1 fix, hard-coded list | 0.548 / 0.525 | 0.502 |
+| v1 fix, WB FY27 HIC list | 0.548 / 0.525 | 0.502 |
+| fitted HIC offset (−0.66 dex, ×0.22) | 0.554 / 0.502 | 0.500 |
+
+The two list versions are identical on the 64 observations. Every income adjustment
+improves LOO slightly but **worsens leave-one-country-out**: the offset is identified
+almost entirely by Japan (39 of the 49 HIC observations) and does not transfer.
+**Decision: v2 uses no income adjustment.** The WB table stays as reference.
+
+### 3.3 WaW 3.0 year coverage
+
+WaW 3.0 reports only the MSW-*generation* year; there is **no year for composition**
+(plastic %), so composition vintage cannot be audited from the file. Of 217 countries,
+201 report a year; 29 are pre-2018, holding **10.9 % of Meijer's global emission**.
+The important ones: **Malaysia (2012; 7.2 % of global emission)** and Viet Nam (2015; 2.8 %).
+Malaysia's 24 % plastic fraction — the main driver of its 2× rise in the v1
+reordering — rests on 2012 data: treat that headline with caution. 43 countries have
+no reported plastic % (filled 12 %), only 2.1 % of emission. All emitting countries
+are present in WaW.
+
+### 3.2 status
+
+NE-10m assignment (`src/v2/geo.py`) leaves 2/31,819 outfalls unassigned (v1: 1,944).
+It will be wired in when the v2 ranking is built (5.1).
