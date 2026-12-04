@@ -24,36 +24,52 @@ URL = 'https://overpass-api.de/api/interpreter'
 TILE = 30
 HEADERS = {'User-Agent': 'river-plastic-research-script/1.0'}
 
-QUERY = """[out:json][timeout:900];
+MIN_TILE = 1.875   # deg; smallest sub-tile before giving up
+
+QUERY = """[out:json][timeout:300];
 (way["landuse"="landfill"]({s},{w},{n},{e});
  relation["landuse"="landfill"]({s},{w},{n},{e}););
 out geom;"""
+
+
+def _fetch(s, w, size):
+    """Fetch one tile; on failure split it into 4 sub-tiles (recursively). Resumable."""
+    f = OUT_DIR / f'tile_{s:g}_{w:g}_{size:g}.json'
+    legacy = OUT_DIR / f'tile_{s:g}_{w:g}.json'  # first run used fixed 30-deg tiles
+    if f.exists() or (size == TILE and legacy.exists()):
+        return
+    q = QUERY.format(s=s, w=w, n=min(s + size, 90), e=w + size)
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(), headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=400) as r:
+                body = r.read()
+            data = json.loads(body)
+            if 'remark' in data and 'error' in data['remark'].lower():
+                raise ValueError(data['remark'][:120])
+            f.write_bytes(body)
+            print(f'{f.name}: {len(data["elements"]):,} elements', flush=True)
+            time.sleep(3)
+            return
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as ex:
+            print(f'{f.name}: {ex} (attempt {attempt + 1})', flush=True)
+            if isinstance(ex, urllib.error.HTTPError) and ex.code == 429:
+                time.sleep(120)
+            else:
+                time.sleep(20)
+    if size / 2 < MIN_TILE:
+        raise RuntimeError(f'tile {f.name} failed at minimum size')
+    h = size / 2
+    for ds in (0, h):
+        for dw in (0, h):
+            _fetch(s + ds, w + dw, h)
 
 
 def fetch_tiles():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for s in range(-60, 90, TILE):
         for w in range(-180, 180, TILE):
-            f = OUT_DIR / f'tile_{s}_{w}.json'
-            if f.exists():
-                continue
-            q = QUERY.format(s=s, w=w, n=min(s + TILE, 90), e=w + TILE)
-            for attempt in range(5):
-                try:
-                    req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(),
-                                                 headers=HEADERS)
-                    with urllib.request.urlopen(req, timeout=1000) as r:
-                        body = r.read()
-                    n_el = len(json.loads(body)['elements'])
-                    f.write_bytes(body)
-                    print(f'{f.name}: {n_el:,} elements', flush=True)
-                    break
-                except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as ex:
-                    print(f'{f.name}: {ex}, retry {attempt + 1}', flush=True)
-                time.sleep(60 * (attempt + 1))
-            else:
-                raise RuntimeError(f'tile {f.name} failed')
-            time.sleep(5)
+            _fetch(s, w, TILE)
 
 
 def _way_poly(geom):

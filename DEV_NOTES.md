@@ -457,3 +457,10 @@ transport; revisit only with daily data.
 `scripts/build_landfill_pressure.py` (snap to HydroRIVERS reach ≤1/3/5 km; sum
 upstream landfill area in the same MAIN_RIV, decay L = 50/200/1000 km/∞).
 Primary covariate fixed a priori: 3 km snap, no decay.
+
+**Paused 2026-12-04.** First Overpass run used fixed 30° tiles and died on a 502 at tile
+(-60,-60) after 4/60 tiles. The downloader now splits failing tiles recursively (down to
+1.875°) and resumes from finished tiles (`data/raw/osm/landfill_tiles/`). Expect a few
+hundred MB total; run it on a good connection:
+`.river-env/bin/python scripts/download_osm_landfills.py` → `scripts/build_landfill_pressure.py`
+→ `scripts/v2_phase4_covariates.py landfill`.
