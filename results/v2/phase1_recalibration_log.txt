@@ -1,0 +1,37 @@
+PLAIN CALIBRATION ON S3 (obs vs S3 model):
+annual_rows_units     subset  n  slope  slope_se  intercept    r2
+          t/month        all 66  0.713     0.074      0.641 0.593
+          t/month no_kuantan 65  0.728     0.068      0.629 0.648
+          t/month   no_japan 27  0.854     0.108      0.161 0.715
+             t/yr        all 66  0.723     0.071      0.404 0.621
+             t/yr no_kuantan 65  0.759     0.067      0.364 0.670
+             t/yr   no_japan 27  0.895     0.124      0.023 0.677 
+
+NOTEBOOK-08 MODEL: old vs new
+            scenario  n  n_jpn  base_slope  base_r2  base_loo_rmse  nl_slope  nl_coef  nl_coef_se  nl_coef_p  nl_r2  delta_r2  nl_loo_rmse  spearman
+        v1_published 64     37      0.7066   0.5893         0.5038    0.7611  -0.0080      0.0047     0.0921 0.6081    0.0188       0.5090    0.7292
+ fixed_match_v1units 64     39      0.4393   0.4424         0.5892    0.4526  -0.0077      0.0034     0.0281 0.4852    0.0427       0.5959    0.6886
+                  v2 64     39      0.5391   0.6181         0.5018    0.5356   0.0020      0.0031     0.5065 0.6209    0.0028       0.5264    0.6988
+  v2_pred_raw_meijer 64     39      0.6380   0.5862         0.5211    0.6654  -0.0042      0.0033     0.2008 0.5972    0.0110       0.5499    0.6956
+v2_pred_plastic_only 64     39      0.6324   0.6001         0.5135    0.6538  -0.0036      0.0032     0.2631 0.6083    0.0082       0.5414    0.7062
+       v2_no_kuantan 63     39      0.5777   0.6838         0.4572    0.5741   0.0021      0.0028     0.4496 0.6868    0.0030       0.4862    0.7450
+v2_weighted_n_months 64     39      0.5314   0.6101         0.4980    0.5371   0.0029      0.0025     0.2499 0.6186    0.0084       0.5253    0.6988
+ v2_high_medium_conf 63     39      0.5210   0.6030         0.4952    0.5157   0.0026      0.0030     0.3984 0.6077    0.0047       0.5166    0.6879
+         v2_no_japan 25      0      0.5315   0.6402         0.7289    0.5325   0.0008      0.0053     0.8863 0.6406    0.0003       0.7843    0.7751
+       v2_japan_only 39     39      0.2439   0.2256         0.2002    0.3223  -0.0055      0.0041     0.1838 0.2632    0.0376       0.2002    0.5824 
+
+High-income 50%->3% fix hits 8 observed sites: Eems, Weser, Elbe, Tiber, Rhine, Jones Falls, Llobregat, Besos
+  mean log10(obs/E) on those sites: with fix +0.87, plastic-only -0.35
+
+v2 largest LOO residuals (log10 obs - pred, base model):
+       name country  log_obs  log_E    dNL  loo_resid_base  loo_resid_nl
+    Kuantan     MYS     1.08   3.64  13.16           -1.67         -1.68
+       Elbe     DEU     2.16   0.25   1.90            1.40          1.41
+ Cengkareng     IDN     3.25   2.34   8.53            1.32          1.32
+    Motagua     GTM     3.03   2.40  -3.11            1.07          1.10
+Jones Falls     USA     1.69   0.01 108.00            1.05          1.46
+   Ciliwung     IDN     3.57   3.65  35.25            0.97          0.94
+  Meycuayan     PHL     3.67   4.04   0.20            0.88          0.91
+     Saigon     VNM     3.38   3.54  -3.79            0.83          0.87
+      Seine     FRA     1.75   0.82  -7.69            0.63          0.67
+       Eems     DEU    -0.15  -0.57  -5.50           -0.59         -0.57

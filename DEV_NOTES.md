@@ -267,3 +267,82 @@ the numbers will be regenerated from the recovered raw data first.
 - pandas Series needs `.values.reshape(-1,1)` not `.reshape(-1,1)` for sklearn
 - ERA5 runoff in meters/month; conversion to mm/yr gives values 30x lower than expected — likely units issue in .nc file, not used
 - Nightlight deviation only applies to rivers with country_iso (93.9% after fixes); missing values filled with 0 (no deviation)
+
+---
+
+## V2 Phase 1 — Observation matching fixed (2026-12-04, branch `v2`)
+
+See `V2_PLAN.md`. Run order: `src/v2/geo.py` (outfall country/admin-1, NE 10m; cached)
+→ `scripts/match_observations_by_location.py` → `scripts/v2_phase1_recalibration.py`.
+Outputs: `data/processed/v2/observed_flux_{matched,members}_v2.csv`, `results/v2/phase1_*`.
+
+### What was wrong (two bugs, not one)
+
+1. **Value-based matching** (known): v1 matched S3 rows to outfalls by modelled value
+   alone → 0/66 in the right country.
+2. **Unit error (new)**: v1 treated *every* S3 value as t/month and multiplied the
+   47 "annual" rows (Germany, Thailand, Japan) by 12. Once matched by location, those
+   rows' modelled values equal Meijer's own outfall values *without* ×12 to 3–4 sig.
+   figs (Chao Phraya 4027.0 vs 4027.33, Bangpakong 1335.0 vs 1334.8, Weser 19.0 vs
+   19.08, Elbe 41.6 vs 41.66), and each Japanese prefecture value ≈ the sum of that
+   prefecture's outfalls (median ratio 1.0; v1 units gave a uniform ~0.09 = 1/12). The
+   monthly series are genuinely monthly (Rhone mean×12 = 9.5 vs outfall 9.40). So the
+   annual rows are t/yr. `load_s3_table(annual_rows='t/month')` reproduces v1.
+   **Should be confirmed against the Table S3 PDF** — the evidence is strong but indirect.
+
+### Matching (Phase 1.1–1.3)
+
+- `data/reference/s3_observation_sites.csv` (committed): 25 river sites, 39 Japanese
+  prefectures (`region`; matched as the *sum* of outfalls in the NE-10m admin-1
+  polygon), 2 Can Tho canals (`inland`: ~80 km up the Mekong, no outfall represents
+  them → `not_matchable`). Plan said "37 prefectures"; S3 has 39 (37 was v1's count
+  after dropping rows).
+- River rule: within 25 km and the S3 country, (1) if S3 value is comparable (annual
+  rows / complete 12-month series), take the outfall whose Meijer value is within 5 %
+  of it — 11 sites, `high`; else (2) largest HydroRIVERS upstream area within 5 km,
+  ties between distributary outlets of one reach → largest Meijer value — `medium`.
+  `Chao Phraya Nov` reuses the Chao Phraya outfall by design.
+- Meijer's outfalls for estuaries lie *inside* the estuary: Elbe at Hamburg, Seine near
+  Tancarville. Site coords moved there (documented per row). Saigon was measured in
+  HCMC on one branch, ~30 km upstream → snapped to the Saigon–Dong Nai outlet,
+  `low` confidence.
+- All assertions pass (country, ≤ 25 km, no shared outfall, regions non-empty).
+  Confidence: 51 high / 12 medium / 1 low / 2 unmatched. Outfall vs S3 model within
+  2× for 54/64; the misses are mostly single-month campaigns (Manila ×6–18).
+
+### Recalibration (Phase 1.4) — `results/v2/phase1_calibration_comparison.csv`
+
+| Scenario | n | slope | R² | LOO RMSE | ΔNL coef (p) | ΔR² | LOO RMSE +NL |
+|---|---|---|---|---|---|---|---|
+| v1 published (reproduced) | 64 | 0.707 | 0.589 | 0.504 | −0.0080 (0.09) | +0.019 | 0.509 |
+| fixed match, v1 units | 64 | 0.439 | 0.442 | 0.589 | −0.0077 (0.03) | +0.043 | 0.596 |
+| **v2 (fixed match + units)** | 64 | **0.539** | **0.618** | **0.502** | **+0.0020 (0.51)** | +0.003 | 0.526 |
+| v2, predictor = raw Meijer | 64 | 0.638 | 0.586 | 0.521 | −0.0042 (0.20) | +0.011 | 0.550 |
+| v2, plastic correction only | 64 | 0.632 | 0.600 | 0.514 | −0.0036 (0.26) | +0.008 | 0.541 |
+| v2, no Kuantan | 63 | 0.578 | 0.684 | 0.457 | +0.0021 (0.45) | +0.003 | 0.486 |
+| v2, weighted by n_months | 64 | 0.531 | 0.610 | 0.498 | +0.0029 (0.25) | +0.008 | 0.525 |
+| v2, no Japan | 25 | 0.532 | 0.640 | 0.729 | +0.0008 (0.89) | 0.000 | 0.784 |
+
+**Decisions**
+- **The nightlight term does not survive.** With correct matches its sign flips, it is
+  never significant, and it *worsens* LOO RMSE in every variant. Drop ΔNL from the v2
+  baseline; v1's "−0.008, ΔR² +0.02" was an artefact of mismatched outfalls.
+  `final_ranking_v2.csv` (v1 nb08 export) remains invalid.
+- **The overestimation signal survives** (slope < 1 in every variant). Plain S3
+  calibration (matching-independent): slope 0.713 → 0.723 with corrected units, but the
+  **intercept moves 0.641 → 0.404** — absolute calibrated totals from v1 are too high
+  and must be recomputed. Without Japan the plain slope is 0.895 (v1 units: 0.854).
+- **High-income 50 %→3 % fix is suspect** (→ Phase 3.1): it hits all 8 EU/US sites and
+  leaves them under-predicted (mean log10(obs/E) +0.87 with the fix vs −0.35 without),
+  yet overall LOO RMSE is marginally better with it (0.502 vs 0.514). Needs the
+  grouped-CV framework before deciding.
+- Japan alone has almost no dynamic range (slope 0.24, R² 0.23): the slope is set by
+  between-country contrast. Supports modelling Japan as one group (Phase 2.3).
+
+### Monthly coverage (Phase 1.5) — `results/v2/phase1_month_coverage.csv`
+
+`quality_weight = n_months/12` kept per site. 9 single-month sites, 3 two-month.
+Kuantan (1 month) is the largest LOO residual (−1.67 dex; obs 12 t/yr vs E ~4,400):
+excluding it lifts R² 0.62 → 0.68 — treat as exclude-by-default with sensitivity.
+Motagua is 7 months annualised (+1.07 dex residual, under-predicted) — consistent with
+missing the rainy-season peak *and* the landfill hypothesis (Phase 4.1).
