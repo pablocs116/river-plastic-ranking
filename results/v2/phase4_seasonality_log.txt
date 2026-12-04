@@ -1,0 +1,14 @@
+   dataset          covariate   coef  rmse_loco  rmse_loo  spearman_loco  motagua_loo_resid  n_outliers_gt1 new_outliers  n_obs_nonzero  pass_loco  pass_sign  pass_motagua  pass_spearman  pass_outliers accept
+       all           baseline    NaN      0.521     0.513          0.684              1.105               5                         NaN       True      False         False           True           True   None
+       all     seas_precip_cv  0.128      0.526     0.521          0.676              1.150               5                        64.0      False       True         False           True           True  False
+       all seas_maxmonth_frac -1.318      0.543     0.519          0.682              1.093               5                        64.0      False      False          True           True           True  False
+no_kuantan           baseline    NaN      0.473     0.465          0.741              1.050               4                         NaN       True      False         False           True           True   None
+no_kuantan     seas_precip_cv -0.126      0.497     0.471          0.745              1.053               4                        63.0      False      False         False           True           True  False
+no_kuantan seas_maxmonth_frac -0.767      0.496     0.472          0.742              1.058               4                        63.0      False      False         False           True           True  False
+
+PRIMARY (seas_precip_cv):
+   dataset      covariate   coef  rmse_loco  rmse_loo  spearman_loco  motagua_loo_resid  n_outliers_gt1 new_outliers  n_obs_nonzero  pass_loco  pass_sign  pass_motagua  pass_spearman  pass_outliers accept
+       all       baseline    NaN      0.521     0.513          0.684              1.105               5                         NaN       True      False         False           True           True   None
+       all seas_precip_cv  0.128      0.526     0.521          0.676              1.150               5                        64.0      False       True         False           True           True  False
+no_kuantan       baseline    NaN      0.473     0.465          0.741              1.050               4                         NaN       True      False         False           True           True   None
+no_kuantan seas_precip_cv -0.126      0.497     0.471          0.745              1.053               4                        63.0      False      False         False           True           True  False

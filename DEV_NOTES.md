@@ -433,3 +433,27 @@ are present in WaW.
 
 NE-10m assignment (`src/v2/geo.py`) leaves 2/31,819 outfalls unassigned (v1: 1,944).
 It will be wired in when the v2 ranking is built (5.1).
+
+## V2 Phase 4 — Covariates (in progress, 2026-12-04)
+
+Evaluator: `scripts/v2_phase4_covariates.py <name>` adds one covariate to the baseline
+(log-log on `E_plastic_only`) and applies the plan's acceptance tests (LOCO RMSE not
+worse, plausible sign, Motagua LOO residual shrinks, Spearman holds, no new |resid|>1
+outlier). Results: `results/v2/phase4_<name>_{cv,summary}.csv`.
+
+### 4.2 Flood flashiness — data gap; monthly proxy rejected
+
+The plan assumes ERA5-Land **daily** runoff is in the repo; it is not — only
+`era5_land_monthly_runoff_2015_2025.nc` (monthly). Event-scale flashiness (P95/P50)
+needs a new daily download (~100 GB via CDS). As a cheap proxy, tested WorldClim
+monthly seasonality (`precip_cv`, wettest-month fraction; E-weighted for prefectures):
+**rejected** — LOCO RMSE 0.521 → 0.526/0.543, sign unstable across datasets, Motagua
+residual unchanged. Monthly climatology is too coarse to capture event-driven
+transport; revisit only with daily data.
+
+### 4.1 Landfill pressure — running
+
+`scripts/download_osm_landfills.py` (Overpass, 30° tiles, resumable) →
+`scripts/build_landfill_pressure.py` (snap to HydroRIVERS reach ≤1/3/5 km; sum
+upstream landfill area in the same MAIN_RIV, decay L = 50/200/1000 km/∞).
+Primary covariate fixed a priori: 3 km snap, no decay.
