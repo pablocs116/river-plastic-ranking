@@ -288,7 +288,11 @@ Outputs: `data/processed/v2/observed_flux_{matched,members}_v2.csv`, `results/v2
    prefecture's outfalls (median ratio 1.0; v1 units gave a uniform ~0.09 = 1/12). The
    monthly series are genuinely monthly (Rhone mean×12 = 9.5 vs outfall 9.40). So the
    annual rows are t/yr. `load_s3_table(annual_rows='t/month')` reproduces v1.
-   **Should be confirmed against the Table S3 PDF** — the evidence is strong but indirect.
+   **Confirmed 2026-12-04 against the supplement PDF** (`data/raw/meijer2021/aaz5803_sm.pdf`,
+   pp. 16–19): caption "emissions per month or per year in metric tons"; every annual row
+   has Period = `year`. All 136 table rows match `src/data/meijer_s3.py` exactly. The PDF
+   lists Motagua as a Jan row *plus* a separate "Rio Motagua" May–Oct series (no obs
+   bounds) — v1/v2 merge them into one 7-month series; possibly two campaigns.
 
 ### Matching (Phase 1.1–1.3)
 

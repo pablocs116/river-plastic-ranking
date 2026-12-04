@@ -13,6 +13,12 @@ the prefecture's outfalls (Tokyo 328.6 vs 305.9, Aichi 165.8 vs 171.2). The
 MULTI series are genuinely monthly: mean*12 reproduces the outfall value for
 the complete 12-month series (Rhone 9.5 vs 9.40, Llobregat 8.2 vs 8.11,
 Jones Falls 17.2 vs 16.93). `annual_rows='t/month'` reproduces v1.
+
+CONFIRMED against the supplement PDF (data/raw/meijer2021/aaz5803_sm.pdf, p.16-19):
+the caption reads "emissions per month or per year in metric tons" and each row has
+a Period column; all ANNUAL rows are Period = 'year'. All 136 PDF rows match the
+values below exactly. Note: 'Motagua' combines a separate Jan row (with obs bounds)
+and the 'Rio Motagua' May-Oct series (no bounds) -- possibly two campaigns.
 """
 import pandas as pd
 
