@@ -6,6 +6,7 @@ EPSG:6933 equal-area) and OSM id/tags.
 
 Run:  .river-env/bin/python scripts/download_osm_landfills.py
 """
+import gzip
 import json
 import time
 import urllib.error
@@ -22,7 +23,8 @@ OUT_DIR = ROOT / 'data/raw/osm/landfill_tiles'
 GPKG = ROOT / 'data/raw/osm/landfills_osm.gpkg'
 URL = 'https://overpass-api.de/api/interpreter'
 TILE = 30
-HEADERS = {'User-Agent': 'river-plastic-research-script/1.0'}
+# gzip cuts transfer ~5x (matters on metered/mobile connections); tiles are stored uncompressed
+HEADERS = {'User-Agent': 'river-plastic-research-script/1.0', 'Accept-Encoding': 'gzip'}
 
 MIN_TILE = 1.875   # deg; smallest sub-tile before giving up
 
@@ -44,6 +46,8 @@ def _fetch(s, w, size):
             req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(), headers=HEADERS)
             with urllib.request.urlopen(req, timeout=400) as r:
                 body = r.read()
+                if r.headers.get('Content-Encoding') == 'gzip':
+                    body = gzip.decompress(body)
             data = json.loads(body)
             if 'remark' in data and 'error' in data['remark'].lower():
                 raise ValueError(data['remark'][:120])
