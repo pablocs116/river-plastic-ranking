@@ -1,6 +1,6 @@
 """V2 Phase 4.1 -- download OSM landuse=landfill polygons worldwide (ODbL) via Overpass.
 
-Queries the globe in TILE-degree tiles (resumable: finished tiles are skipped),
+Queries the globe in TILE-degree tiles (land tiles only; heavy tiles split recursively) (resumable: finished tiles are skipped),
 then builds data/raw/osm/landfills_osm.gpkg with polygon geometry, area (m2,
 EPSG:6933 equal-area) and OSM id/tags.
 
@@ -12,57 +12,103 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import warnings
 from pathlib import Path
 
 import geopandas as gpd
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import polygonize, unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / 'data/raw/osm/landfill_tiles'
 GPKG = ROOT / 'data/raw/osm/landfills_osm.gpkg'
-URL = 'https://overpass-api.de/api/interpreter'
-TILE = 30
+# Main instance first. On 2026-12-07 it returned 502 for a while and the kumi /
+# private.coffee mirrors served HTML "runtime error" pages (broken backend); mirrors
+# are fallbacks only, and non-JSON responses rotate to the next endpoint.
+ENDPOINTS = ['https://overpass-api.de/api/interpreter',
+             'https://overpass.private.coffee/api/interpreter',
+             'https://overpass.kumi.systems/api/interpreter']
+TILE = 15
 # gzip cuts transfer ~5x (matters on metered/mobile connections); tiles are stored uncompressed
 HEADERS = {'User-Agent': 'river-plastic-research-script/1.0', 'Accept-Encoding': 'gzip'}
-
-MIN_TILE = 1.875   # deg; smallest sub-tile before giving up
+MIN_TILE = 1.875   # deg; smallest sub-tile
+LAND = ROOT / 'data/raw/natural_earth_10m/ne_10m_admin_0_countries/ne_10m_admin_0_countries.shp'
 
 QUERY = """[out:json][timeout:300];
 (way["landuse"="landfill"]({s},{w},{n},{e});
  relation["landuse"="landfill"]({s},{w},{n},{e}););
 out geom;"""
 
+_state = {'ep': 0, 'land': None}
+FAILED = []
 
-def _fetch(s, w, size):
-    """Fetch one tile; on failure split it into 4 sub-tiles (recursively). Resumable."""
-    f = OUT_DIR / f'tile_{s:g}_{w:g}_{size:g}.json'
-    legacy = OUT_DIR / f'tile_{s:g}_{w:g}.json'  # first run used fixed 30-deg tiles
-    if f.exists() or (size == TILE and legacy.exists()):
-        return
-    q = QUERY.format(s=s, w=w, n=min(s + size, 90), e=w + size)
-    for attempt in range(2):
+
+def _has_land(s, w, size):
+    if _state['land'] is None:
+        with warnings.catch_warnings():  # buffer in degrees is intended (coarse land mask)
+            warnings.simplefilter('ignore')
+            _state['land'] = gpd.read_file(LAND).geometry.simplify(0.05).buffer(0.25).union_all()
+    return _state['land'].intersects(box(w, s, w + size, min(s + size, 90)))
+
+
+class _TooHeavy(Exception):
+    """Query exceeded server limits for this tile size -> split."""
+
+
+def _query(q):
+    """POST to the current mirror. Overload errors rotate the mirror and retry;
+    returns parsed JSON or raises _TooHeavy."""
+    for attempt in range(8):
+        url = ENDPOINTS[_state['ep'] % len(ENDPOINTS)]
         try:
-            req = urllib.request.Request(URL, data=urllib.parse.urlencode({'data': q}).encode(), headers=HEADERS)
+            req = urllib.request.Request(url, data=urllib.parse.urlencode({'data': q}).encode(), headers=HEADERS)
             with urllib.request.urlopen(req, timeout=400) as r:
                 body = r.read()
                 if r.headers.get('Content-Encoding') == 'gzip':
                     body = gzip.decompress(body)
             data = json.loads(body)
-            if 'remark' in data and 'error' in data['remark'].lower():
-                raise ValueError(data['remark'][:120])
-            f.write_bytes(body)
-            print(f'{f.name}: {len(data["elements"]):,} elements', flush=True)
-            time.sleep(3)
-            return
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as ex:
-            print(f'{f.name}: {ex} (attempt {attempt + 1})', flush=True)
-            if isinstance(ex, urllib.error.HTTPError) and ex.code == 429:
-                time.sleep(120)
-            else:
-                time.sleep(20)
+            remark = data.get('remark', '')
+            if remark and ('timed out' in remark or 'memory' in remark):
+                raise _TooHeavy(remark[:100])
+            return body, data
+        except _TooHeavy:
+            raise
+        except (TimeoutError, OSError) as ex:
+            if 'timed out' in str(ex) and not isinstance(ex, urllib.error.HTTPError):
+                raise _TooHeavy('client read timeout')
+            code = getattr(ex, 'code', None)
+            print(f'  {url.split("/")[2]}: {ex} -> switching mirror (attempt {attempt + 1})', flush=True)
+            _state['ep'] += 1
+            time.sleep(120 if code == 429 else 15 * (1 + attempt // len(ENDPOINTS)))
+        except json.JSONDecodeError as ex:
+            print(f'  {url.split("/")[2]}: bad JSON ({ex}) -> switching mirror', flush=True)
+            _state['ep'] += 1
+            time.sleep(15)
+    raise _TooHeavy('all mirrors failing')
+
+
+def _fetch(s, w, size):
+    """Fetch one tile; if too heavy split into 4 sub-tiles (recursively). Resumable."""
+    f = OUT_DIR / f'tile_{s:g}_{w:g}_{size:g}.json'
+    legacy = OUT_DIR / f'tile_{s:g}_{w:g}.json'  # first run used fixed 30-deg tiles
+    if f.exists() or (size == TILE and legacy.exists()):
+        return
+    if not _has_land(s, w, size):
+        f.write_text('{"elements": [], "note": "skipped: no land in tile"}')
+        return
+    q = QUERY.format(s=s, w=w, n=min(s + size, 90), e=w + size)
+    try:
+        body, data = _query(q)
+        f.write_bytes(body)
+        print(f'{f.name}: {len(data["elements"]):,} elements', flush=True)
+        time.sleep(2)
+        return
+    except _TooHeavy as ex:
+        print(f'{f.name}: {ex}', flush=True)
     if size / 2 < MIN_TILE:
-        raise RuntimeError(f'tile {f.name} failed at minimum size')
+        FAILED.append(f.name)
+        print(f'{f.name}: FAILED at minimum size - re-run later to retry', flush=True)
+        return
     h = size / 2
     for ds in (0, h):
         for dw in (0, h):
@@ -113,4 +159,7 @@ def build_gpkg():
 
 if __name__ == '__main__':
     fetch_tiles()
+    if FAILED:
+        raise SystemExit(f'{len(FAILED)} tiles failed ({", ".join(FAILED[:10])}...). Re-run to retry; '
+                         'finished tiles are kept.')
     build_gpkg()
