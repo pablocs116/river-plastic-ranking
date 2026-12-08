@@ -1155,3 +1155,15 @@ Europe -0.35 [-0.81, +0.05], capture methods outside Europe -0.12 [-0.61, 0.41].
 back to the visual units: slope 0.80, offset -0.29 dex. Model test: 59 units, 54 rivers, 24 countries.
 Caveat: the Saigon pair is not simultaneous (nets 2018 full year, visual 3 days May 2022) and the net estimate
 extrapolates near-surface concentration over the whole depth, so -1.12 is an upper bound on the method gap there.
+
+## V3 extraction audit (2026-12-08, late)
+
+`scripts/v3_audit_extractions.py` -> `data/reference/v3/audit_extractions.csv`. Every value / bound of the 113
+`extractions.csv` rows is searched in the source text (PDF/XML), with number spellings for tables (2.30), scientific
+notation (1.7 x 10^3, 1.7 . 10^3) and unit conversions (t->kg, per min->per h). Result: 47 ok, 48 ok (range rows),
+5 value derived from verified bounds (midpoints), 10 checked by hand (bounds from +/- SD, subtraction, odd exponents),
+3 computed from raw data (Red River). **No value found only in an abstract and no value not found.**
+Semantics checked: plastic vs all-litter labels match the sources. Raw-data rows spot-checked (Clean Currents
+Citarum 2023 recomputes exactly). Note: Cordova & Nurhati 2019 swap the Dadap/Jakarta item counts between two
+sentences (tonnages consistent). Known gap: trash wheel rows are all-litter without a plastic share, so they are
+not in the model test.

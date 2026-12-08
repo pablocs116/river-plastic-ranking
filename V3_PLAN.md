@@ -84,6 +84,8 @@ Multi-site observations (one value for several outlets/devices) take sub-site co
       2026-12-08: done in `scripts/v3_qc.py` (A 62, B 43, C 15; 71 usable for model tests). Seasonal
       correction for partial-year obs uses ERA5 basin runoff (V2 red-team 1); Meijer monthly values only exist for S3 rivers.
 
+- [x] Audit of all extracted values against source text (2026-12-08): no unresolved value (`scripts/v3_audit_extractions.py`).
+
 ### L4 — Re-validation
 - [ ] Re-run the V2 calibration and all red-teams on the new database, by method class and tier.
       **First pass 2026-12-08** (`scripts/v3_revalidate.py`, Tobit with lower bounds censored): 52 units, slope
