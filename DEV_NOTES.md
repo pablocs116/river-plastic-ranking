@@ -1055,9 +1055,48 @@ Next: method-class offsets as nuisance terms, V2 red-teams on V3, and combining 
   | V2 S3 without Japan + V3 | 67 | 0.88 [0.73, 1.05] | V2 -0.14, V3 -0.50 |
   The earlier note "without Japan the slope is 0.977" (V2 red-team, different estimator/subset) is **not**
   reproduced here: 0.72 with a CI that reaches 1.
-- **Reading so far:** the V2 headline (slope ~0.7, top emitters overestimated) holds on Meijer's own S3 rivers
+- **Reading so far (superseded by the red-teams below):** the V2 headline (slope ~0.7, top emitters overestimated) holds on Meijer's own S3 rivers
   but is not confirmed by the independent V3 data, whose signal is a method-dependent level offset. The pooled
   slope (0.79-0.88) is between. Large-river observations (nets, booms) sit near Meijer; small European rivers
   measured visually sit ~10x below it. Points towards "validation / evidence map" rather than a recalibrated
   ranking (L4 decision, open).
 - Not yet re-run on V3: attenuation, size-cutoff and comparability red-teams.
+
+## V3 L4 red-teams: a mechanistic reading (2026-12-08, night)
+
+`scripts/v3_redteam.py` -> `redteam_{attenuation,paired,covariates,counterfactual,within_groups}.csv`.
+Data fix first: the 36 Stibora 2026 rows had no country; `v3_qc.py` now fills it from the matched outfall
+(model test: 22 countries, not 12).
+
+1. **Method and region are almost perfectly aligned.** 32 of 33 visual units are European, and 13 of 14
+   non-European units are nets, booms or devices. Unit-level covariates cannot separate visual counting, Europe,
+   converted mass and compiler-annualised coverage; each one alone takes the offset and pulls the slope down.
+2. **Same-river pairs separate the method.** Rhine: visual 8.6 t/yr vs the Gnann surface flux 30 t/yr (-0.55 dex).
+   Danube: RIMMEL visual 1.8 vs Procop nets at Isaccea 9.5 t/yr (-0.73 dex). Mean visual undercount -0.64 dex
+   at fixed river and region. That is physically expected: visual counts see only floating items >= 2.5 cm in
+   daylight, converted with a mean item mass; nets and traps also catch smaller and submerged items. Gnann's
+   depth-extrapolated variants (321-558 t/yr) suggest the true gap could be larger.
+3. **Every homogeneous subset has a slope < 1 of the size that model noise alone produces.**
+   | group | n | sd log E | slope [95 %] | sigma_u implied if Meijer unbiased |
+   |---|---|---|---|---|
+   | V3 Europe | 38 | 0.82 | 0.51 [0.19, 0.87] | 0.57 dex |
+   | V3 surface visual | 33 | 0.92 | 0.57 [0.10, 0.83] | 0.61 dex |
+   | V2 S3 | 64 | 0.94 | 0.64 [0.47, 0.82] | 0.57 dex |
+   | V2 S3 without Japan | 25 | 1.20 | 0.72 [0.46, 1.02] | 0.63 dex |
+   | V3 outside Europe | 14 (9 cens.) | 0.67 | uninformative | - |
+   Four independent subsets give the same implied per-river noise, 0.57-0.63 dex, which matches Meijer's own
+   S3 68 % band (~0.6 dex). The simplest reading is regression dilution: Meijer's per-river values scatter by
+   about a factor 4, and a log-log fit of observations on such a predictor must have a slope of ~0.6-0.75. That
+   does not by itself show a structural overestimate of the top emitters (V2 red-team 2 reached the same bound).
+   For *prediction* the slope < 1 is still the right correction: it shrinks noisy model values toward the mean.
+4. **Why the pooled V3 slope is ~1.** The low-E cluster (small European rivers, visual) sits low because of
+   the method undercount (and possibly a Europe-specific Meijer bias); the high-E cluster (tropical nets/booms)
+   sits near Meijer. Joining two offset clusters steepens the line. Adding the paired undercount (+0.64 dex)
+   back to the visual units gives slope 0.86 and offset -0.32 dex, inside the attenuation range (0.73-0.88 for
+   sigma_u 0.4-0.6). So the V2 and V3 slopes are consistent once method and noise are accounted for.
+5. **What remains unexplained:** about -0.3 dex (factor 2) below Meijer after the visual correction. Candidates:
+   a Europe-specific Meijer overestimate (low mismanaged waste) and retention between land and the measuring
+   site. Neither can be separated from the method with the present data.
+6. **Data that would break the aliasing:** (a) visual counts with mass in the tropics (Red River 4TU and
+   Odaw exist but are excluded or unpaired); (b) nets or traps on European rivers (Danube nets, Rhine trap
+   are the only ones); (c) more same-river pairs (Kuizenga items + Rhine trap; Saigon visual + nets).

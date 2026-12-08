@@ -125,6 +125,8 @@ def main():
     # site type from the river network
     dist = d.site_dist_to_mouth_km
     d['site_type_checked'] = np.where(dist.isna(), '', np.where(dist <= MOUTH_KM, 'mouth', 'inland'))
+    # Stibora 2026 SI rows carry no country: take it from the matched Meijer outfall
+    d['country'] = d.country.fillna(d.outfall_country)
 
     # overlap with Meijer 2021 and within-database duplicates
     d['meijer_overlap'] = d.in_meijer_si.map({'y': 'same_campaign', 'river': 'same_river'}).fillna('none')

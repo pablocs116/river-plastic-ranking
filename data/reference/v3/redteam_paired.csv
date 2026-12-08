@@ -1,0 +1,17 @@
+outfall_idx,river,obs_id,method_class,variant_role,plastic_t_yr,meijer_t_yr,log_obs_over_meijer
+24282,Danube,stibora2026_danube,surface_visual,primary,1.778,68.8,-1.588
+24282,Danube,procop2024_isaccea,multi_depth,primary,9.5,68.8,-0.8599
+24282,Danube,procop2024_gruia,multi_depth,upstream_site,22.5,68.8,-0.4854
+24282,Danube,procop2024_moldovaveche,multi_depth,upstream_site,48.5,68.8,-0.1518
+24743,Rhine,gnann2026_trap,collection_surface,variant,0.2896,56.19,-2.288
+24743,Rhine,gnann2026_surface,collection_surface,primary,30.01,56.19,-0.2725
+24743,Rhine,gnann2026_linear,collection_surface,variant,321.2,56.19,0.7572
+24743,Rhine,gnann2026_weighted,collection_surface,variant,502.3,56.19,0.9513
+24743,Rhine,gnann2026_northsea,collection_surface,variant,557.6,56.19,0.9967
+24743,Rhine,stibora2026_rhine,surface_visual,variant,8.318,56.19,-0.8297
+24743,Rhine,ef2022_rhine_rotterdam,surface_visual,primary,8.593,56.19,-0.8155
+2968,Citarum,cordova2022_citarum_sea,full_width_net,primary,317.3,883.2,-0.4446
+2968,Citarum,cleancurrents_citarum_2022,collection_surface,primary,211.4,883.2,-0.621
+2968,Citarum,cleancurrents_citarum_2023,collection_surface,primary,437.4,883.2,-0.3052
+2968,Citarum,cleancurrents_citarum_2024,collection_surface,primary,932.7,883.2,0.02369
+2968,Citarum,cleancurrents_citarum_2025,collection_surface,primary,76.55,883.2,-1.062

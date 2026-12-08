@@ -1,0 +1,13 @@
+set,n,sd_logE,sigma_u,expected_slope_if_unbiased
+V2 S3 (64),64,0.9392,0.2,0.9547
+V2 S3 (64),64,0.9392,0.4,0.8186
+V2 S3 (64),64,0.9392,0.6,0.5919
+V2 S3 without Japan,25,1.198,0.2,0.9721
+V2 S3 without Japan,25,1.198,0.4,0.8885
+V2 S3 without Japan,25,1.198,0.6,0.7491
+V3 units,52,1.147,0.2,0.9696
+V3 units,52,1.147,0.4,0.8783
+V3 units,52,1.147,0.6,0.7261
+V3 surface_visual,33,0.9165,0.2,0.9524
+V3 surface_visual,33,0.9165,0.4,0.8095
+V3 surface_visual,33,0.9165,0.6,0.5714
