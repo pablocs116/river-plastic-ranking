@@ -723,3 +723,30 @@ slope λ = var(log T)/var(log E) < 1 with no structural bias at all. Script
   diagnosis. Say: "Meijer's top-ranked values regress toward the mean; consistent with model noise of
   ~0.4 dex; a structural bias cannot be shown with 64 observations."
 
+## Red-team 3 — Japan dominance (2026-12-08): objection PARTLY HOLDS
+
+Script `scripts/v2_redteam_japan.py` → `results/v2/redteam_japan_{jackknife,within,variants,log}`.
+
+| obs | variant | b [95 %] | P(b<1) |
+|---|---|---|---|
+| seasonal k=1 | all 64 | 0.79 [0.52, 1.04] | 0.95 |
+| seasonal k=1 | no Japan (25 obs, 12 countries) | 0.89 [0.61, 1.12] | 0.84 |
+| seasonal k=1 | Japan weighted as one | 0.89 [0.64, 1.14] | 0.81 |
+| seasonal k=1 | Japan as one aggregate obs | 0.89 [0.62, 1.12] | 0.83 |
+| uncorrected | all / no Japan / Japan as one | 0.64 / 0.70 / 0.71 | 0.99 / 0.96 / 0.94 |
+
+- Japan does **not** create the slope through its own trend: its mean residual vs the global line is
+  ~0, and dropping it moves b by +0.07 (uncorrected) / +0.10 (corrected). Every other single country
+  moves b by ≤ 0.08.
+- But Japan's **within-country slope is 0.24** over a narrow range (log E sd 0.42): the observations
+  barely track Meijer inside Japan, which is what attenuation (red-team 2) predicts for a narrow range.
+  Counted as 39 independent points it adds precision the data do not really have. Treated as one
+  source, the corrected slope is ~0.89 with P(b<1) ≈ 0.8.
+- The slope is identified by **between-country** spread (13 countries); the high end rests on the
+  Philippines (3 single-day March campaigns), Thailand, Malaysia, Indonesia, Viet Nam. After the
+  seasonal correction the Philippines sit +0.48 dex above the line and dropping them gives b = 0.71:
+  the top end hinges on three dry-season snapshots.
+- **Consequence:** report the calibration with Japan as one source (b ≈ 0.89, CI 0.6–1.1) next to
+  the all-64 fit; state the effective sample as 13 countries. Combined with red-team 2, the data do
+  not establish a slope below 1.
+
