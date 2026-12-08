@@ -648,3 +648,27 @@ build log `results/v2/phase4_landfill_build_log.txt`.
 - Missing pieces: interceptor catch series (2.4) as a lower bound, and a dumpsite-specific
   covariate (4.5).
 
+## Red-team 1 — Seasonal sampling bias (2026-12-08): objection HOLDS
+
+Objection (user): rainy/dry seasons change plastic flux; if campaigns sampled different
+seasons, annualised observations are not comparable. Script `scripts/v2_seasonality_bias_check.py`
+→ `results/v2/redteam_seasonality_{obs,fits,log}`.
+
+- 51/64 observations are full-year (immune). 13 are partial-year (1–10 months), annualised as mean × 12.
+- S3 supplement (p. 16–17): Meijer's modelled S3 values are scaled to the discharge of the sampled
+  month (daily discharge for Seine, Pasig, Meycuayan, Tullahan, "observed during extreme
+  conditions"). **Pasig, Tullahan, Meycuayan were sampled in March (Manila dry season)**; Kuantan,
+  Pahang and the Chao Phraya single month in November.
+- Seasonal factor s = (Meijer modelled, sampled months, × 12) / (Meijer annual at matched outfall):
+  Tullahan 0.05, Pasig 0.10, Meycuayan 0.15, Kuantan 0.34, Chao Phraya Nov 0.44, Saigon 0.47 …
+  Cengkareng 5.6. s correlates with log E at ρ = −0.84 (the biggest emitters were sampled at low
+  flow), so the bias is not random: **it flattens the slope.**
+- Like-for-like (obs vs Meijer's own month-matched value): b = 0.73 [0.46, 1.15]; no Japan 0.96.
+- Correcting obs by s (k = 1, Meijer's own discharge scaling): **b = 0.79 [0.52, 1.04], P(b<1) = 0.95,
+  LOCO RMSE improves 0.521 → 0.509**. Without Japan 0.89 [0.60, 1.12]. Stress tests k = 2/3 push b to
+  0.95/1.1 but LOCO worsens (0.62/0.81): the data do not support stronger corrections.
+- **Consequence:** the v2 slope 0.635 is partly a dry-season artefact. The overestimation signal
+  survives but is weaker (b ≈ 0.8, CI touching 1) and leans on Japan. Proposed: adopt the k = 1
+  seasonal correction as the v2 baseline (better LOCO, principled: Meijer's own flow scaling) and
+  re-run 5.1/5.2/5.3/figures. Pending user decision.
+

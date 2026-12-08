@@ -1,0 +1,28 @@
+64 obs: 51 full-year, 13 partial-year
+           name country  n_months  season_factor
+       Tullahan     PHL         1           0.05
+          Pasig     PHL         1           0.10
+      Meycuayan     PHL         1           0.15
+        Kuantan     MYS         1           0.34
+Chao Phraya Nov     THA         1           0.44
+         Saigon     VNM         9           0.47
+          Rhine     NLD         2           0.58
+       Ciliwung     IDN         1           0.88
+          Besos     ESP        10           1.02
+         Pahang     MYS         1           1.26
+        Motagua     GTM         7           1.30
+          Seine     FRA         2           1.56
+     Cengkareng     IDN         2           5.61
+
+partial-year obs: Spearman(log s, residual) = +0.60 (p=0.03); Spearman(log s, log E) = -0.84 (p=0.00)
+
+refits with obs / s^k (k=0: as used):
+ k    dataset      a     b  b_lo  b_hi  p_b_lt_1  rmse_loco  motagua_obs_t_yr
+ 0        all  0.424 0.635 0.411 0.898     0.993      0.521          1072.971
+ 0 no_kuantan  0.350 0.688 0.516 1.003     0.973      0.473          1072.971
+ 1        all  0.177 0.791 0.521 1.036     0.954      0.509           826.437
+ 1 no_kuantan  0.109 0.841 0.586 1.080     0.905      0.458           826.437
+ 2        all -0.069 0.948 0.561 1.269     0.599      0.623           636.549
+ 2 no_kuantan -0.131 0.993 0.602 1.289     0.507      0.590           636.549
+ 3        all -0.315 1.105 0.600 1.518     0.373      0.812           490.290
+ 3 no_kuantan -0.371 1.145 0.614 1.538     0.320      0.799           490.290
