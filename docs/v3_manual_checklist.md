@@ -25,7 +25,7 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
      our dataset.)
   4. Record: unit, plastic share (if any), link.
 
-- [ ] **M2 — Spot-check Claude's reading of the European table** (5 min)
+- [x] **M2 — Spot-check Claude's reading of the European table** (5 min) — done: 5/5 identical
   1. Open `data/raw/v3/stibora2026/supp/es6c03752_si_001.pdf`, pages S10–S11 (Table S4).
   2. Open `data/reference/v3/extractions.csv` and filter `source_key = stibora2026`.
   3. Compare 5 rows of your choice (river, lat, lon, Min, Max). Note: Drini's lat/lon are swapped in the

@@ -1,6 +1,6 @@
 item_id,task,status,date,result,file_saved_to,notes
 M1,Trash Wheel weight unit (short vs metric ton) + plastic share by weight,done,2026-12-08,"US short tons: WPB 2026 Annual Report p.28 ""383 tons (more than 767,000 pounds)"". No plastic share by weight published (dumpster dive counts items only).",data/raw/v3/manual/trashwheel/ (Trash Wheel Collection Data.xlsx; WPB 2026 Annual Report.pdf),xlsx extends the series to Oct 2026 (full years to 2025) and adds monthly/daily rainfall; other years reports judged unnecessary
-M2,Spot-check 5 rows of Stibora SI Table S4 vs extractions.csv,,,,,
+M2,Spot-check 5 rows of Stibora SI Table S4 vs extractions.csv,done,2026-12-08,5/5 rows identical to SI Table S4 (checked by user),,
 M3,Confirm Rhine (Gnann 2026) extrapolation reading,,,,,
 M4,Download Clean Currents Coalition Zenodo dataset (latest version),,,,,
 M5,Download Brewster et al. 2025 paper PDF + SI,,,,,
