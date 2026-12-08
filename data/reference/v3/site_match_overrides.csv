@@ -15,5 +15,5 @@ site_lat,site_lon,obs_example,rule,reason
 5.55657,-0.22124,odaw2023_B,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
 5.53756,-0.2196,odaw2023_C,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
 5.53064,-0.22133,odaw2023_D,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
-39.2783,-76.5716,trashwheel_professor_2017,default_confirmed,Baltimore harbour stream; the larger river nearby is the Patapsco (different basin)
+39.2783,-76.5716,trashwheel_professor_2017,exclude,"Harris Creek snaps to outfall 30190, which Meijer S3 assigns to Jones Falls (value-anchored v2 match); streams ~3 km apart in the Inner Harbor: model comparison ambiguous. Catch data kept."
 39.265,-76.6446,trashwheel_gwynnda_2022,default_confirmed,Baltimore harbour stream; the larger river nearby is the Patapsco (different basin)

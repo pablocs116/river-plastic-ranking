@@ -17,7 +17,7 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
 
 ## A. Quick checks (≈ 15 min in total)
 
-- [ ] **M1 — Trash Wheel weight unit** (5 min)
+- [x] **M1 — Trash Wheel weight unit** (5 min) — done: US short tons; no plastic share by weight published
   1. Open https://www.mrtrashwheel.com (FAQ / "Trash Wheel Stats") and the Healthy Harbor reports
      (https://www.healthyharborbaltimore.org).
   2. Find whether "tons" means **US short tons (907 kg)** or **metric tonnes (1,000 kg)**.

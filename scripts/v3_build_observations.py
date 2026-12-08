@@ -2,7 +2,9 @@
 
 Inputs
 - data/reference/v3/extractions.csv   values as reported (hand-extracted, page/table given)
-- data/raw/v3/trashwheel/trashwheel.csv  Baltimore Trash Wheel dumpster weights (TidyTuesday 2024-03-05)
+- data/raw/v3/manual/trashwheel/Trash Wheel Collection Data.xlsx  official Waterfront Partnership of Baltimore
+  dumpster log (to Oct 2026; supplied by the user 2026-12-08). Unit = US short tons: WPB 2026 Annual Report p.28
+  '383 tons (more than 767,000 pounds)' = 2,000 lb/ton.
 Output
 - data/reference/v3/observations.csv : extractions + trash-wheel annual rows, with
   all_litter_t_yr, plastic_t_yr (+ lo/hi) and the conversion chain. Nothing is hand-edited here.
@@ -27,31 +29,39 @@ WHEELS = {
     'Gwynnda Trash Wheel': ('Gwynns Falls', 39.2650, -76.6446, 'n'),
 }
 FIRST_FULL_YEAR = {'Mister Trash Wheel': 2015, 'Professor Trash Wheel': 2017, 'Gwynnda Trash Wheel': 2022}
+LAST_FULL_YEAR = 2025
+SHEETS = {'Mister Trash Wheel': 'Mr. Trash Wheel', 'Professor Trash Wheel': 'Professor Trash Wheel',
+          'Gwynnda Trash Wheel': 'Gwynnda the Good Wheel of the W'}
 
 
 def trashwheel_rows():
-    t = pd.read_csv(ROOT / 'data/raw/v3/trashwheel/trashwheel.csv')
+    xls = pd.ExcelFile(ROOT / 'data/raw/v3/manual/trashwheel/Trash Wheel Collection Data.xlsx')
     rows = []
-    for name, g in t.groupby('Name'):
-        if name not in WHEELS:
-            continue  # Captain Trash Wheel: Masonville Cove (not a river outfall), few dumpsters per year
+    # Captain Trash Wheel (Masonville Cove) is skipped: not a river outfall, few dumpsters per year
+    for name, sheet in SHEETS.items():
+        g = xls.parse(sheet, header=1)
+        # keep dated dumpster rows only: each sheet ends with an undated grand-total row (would double-count)
+        g = g[pd.to_numeric(g['Weight (tons)'], errors='coerce').notna() & pd.to_numeric(g['Year'], errors='coerce').notna()].copy()
+        g['Weight'] = g['Weight (tons)'].astype(float)
+        g['Year'] = g['Year'].astype(int)
         river, lat, lon, inm = WHEELS[name]
         for yr, gy in g.groupby('Year'):
-            if yr < FIRST_FULL_YEAR[name] or yr > 2023:
+            if yr < FIRST_FULL_YEAR[name] or yr > LAST_FULL_YEAR:
                 continue
             r = {c: '' for c in EXTRACTION_COLUMNS}
-            r.update(campaign_id='trashwheel_baltimore', obs_id=f'trashwheel_{name.split()[0].lower()}_{yr}', source_key='trashwheel_tidytuesday2024',
+            r.update(campaign_id='trashwheel_baltimore', obs_id=f'trashwheel_{name.split()[0].lower()}_{yr}', source_key='trashwheel_wpb',
                      river=river, country='USA', site_name=f'{name}, Baltimore Inner Harbor', site_lat=lat, site_lon=lon,
                      coord_quality='approximate (manual check)', site_type='mouth', period_start=f'{yr}-01-01',
                      period_end=f'{yr}-12-31', n_sampling_days=365, method_class='collection_surface', quantity='mass',
-                     value=round(gy.Weight.sum(), 2), unit='ton/yr (US short ton assumed; VERIFY)', material='all_litter',
+                     value=round(gy.Weight.sum(), 2), unit='ton/yr (US short ton)', material='all_litter',
                      mass_estimator='weighed (per dumpster)', capture_device_lower_bound='y',
                      extrapolation='none: sum of dumpster weights in the calendar year', comparable_to_visual='n',
                      paired_method_group='JONESFALLS' if river == 'Jones Falls' else '', in_meijer_si=inm,
-                     source_doi='https://github.com/rfordatascience/tidytuesday/tree/main/data/2024/2024-03-05',
-                     page_table='trashwheel.csv, column Weight', verification='data_file',
+                     source_doi='Waterfront Partnership of Baltimore, Trash Wheel Collection Data.xlsx (Healthy Harbor)',
+                     page_table=f'sheet {sheet!r}, column Weight (tons)', verification='data_file',
                      extracted_by='scripts/v3_build_observations.py',
-                     notes=f'{len(gy)} dumpsters; weight includes organic debris; plastic fraction not in dataset')
+                     notes=f'{len(gy)} dumpsters; weight = all litter + debris (incl. organics); plastic mass share not published '
+                           '(item counts are paddle/bushel sample estimates); rainfall per month in the same file')
             rows.append(r)
     return pd.DataFrame(rows, columns=EXTRACTION_COLUMNS)
 
@@ -70,7 +80,7 @@ def to_t_yr(v, unit):
         return v / 1e3
     if unit == 'log10_kg/yr':
         return 10 ** v / 1e3
-    if unit.startswith('ton/yr (US short ton'):
+    if unit == 'ton/yr (US short ton)':
         return v * SHORT_TON_T
     raise ValueError(f'unknown unit {unit}')
 

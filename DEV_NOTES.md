@@ -950,3 +950,17 @@ The email to The Ocean Cleanup is on hold until L4. Phase L1 (literature search)
 - First look (not L4): RIMMEL rivers (Stibora-harmonised, n = 28) median obs/Meijer = 0.08, slope 0.16, r = 0.28;
   Odaw 17–150 vs Meijer 1,300 t/yr; Rhine/Meuse/IJssel 3–8× below Meijer. New data mostly lie below Meijer.
 
+## Baltimore Trash Wheels: official data (2026-12-08)
+
+User supplied the Waterfront Partnership of Baltimore `Trash Wheel Collection Data.xlsx` (dumpster log to
+Oct 2026, + monthly/daily rainfall, + sampling methodology) and the WPB 2026 Annual Report
+(`data/raw/v3/manual/trashwheel/`). Now the source of the Trash Wheel rows (full years: Mister 2015–2025,
+Professor 2017–2025, Gwynnda 2022–2025).
+- Unit = **US short tons** (report p.28: "383 tons (more than 767,000 pounds)").
+- Each sheet ends with an undated grand-total row: excluded (would double the totals).
+- Item counts are paddle/bushel sample estimates; **no plastic share by weight** anywhere (dumpster dive
+  counts items only). Catches are all litter incl. organic debris → upper bound on plastic, lower bound on
+  litter flux (capture efficiency unknown). Other years' annual reports judged unnecessary.
+- Jones Falls: 124–282 short t/yr (mean 180) all litter vs Meijer outfall 16.9 t/yr plastic and S3 obs 49.3 t/yr.
+- Harris Creek excluded from model comparison: snaps to the same outfall as Jones Falls (30190).
+
