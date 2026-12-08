@@ -234,22 +234,33 @@ improves out-of-country error.
 
 ## Citation
 
-If you use this work, please cite:
+If you use the flux observation database, cite it and the original studies in `data/reference/v3/sources.csv`:
 
 ```bibtex
-@misc{castillo2026riverplastic,
-  author    = {Cabriada, Pablo},
-  title     = {Updated Global River Plastic Emission Ranking (2025)},
+@dataset{cabriadasierra2026fluxdb,
+  author    = {Cabriada Sierra, Pablo},
+  title     = {Harmonised river macroplastic flux observations (V3 database)},
   year      = {2026},
-  publisher = {EarthArXiv},
-  note      = {Preprint. github.com/pablocs116/river-plastic-ranking}
+  version   = {3.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24983625}
 }
 ```
 
-If you use the flux observation database, cite it and the original studies in `data/reference/v3/sources.csv`:
+If you use the recalibration code or the v1/v2 inputs, cite the repository and the raw-data archive:
 
-> Cabriada Sierra, P. (2026). *Harmonised river macroplastic flux observations (V3 database)* (v3.0.0)
-> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24983625
+```bibtex
+@dataset{cabriadasierra2026rawdata,
+  author    = {Cabriada Sierra, Pablo},
+  title     = {River plastic emission ranking: raw input datasets},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.20793131},
+  note      = {Code: https://github.com/pablocs116/river-plastic-ranking}
+}
+```
+
+No preprint or peer-reviewed article exists yet; this section will be updated when one does.
 
 Also cite the original model this work extends:
 

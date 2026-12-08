@@ -229,7 +229,7 @@ the numbers will be regenerated from the recovered raw data first.
 | Raw input data (Zenodo, Dataset) | ✅ published 2026-06-22 | 10.5281/zenodo.20793131 |
 | Code release (git tag → Zenodo software) | ❌ none | — |
 | Results/processed-data archive (Zenodo) | ❌ none | — |
-| Preprint | ❌ none (README badge is a placeholder) | — |
+| Preprint | ❌ none (README citation now points to the Zenodo records; no placeholder) | — |
 | Paper | ❌ not written | — |
 
 ### Sequence when the analysis is final
