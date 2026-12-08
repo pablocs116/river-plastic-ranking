@@ -252,7 +252,7 @@ If you use the recalibration code or the v1/v2 inputs, cite the repository and t
 ```bibtex
 @dataset{cabriadasierra2026rawdata,
   author    = {Cabriada Sierra, Pablo},
-  title     = {River plastic emission ranking: raw input datasets},
+  title     = {River Plastic Emission Ranking --- Updated Model (raw input datasets)},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20793131},
