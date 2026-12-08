@@ -17,3 +17,17 @@ site_lat,site_lon,obs_example,rule,reason
 5.53064,-0.22133,odaw2023_D,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
 39.2783,-76.5716,trashwheel_professor_2017,exclude,"Harris Creek snaps to outfall 30190, which Meijer S3 assigns to Jones Falls (value-anchored v2 match); streams ~3 km apart in the Inner Harbor: model comparison ambiguous. Catch data kept."
 39.265,-76.6446,trashwheel_gwynnda_2022,default_confirmed,Baltimore harbour stream; the larger river nearby is the Patapsco (different basin)
+-6.086916,106.721069,cordova2019_dadap,default_confirmed,Dadap: small river in Tangerang; the larger river nearby is the Cisadane (different outlet)
+-6.107061,106.906308,cordova2019_jakarta7,default_confirmed,Koja outlet (Jakarta canal); larger river nearby = Bekasi/CBL (separate Cordova outlet)
+-6.098314,106.939875,cordova2019_jakarta7,default_confirmed,Cilincing outlet (Jakarta canal); larger river nearby = Bekasi/CBL (separate Cordova outlet)
+-6.095861,106.957564,cordova2019_jakarta7,default_confirmed,Marunda outlet (Jakarta canal); larger river nearby = Bekasi/CBL (separate Cordova outlet)
+17.963069,-76.784139,cleancurrents_kingston_*,default_confirmed,Kingston gully mouth boom; larger river nearby is a different gully/river into the harbour
+17.964461,-76.775381,cleancurrents_kingston_*,default_confirmed,Kingston gully mouth boom; larger river nearby is a different gully/river into the harbour
+17.965431,-76.801744,cleancurrents_kingston_*,default_confirmed,Kingston gully mouth boom; larger river nearby is a different gully/river into the harbour
+17.969389,-76.8095,cleancurrents_kingston_*,default_confirmed,Kingston gully mouth boom; larger river nearby is a different gully/river into the harbour
+17.967923,-76.755179,cleancurrents_kingston_*,default_confirmed,Kingston gully mouth boom; larger river nearby is a different gully/river into the harbour
+17.965812,-76.75905,cleancurrents_kingston_*,default_confirmed,Kingston gully mouth boom; larger river nearby is a different gully/river into the harbour
+13.779778,100.593222,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct
+13.818602,100.589287,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct
+13.8090834,100.588901,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct
+13.779883,100.5931,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct

@@ -57,6 +57,11 @@ test the global models; your interceptor data would fill the large-river gap."*
 Table S4 (36 European rivers, mostly RIMMEL), Gnann 2026 Rhine trap (5 extrapolation variants), Cordova &
 Nurhati 2019 Jakarta (full-width nets, 3 outlet units), Baltimore Trash Wheels (3 wheels, yearly)).
 Blocked/human items: `docs/v3_manual_checklist.md`, findings in `data/reference/v3/manual_findings.csv`.
+**Update 2026-12-08 (manual checklist done except M8):** 120 obs, 57 rivers. Added Clean Currents Coalition
+(29 river-years, 8 rivers, wet-weight collection totals = lower bounds), Cordova et al. 2022 Citarum (to sea),
+Aisyah 2022 Citarum mouth (items only), Sari 2022 Jakarta booms (6 one-day inland catches, no coordinates).
+Multi-site observations (one value for several outlets/devices) take sub-site coordinates from
+`data/reference/v3/multi_sites.csv`; `scripts/v3_match_sites.py` sums Meijer over the union of their outfalls.
 - [ ] Per observation: `obs_id, river, country, site_lat, site_lon, site_type (mouth/estuary/inland),
       period_start, period_end, n_sampling_days, method_class (surface_visual / surface_net /
       collection_surface / multi_compartment / full_depth / model_estimate), depth_covered_m,
@@ -69,7 +74,8 @@ Blocked/human items: `docs/v3_manual_checklist.md`, findings in `data/reference/
 - [ ] Deduplicate against Meijer S1–S3 (same campaign reported twice).
 
 ### L3 — Quality control and matching
-- [ ] Geocode and match each site to HydroRIVERS / Meijer outfalls (inland sites: upstream outfall
+- [~] Geocode and match each site to HydroRIVERS / Meijer outfalls (2026-12-08: 97 of 120 matched; open: Sari 2022 points
+      have no coordinates; Jakarta canals are coarser than HydroRIVERS (7 outlets -> 4 Meijer outfalls)) (inland sites: upstream outfall
       share, see V2 Phase 3.1).
 - [ ] Quality tier per observation (A: full-year, measured mass; B: ≥ 3 months or seasonal coverage;
       C: snapshot / items only). Precision σ_obs from reported bounds, else by tier.

@@ -2,6 +2,10 @@
 
 Inputs
 - data/reference/v3/extractions.csv   values as reported (hand-extracted, page/table given)
+- data/raw/v3/manual/cleancurrents/cccdata_through2025.csv  Clean Currents Coalition monthly collection log
+  (Zenodo 10.5281/zenodo.20736370 v3, CC-BY-4.0; Brewster et al. 2025 doi 10.1016/j.jenvman.2025.126354): kg WET weight
+  per device and month (SI Table S3). One row per river and calendar year with 12 reported months; sub-site
+  coordinates in data/reference/v3/multi_sites.csv.
 - data/raw/v3/manual/trashwheel/Trash Wheel Collection Data.xlsx  official Waterfront Partnership of Baltimore
   dumpster log (to Oct 2026; supplied by the user 2026-12-08). Unit = US short tons: WPB 2026 Annual Report p.28
   '383 tons (more than 767,000 pounds)' = 2,000 lb/ton.
@@ -66,9 +70,51 @@ def trashwheel_rows():
     return pd.DataFrame(rows, columns=EXTRACTION_COLUMNS)
 
 
+CC_RIVERS = {  # river_id in the Zenodo file -> (obs key, river label, ISO3, note)
+    'Tijuana': ('tijuana', 'Tijuana (Los Laureles Canyon)', 'MEX', 'boom in an ephemeral canyon drainage + near-river land-based collection points'),
+    'Kingston': ('kingston', 'Kingston Harbour gullies', 'JAM', 'booms at the mouths of ephemeral gullies'),
+    'Juan Díaz': ('juandiaz', 'Juan Díaz', 'PAN', 'trash wheel; plastic = 50.91% of total debris (sub-sampling), not weighed per month'),
+    'Portoviejo': ('portoviejo', 'Portoviejo', 'ECU', 'boom + conveyor; removed from the river in peak rain season (large woody debris)'),
+    'Athi': ('athi', 'Athi (Nairobi, Ngong)', 'KEN', 'simple barriers on Nairobi tributaries ~390 km inland + land-based collection points; dried before weighing'),
+    'Song Hong': ('songhong', 'Red River (Song Hong)', 'VNM', '15 m bank traps on a river up to 800 m wide'),
+    'Lat Phrao': ('latphrao', 'Lat Phrao canal (Chao Phraya)', 'THA', 'traps spanning a 20 m canal in Bangkok; dried before weighing'),
+    'Citarum': ('citarum', 'Citarum', 'IDN', 'boom + conveyor near Bandung (upper Citarum, ~250 km from the sea)'),
+}
+
+
+def cleancurrents_rows():
+    d = pd.read_csv(ROOT / 'data/raw/v3/manual/cleancurrents/cccdata_through2025.csv', na_values=['NA', 'N/A'])
+    d['plastic_debris'] = pd.to_numeric(d.plastic_debris, errors='coerce')
+    d['all_debris'] = pd.to_numeric(d.all_debris, errors='coerce')
+    d['month'] = pd.to_datetime(d.date, format='%b %Y')
+    rows = []
+    for (rid, yr), g in d.dropna(subset=['plastic_debris']).groupby(['river_id', 'year']):
+        if g.month.nunique() < 12:
+            continue  # only calendar years with all 12 months reported
+        key, river, iso, note = CC_RIVERS[rid]
+        r = {c: '' for c in EXTRACTION_COLUMNS}
+        r.update(campaign_id='cleancurrents', obs_id=f'cleancurrents_{key}_{yr}', source_key='cleancurrents2026',
+                 river=river, country=iso, site_name=f'Clean Currents Coalition devices, {rid} ({g.device.nunique()} devices)',
+                 coord_quality='multi-site: Brewster 2025 Table 1 locations in data/reference/v3/multi_sites.csv (2024-25 devices may differ)',
+                 site_type='inland' if rid in ('Athi', 'Citarum') else 'mouth', period_start=f'{yr}-01', period_end=f'{yr}-12',
+                 n_sampling_days=365, method_class='collection_surface', quantity='mass',
+                 value=round(g.plastic_debris.sum(), 1), unit='kg/yr', material='plastic',
+                 mass_estimator='weighed, wet (SI Table S3)', capture_device_lower_bound='y',
+                 extrapolation='none: sum of monthly device totals in the calendar year', comparable_to_visual='n',
+                 paired_method_group='CITARUM' if rid == 'Citarum' else '', in_meijer_si='n',
+                 source_doi='10.5281/zenodo.20736370', page_table='cccdata_through2025.csv, column plastic_debris (kg)',
+                 verification='data_file', extracted_by='scripts/v3_build_observations.py',
+                 notes=f'{note}; all debris {g.all_debris.sum() / 1e3:.1f} t; partial-width capture, effort varies between years '
+                       '(devices added/removed); collection total, not a river flux')
+        rows.append(r)
+    return pd.DataFrame(rows, columns=EXTRACTION_COLUMNS)
+
+
 def to_t_yr(v, unit):
     if v is None or v == '' or (isinstance(v, float) and np.isnan(v)):
         return np.nan
+    if unit.startswith('items'):
+        return np.nan  # counts: no mass without an item-mass conversion (not done here)
     v = float(v)
     if unit == 't/day':
         return v * 365.25
@@ -87,7 +133,7 @@ def to_t_yr(v, unit):
 
 def main():
     ex = pd.read_csv(REF / 'extractions.csv')
-    df = pd.concat([ex, trashwheel_rows()], ignore_index=True)
+    df = pd.concat([ex, trashwheel_rows(), cleancurrents_rows()], ignore_index=True)
     bad = set(df.method_class) - METHOD_CLASSES
     assert not bad, f'unknown method classes {bad}'
     assert df.obs_id.is_unique, 'duplicate obs_id'
@@ -97,12 +143,12 @@ def main():
         c = to_t_yr(r.value, r.unit)
         if np.isnan(c) and not np.isnan(lo) and not np.isnan(hi):
             c = float(np.sqrt(lo * hi))  # geometric mid-point of a reported range
-        conv = [f'{r.unit} -> t/yr']
+        conv = [f'{r.unit} -> t/yr' if not str(r.unit).startswith('items') else f'{r.unit}: counts only, no mass']
         allit = np.nan
         if r.material == 'all_litter':
             allit = c
             f = r.plastic_mass_frac
-            if pd.notna(f) and f != '':
+            if pd.notna(f) and f != '' and not np.isnan(c):
                 f = float(f)
                 c, lo, hi = c * f, lo * f, hi * f
                 conv.append(f'x plastic mass fraction {f}')

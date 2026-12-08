@@ -1,0 +1,41 @@
+obs_pattern,sub_site,site_lat,site_lon,source,note
+cordova2019_jakarta7,Angke,-6.102802,106.750978,user from Cordova & Nurhati 2019 Fig. 1 (M10),name by west-to-east order of the Methods list
+cordova2019_jakarta7,Pluit,-6.102889,106.767137,user from Cordova & Nurhati 2019 Fig. 1 (M10),name by west-to-east order
+cordova2019_jakarta7,Ciliwung,-6.119771,106.828810,user from Cordova & Nurhati 2019 Fig. 1 (M10),labelled by user
+cordova2019_jakarta7,Kali Item,-6.126310,106.854016,user from Cordova & Nurhati 2019 Fig. 1 (M10),user label 'Saluran Sunter' (Kali Item drains to the Sunter canal)
+cordova2019_jakarta7,Koja,-6.107061,106.906308,user from Cordova & Nurhati 2019 Fig. 1 (M10),name by west-to-east order
+cordova2019_jakarta7,Cilincing,-6.098314,106.939875,user from Cordova & Nurhati 2019 Fig. 1 (M10),name by west-to-east order
+cordova2019_jakarta7,Marunda,-6.095861,106.957564,user from Cordova & Nurhati 2019 Fig. 1 (M10),"ambiguous: Fig. 1 read as 10 circles; alternative -6.097368,106.968534 (~1.2 km east); user unsure, first one used"
+cleancurrents_tijuana_*,1A Los Laureles Canyon,32.523149,-117.091611,Brewster 2025 Table 1 (signs restored),plus land-based collection points (no coordinates)
+cleancurrents_kingston_*,2A,17.963069,-76.784139,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_kingston_*,2B,17.964461,-76.775381,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_kingston_*,2C,17.965431,-76.801744,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_kingston_*,2D,17.969389,-76.8095,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_kingston_*,2E,17.967923,-76.755179,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_kingston_*,2F,17.965812,-76.75905,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_kingston_*,2G,17.97348,-76.814625,Brewster 2025 Table 1 (signs restored),gully mouth boom
+cleancurrents_juandiaz_*,3A,9.029929,-79.442831,Brewster 2025 Table 1 (signs restored),trash wheel
+cleancurrents_portoviejo_*,4A,-1.023135,-80.493174,Brewster 2025 Table 1 (signs restored),boom and conveyor
+cleancurrents_portoviejo_*,4B,-0.816442,-80.511017,Brewster 2025 Table 1 (signs restored),simple boom
+cleancurrents_athi_*,5A,-1.2406,36.8804,Brewster 2025 Table 1 (signs restored),Nairobi area barriers
+cleancurrents_athi_*,5B,-1.306111,36.889722,Brewster 2025 Table 1 (signs restored),
+cleancurrents_athi_*,5C,-1.249707,36.883521,Brewster 2025 Table 1 (signs restored),
+cleancurrents_athi_*,5D,-1.2442,36.891,Brewster 2025 Table 1 (signs restored),
+cleancurrents_athi_*,5E,-1.2533,36.8907,Brewster 2025 Table 1 (signs restored),
+cleancurrents_athi_*,5F,-1.1436,36.5347,Brewster 2025 Table 1 (signs restored),lon as printed (~30 km W of Nairobi); unverified
+cleancurrents_athi_*,5G,-1.1857,36.5114,Brewster 2025 Table 1 (signs restored),lon as printed; unverified
+cleancurrents_athi_*,5H,-1.243818,36.956303,Brewster 2025 Table 1 (signs restored),
+cleancurrents_athi_*,5I,-1.1509,36.5227,Brewster 2025 Table 1 (signs restored),lon as printed; unverified
+cleancurrents_athi_*,5J,-1.1933,37.1161,Brewster 2025 Table 1 (signs restored),
+cleancurrents_songhong_*,6A,20.432111,106.189465,Brewster 2025 Table 1,bank trap on Red River delta
+cleancurrents_songhong_*,6B,20.40424,106.25397,Brewster 2025 Table 1,
+cleancurrents_songhong_*,6C,20.262623,106.12534,Brewster 2025 Table 1,
+cleancurrents_songhong_*,6D,20.3960658,106.282227,Brewster 2025 Table 1,
+cleancurrents_songhong_*,6E,20.3442293,106.370038,Brewster 2025 Table 1,
+cleancurrents_songhong_*,6F,20.312473,106.5216,Brewster 2025 Table 1,
+cleancurrents_latphrao_*,7A,13.779778,100.593222,Brewster 2025 Table 1,canal trap
+cleancurrents_latphrao_*,7B,13.818602,100.589287,Brewster 2025 Table 1,
+cleancurrents_latphrao_*,7C,13.8090834,100.588901,Brewster 2025 Table 1,
+cleancurrents_latphrao_*,7D,13.779883,100.5931,Brewster 2025 Table 1,
+cleancurrents_citarum_*,8A,-6.9180222,107.475883,Brewster 2025 Table 1 (signs restored),boom and conveyor near Bandung (upper Citarum)
+cleancurrents_citarum_*,8B,-6.9300194,107.494744,Brewster 2025 Table 1 (signs restored),manual in-river collection from May 2023

@@ -13,9 +13,13 @@ Sites where a reach with >= 5x the upstream area lies within WIDE_KM (big rivers
 midpoints can be > SNAP_KM from a bridge) are flagged 'larger_river_nearby'; the decision per site is in
 data/reference/v3/site_match_overrides.csv: 'default_confirmed', 'largest_within_15km',
 'outfall:<idx>' (force a Meijer outfall, e.g. v2's curated match) or 'exclude'.
+Multi-site observations (one value for several outlets or devices, no site_lat/lon) take their sub-sites from
+data/reference/v3/multi_sites.csv (obs_pattern is an fnmatch pattern on obs_id); Meijer is summed over the union
+of the sub-sites' outfalls (status 'ok_multi').
 Output: data/reference/v3/site_matches.csv (one row per obs_id).
 """
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 SNAP_KM = 5.0
 DELTA_KM = 25.0
 WIDE_KM = 15.0
+DEBUG = '--debug' in sys.argv
 
 
 def hav_km(lon1, lat1, lon2, lat2):
@@ -45,20 +50,16 @@ def main():
     ov_f = ROOT / 'data/reference/v3/site_match_overrides.csv'
     ov = pd.read_csv(ov_f) if ov_f.exists() else pd.DataFrame(columns=['site_lat', 'site_lon', 'rule', 'reason'])
     ov = {(round(a, 5), round(b, 5)): (r, why) for a, b, r, why in ov[['site_lat', 'site_lon', 'rule', 'reason']].values}
-    cache = {}
-    for _, s in sites.iterrows():
-        la, lo = float(s.site_lat), float(s.site_lon)
+    def match_site(la, lo):
         box = (np.abs(y - la) < 0.2) & (np.abs(x - lo) < 0.2 / max(np.cos(np.radians(la)), 0.2))
         idx = np.where(box)[0]
         d = hav_km(lo, la, x[idx], y[idx])
         near, wide = idx[d <= SNAP_KM], idx[d <= WIDE_KM]
         rule, why = ov.get((round(la, 5), round(lo, 5)), ('default', ''))
         if rule.startswith('exclude'):
-            cache[(la, lo)] = dict(match_status='excluded', match_note=why)
-            continue
+            return dict(match_status='excluded', match_note=why), []
         if len(near) == 0 and rule != 'largest_within_15km':
-            cache[(la, lo)] = dict(match_status='no_reach_within_5km')
-            continue
+            return dict(match_status='no_reach_within_5km'), []
         flag = ''
         if rule == 'largest_within_15km':
             i = wide[np.argmax(up[wide])]
@@ -81,19 +82,63 @@ def main():
                  site_HYRIV_ID=hid[i], site_upland_km2=float(up[i]), site_dist_to_mouth_km=float(dd[i]),
                  snap_km=float(hav_km(lo, la, x[i], y[i])), outlet_HYRIV_ID=out_id, outlet_upland_km2=float(up[j]),
                  upstream_area_frac=float(up[i] / up[j]) if up[j] > 0 else np.nan,
-                 outfall_idx=';'.join(map(str, own)), n_outfalls=len(own),
-                 meijer_ton_yr=rk.loc[own, 'meijer_ton_yr'].sum() if len(own) else np.nan,
-                 E_plastic_only=rk.loc[own, 'E_plastic_only'].sum() if len(own) else np.nan,
-                 v2_ton_yr=rk.loc[own, 'v2_ton_yr'].sum() if len(own) else np.nan,
-                 outfall_country=';'.join(sorted(set(rk.loc[own, 'country_iso']))) if len(own) else '',
-                 delta_outfalls_25km=len(delta),
-                 delta_meijer_ton_yr=rk.loc[delta, 'meijer_ton_yr'].sum())
+                 delta_outfalls_25km=len(delta), delta_meijer_ton_yr=rk.loc[delta, 'meijer_ton_yr'].sum())
+        return r, list(own)
+
+    def model_cols(own):
+        own = pd.Index(own)
+        return dict(outfall_idx=';'.join(map(str, own)), n_outfalls=len(own),
+                    meijer_ton_yr=rk.loc[own, 'meijer_ton_yr'].sum() if len(own) else np.nan,
+                    E_plastic_only=rk.loc[own, 'E_plastic_only'].sum() if len(own) else np.nan,
+                    v2_ton_yr=rk.loc[own, 'v2_ton_yr'].sum() if len(own) else np.nan,
+                    outfall_country=';'.join(sorted(set(rk.loc[own, 'country_iso']))) if len(own) else '')
+
+    cache = {}
+    for _, s in sites.iterrows():
+        la, lo = float(s.site_lat), float(s.site_lon)
+        r, own = match_site(la, lo)
+        if own or r['match_status'] not in ('excluded', 'no_reach_within_5km'):
+            r.update(model_cols(own))
         cache[(la, lo)] = r
+
+    # multi-site observations (one reported value for several outlets / devices): match every sub-site,
+    # sum Meijer over the union of their outfalls (each outfall counted once)
+    ms_f = ROOT / 'data/reference/v3/multi_sites.csv'
+    ms = pd.read_csv(ms_f) if ms_f.exists() else pd.DataFrame(columns=['obs_pattern', 'sub_site', 'site_lat', 'site_lon'])
+
+    def match_multi(obs_id):
+        sub = ms[[fnmatch(obs_id, pat) for pat in ms.obs_pattern]]
+        if sub.empty:
+            return None
+        parts, own_all, stat = [], [], []
+        for _, q in sub.iterrows():
+            r, own = match_site(float(q.site_lat), float(q.site_lon))
+            stat.append(f"{q.sub_site}:{r['match_status']}")
+            own_all += [o for o in own if o not in own_all]
+            r['outfalls'] = ';'.join(map(str, own))
+            parts.append(r)
+            if DEBUG:
+                print(obs_id, q.sub_site, {k: r.get(k) for k in ('match_status', 'site_HYRIV_ID', 'site_upland_km2', 'snap_km', 'outlet_HYRIV_ID', 'outlet_upland_km2', 'outfalls')})
+        ok = [p for p in parts if 'site_upland_km2' in p]
+        outl = {p['outlet_HYRIV_ID']: p['outlet_upland_km2'] for p in ok}
+        # upstream area: per outlet the largest sub-site (sub-sites on one river are usually nested), summed over outlets
+        site_up = {o: max(p['site_upland_km2'] for p in ok if p['outlet_HYRIV_ID'] == o) for o in outl}
+        r = dict(match_status=('ok_multi' if own_all else 'multi_no_outfall'), match_rule='multi_site',
+                 match_note='; '.join(stat), n_sub_sites=len(sub),
+                 site_upland_km2=sum(site_up.values()),
+                 site_dist_to_mouth_km=float(np.mean([p['site_dist_to_mouth_km'] for p in ok])) if ok else np.nan,
+                 outlet_upland_km2=sum(outl.values()),
+                 upstream_area_frac=sum(site_up.values()) / sum(outl.values()) if outl else np.nan,
+                 delta_outfalls_25km=max([p['delta_outfalls_25km'] for p in ok], default=0))
+        r.update(model_cols(own_all))
+        return r
+
     rows = []
     for _, o in obs.iterrows():
         r = dict(obs_id=o.obs_id, river=o.river, country=o.country)
         if pd.isna(o.site_lat):
-            r['match_status'] = 'no_coordinates'
+            mm = match_multi(o.obs_id)
+            r.update(mm if mm is not None else {'match_status': 'no_coordinates'})
         else:
             r.update(cache[(float(o.site_lat), float(o.site_lon))])
         rows.append(r)
@@ -103,8 +148,8 @@ def main():
     print(m.match_status.value_counts().to_string())
     cols = ['obs_id', 'river', 'site_upland_km2', 'site_dist_to_mouth_km', 'upstream_area_frac', 'n_outfalls',
             'outfall_country', 'meijer_ton_yr', 'delta_outfalls_25km']
-    print(m[m.match_status == 'ok'].drop_duplicates('river')[cols].round(2).to_string(index=False))
-    print(m[~m.match_status.isin(['ok'])].drop_duplicates(['river', 'match_status'])[['obs_id', 'river', 'match_status', 'site_upland_km2']].to_string(index=False))
+    print(m[m.match_status.isin(['ok', 'ok_multi'])].drop_duplicates('river')[cols].round(2).to_string(index=False))
+    print(m[~m.match_status.isin(['ok', 'ok_multi'])].drop_duplicates(['river', 'match_status'])[['obs_id', 'river', 'match_status', 'site_upland_km2']].to_string(index=False))
 
 
 if __name__ == '__main__':

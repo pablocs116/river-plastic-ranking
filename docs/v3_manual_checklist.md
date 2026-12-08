@@ -32,7 +32,7 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
      PDF; Claude corrected that on purpose.
   4. Record: "5/5 match" or which rows differ.
 
-- [ ] **M3 — Confirm the Rhine reading** (5 min)
+- [x] **M3 — Confirm the Rhine reading** (5 min) — done: agree; ~30 t/yr plastic is the visual-comparable value
   1. Open https://pmc.ncbi.nlm.nih.gov/articles/PMC12863643/ (Gnann et al. 2026).
   2. In *Results* find "surface flux ... 202.6 tonnes" and "linear ML discharge ... 2,169.0 t";
      in *Methods* find how the linear model is defined.
@@ -43,29 +43,29 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
 
 ## B. Downloads that are blocked for Claude (≈ 30–45 min)
 
-- [ ] **M4 — Clean Currents Coalition dataset** (10 min) — *highest value*
+- [x] **M4 — Clean Currents Coalition dataset** (10 min) — done: Zenodo 10.5281/zenodo.20736370 v3, CC-BY-4.0
   1. Go to https://zenodo.org and search `Clean Currents Coalition` (or open the paper
      https://doi.org/10.1016/j.jenvman.2025.126354 → "Data availability" → Zenodo link).
   2. Take the **latest version** (should run to 2025; ~v3). Note its DOI and licence.
   3. Download **all** files (CSV + README) into `data/raw/v3/manual/cleancurrents/`.
   4. Record: Zenodo DOI, version, licence, file names.
 
-- [ ] **M5 — Clean Currents paper PDF** (5 min, needs library access; skip if none)
+- [x] **M5 — Clean Currents paper PDF** (5 min, needs library access; skip if none) — done: wet-weight collection totals, not fluxes
   1. https://doi.org/10.1016/j.jenvman.2025.126354 → download PDF (and supplementary material).
   2. Save to `data/raw/v3/manual/brewster2025/`.
 
-- [ ] **M6 — Citarum, Java (~1 t/day)** (10 min)
+- [x] **M6 — Citarum, Java (~1 t/day)** (10 min) — done: Cordova et al. 2022 MPB 175:113338
   1. Search Google Scholar for `Citarum floating litter flux tonnes per day` / `Citarum macroplastic
      river outlet` (an AGRIS record mentions 1.01 ± 0.19 t/day reaching the sea).
   2. If you find the paper, save the PDF to `data/raw/v3/manual/citarum/`.
   3. Record: title, authors, year, DOI.
 
-- [ ] **M7 — RiSIM, Japan camera monitoring** (5 min, needs library access; optional)
+- [x] **M7 — RiSIM, Japan camera monitoring** (5 min, needs library access; optional) — done: SI only, 3 days on a small river, not used
   1. https://doi.org/10.1016/j.watres.2025.124678 (Kataoka et al. 2025, Water Research) → PDF +
      supplementary data.
   2. Save to `data/raw/v3/manual/risim/`.
 
-- [ ] **M10 — Coordinates of the Jakarta river outlets** (10 min)
+- [x] **M10 — Coordinates of the Jakarta river outlets** (10 min) — done: in multi_sites.csv; Marunda ambiguous (2 candidate points)
   1. Open https://pmc.ncbi.nlm.nih.gov/articles/PMC6904567/ (Cordova & Nurhati 2019), Figure 1 (map of
      the 9 outlets).
   2. In Google Maps, find where each river meets Jakarta Bay: **Dadap, Angke, Pluit, Ciliwung, Kali Item,
