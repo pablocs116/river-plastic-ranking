@@ -627,3 +627,24 @@ build log `results/v2/phase4_landfill_build_log.txt`.
 - **Phase 4 status:** 4.1 landfill, 4.2 seasonality proxy and runoff (3.5) all rejected. The
   v2 model stays log-log on `E_plastic_only`; 5.1/5.2 outputs stand.
 
+## V2 Phase 5.3 — Motagua case study (2026-12-08)
+
+`notebooks/10_motagua_case_study{,_executed}.ipynb` → `results/v2/phase5_motagua_ladder.png`.
+
+| | t/yr | dex vs observed |
+|---|---|---|
+| v2, out-of-country fit | 84 | −1.11 |
+| v2, all 64 (CI 51–181, PI 7–850) | 89 | −1.08 |
+| Meijer 2021 | 232 | −0.66 |
+| **observed (S3, 7 months annualised)** | **1,073** | 0 |
+| TOC claim "up to" | 20,000 | +1.27 |
+
+- Motagua is **under**-predicted (×12.7 LOO), the opposite of the typical top emitter. The
+  calibration (slope < 1) pulls it further down than raw Meijer.
+- The TOC claim sits 1.27 dex (×19) above the only observation; nothing here supports it
+  as an annual plastic flux.
+- Gap closed by tested covariates (LOO residual): best is landfill L = 50 km at 12 %, with the
+  wrong sign; runoff pixel 5 %; everything else ≤ 2 % or worse. **No accepted covariate closes the gap.**
+- Missing pieces: interceptor catch series (2.4) as a lower bound, and a dumpsite-specific
+  covariate (4.5).
+
