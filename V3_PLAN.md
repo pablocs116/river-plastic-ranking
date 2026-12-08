@@ -62,23 +62,27 @@ Blocked/human items: `docs/v3_manual_checklist.md`, findings in `data/reference/
 Aisyah 2022 Citarum mouth (items only), Sari 2022 Jakarta booms (6 one-day inland catches, no coordinates).
 Multi-site observations (one value for several outlets/devices) take sub-site coordinates from
 `data/reference/v3/multi_sites.csv`; `scripts/v3_match_sites.py` sums Meijer over the union of their outfalls.
-- [ ] Per observation: `obs_id, river, country, site_lat, site_lon, site_type (mouth/estuary/inland),
+- [x] Per observation: `obs_id, river, country, site_lat, site_lon, site_type (mouth/estuary/inland),
       period_start, period_end, n_sampling_days, method_class (surface_visual / surface_net /
       collection_surface / multi_compartment / full_depth / model_estimate), depth_covered_m,
       width_covered_frac, size_cutoff_cm, quantity (mass / items), value, unit, plastic_only (y/n),
       mass_conversion (local / regional / global item mass), uncertainty_lo, uncertainty_hi,
       depth_or_width_correction_applied, capture_device_lower_bound, mass_estimator (mean/median item mass,
       weighed), paired_method_group, source_doi, page_table, extracted_by, notes`.
-- [ ] Harmonise to **t/yr of plastic**, keeping the raw value and every conversion step; flag
+- [x] Harmonise to **t/yr of plastic**, keeping the raw value and every conversion step; flag
       items→mass conversions and annualisation from short campaigns (seasonal factor as in V2).
-- [ ] Deduplicate against Meijer S1–S3 (same campaign reported twice).
+- [x] Deduplicate against Meijer S1–S3 (same campaign reported twice). 2026-12-08: `meijer_overlap` and
+      `variant_role` in `observations_qc.csv` (`scripts/v3_qc.py`).
 
 ### L3 — Quality control and matching
-- [~] Geocode and match each site to HydroRIVERS / Meijer outfalls (2026-12-08: 97 of 120 matched; open: Sari 2022 points
-      have no coordinates; Jakarta canals are coarser than HydroRIVERS (7 outlets -> 4 Meijer outfalls)) (inland sites: upstream outfall
+- [x] Geocode and match each site to HydroRIVERS / Meijer outfalls (2026-12-08: 97 of 120 matched; not matched by
+      design: Mekong (inland delta) and Harris Creek excluded, Sari 2022 points have no coordinates; Jakarta canals are
+      coarser than HydroRIVERS (7 outlets -> 4 Meijer outfalls)) (inland sites: upstream outfall
       share, see V2 Phase 3.1).
-- [ ] Quality tier per observation (A: full-year, measured mass; B: ≥ 3 months or seasonal coverage;
+- [x] Quality tier per observation (A: full-year, measured mass; B: ≥ 3 months or seasonal coverage;
       C: snapshot / items only). Precision σ_obs from reported bounds, else by tier.
+      2026-12-08: done in `scripts/v3_qc.py` (A 62, B 43, C 15; 71 usable for model tests). Seasonal
+      correction for partial-year obs uses ERA5 basin runoff (V2 red-team 1); Meijer monthly values only exist for S3 rivers.
 
 ### L4 — Re-validation
 - [ ] Re-run the V2 calibration and all red-teams on the new database, by method class and tier.

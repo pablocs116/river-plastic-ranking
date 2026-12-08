@@ -964,3 +964,26 @@ Professor 2017–2025, Gwynnda 2022–2025).
 - Jones Falls: 124–282 short t/yr (mean 180) all litter vs Meijer outfall 16.9 t/yr plastic and S3 obs 49.3 t/yr.
 - Harris Creek excluded from model comparison: snaps to the same outfall as Jones Falls (30190).
 
+
+## V3 manual sources + L2/L3 QC (2026-12-08, evening)
+
+Manual checklist done (M1–M7, M9, M10; M8 on hold). Findings per item in `data/reference/v3/manual_findings.csv`.
+- **Added:** Clean Currents Coalition (Zenodo 10.5281/zenodo.20736370 v3; 29 river-years, 8 rivers; WET kg of
+  device catch = lower bounds, not fluxes), Cordova et al. 2022 Citarum (1.01 ± 0.19 t/day all debris to the
+  sea, 86 % plastic), Aisyah 2022 Citarum mouth (items only), Sari 2022 Jakarta booms (one-day inland catches,
+  no coordinates), Jakarta outlet coordinates read from Cordova & Nurhati 2019 Fig. 1 (Marunda ambiguous).
+  120 observations, 57 rivers.
+- **Multi-site matching:** one value for several outlets/devices → sub-sites in `data/reference/v3/multi_sites.csv`;
+  Meijer summed over the union of their outfalls; upstream area = per outlet the largest sub-site.
+  HydroRIVERS is coarser than Jakarta's canals (7 outlets → 4 Meijer outfalls).
+- **Gotcha:** Brewster 2025 Table 1 prints coordinates without minus signs, and three Athi sites (5F, 5G, 5I) as
+  D.MMSS (e.g. 1.1436, 36.5347 = 1°14′36″ S, 36°53′47″ E). Fixed in `multi_sites.csv`.
+- **L2/L3 QC:** `scripts/v3_qc.py` → `data/reference/v3/observations_qc.csv`: coverage, ERA5 seasonal factor for
+  partial-year mass observations (V2 red-team-1 method), plastic_t_yr_ann, mass basis, tier A/B/C, σ_obs
+  (reported bounds → interannual SD of multi-year series → tier median; floor 0.1 dex), site type from the
+  network, Meijer overlap (same_campaign: Ems, Weser, Mister Trash Wheel; same_river: 13), variant role
+  (Gnann: surface flux primary; Stibora's Rhine/Meuse/IJssel = re-harmonisation; Odaw: mouth site D primary).
+- Result: 71 observations usable for a model test (50 analysis units, 48 rivers, 11 countries; tier A 34,
+  B 37; 29 are capture-device lower bounds). Odaw seasonal factor 0.40 (Mar–May runoff) → ×2.5 annualisation.
+- First look (not L4): measured fluxes mostly below Meijer (Citarum 0.36, Jakarta-7 0.23, Bekasi 0.75), but
+  Dadap ×5.7 and the Athi cleanup catch alone ×22 above Meijer (Athi includes land-based collection points).
