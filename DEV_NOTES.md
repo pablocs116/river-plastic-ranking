@@ -750,3 +750,26 @@ Script `scripts/v2_redteam_japan.py` → `results/v2/redteam_japan_{jackknife,wi
   the all-64 fit; state the effective sample as 13 countries. Combined with red-team 2, the data do
   not establish a slope below 1.
 
+## Red-team 4 — Non-random selection of observed rivers (2026-12-08): objection PARTLY HOLDS
+
+Script `scripts/v2_redteam_selection.py` → `results/v2/redteam_selection_{range,countries,regions,log}`.
+
+- **Range.** Observations span E = 4.5 … 55,000 t/yr (observation units). 21,617 outfalls (68 %) lie
+  *below* that range: 2.2 % of Meijer's emission but **13.1 % of v2's**. So 11 of the
+  share points v2 moves come from extrapolating the slope below the data. Nothing is above the range
+  (the Pasig is both #1 and observed).
+- **The redistribution survives inside the observed range:** restricted to in-range outfalls, the top-1000
+  share drops 73 % (Meijer) → 46 % (v2). The *ordering* claim is supported; the size of the gain for small
+  rivers is an extrapolation.
+- **Countries.** The 13 observed countries hold 54 % of Meijer's emission (the Philippines alone 35 %). No
+  observations for India (12.6 %), China (7.0 %), Myanmar, Brazil, Bangladesh, Nigeria, Türkiye … By
+  region: **South Asia (16 %), Sub-Saharan Africa (6.5 %), Middle East & North Africa: zero observations**;
+  East Asia & Pacific has 53 of 64 observations (39 of them Japan).
+- LOCO RMSE (0.5 dex) measures transfer to an unseen country, but only among the observed, mostly
+  East-Asian/European countries. It says nothing about South Asia or Africa.
+- Caveat: observation units are sums of outfalls (prefectures), so the per-outfall range is narrower than
+  the observation range. See red-team 5 (scale mismatch).
+- **Consequence:** state the domain of validity: emissions-ranked rivers with E ≳ 5 t/yr in observed
+  regions. Flag South Asia / Africa estimates and the small-river share as extrapolations. The
+  redistribution among large rivers is the supported finding.
+

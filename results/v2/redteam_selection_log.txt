@@ -1,0 +1,43 @@
+observed E range (obs units): 4.51 .. 55029 t/yr
+                n_outfalls  meijer_share  v2_share  delta_share_pp
+E_plastic_only                                                    
+below                21617         0.022     0.131          10.916
+inside               10202         0.978     0.869         -10.916
+above                    0         0.000     0.000           0.000
+inside-range only, top-1000 share meijer_ton_yr: 0.734
+inside-range only, top-1000 share v2_ton_yr: 0.456
+
+share of global emission in countries with >= 1 observation:
+ meijer_share  v2_share  n_countries_obs
+        0.543     0.511               13
+
+top 15 countries by Meijer emission:
+             share_meijer  has_obs
+country_iso                       
+PHL                 0.354     True
+IND                 0.126    False
+MYS                 0.072     True
+CHN                 0.070    False
+IDN                 0.055     True
+MMR                 0.039    False
+BRA                 0.038    False
+VNM                 0.028     True
+BGD                 0.024    False
+THA                 0.021     True
+NGA                 0.019    False
+TUR                 0.014    False
+CMR                 0.010    False
+LKA                 0.010    False
+HTI                 0.007    False
+
+by World Bank region:
+                          meijer_ton_yr  v2_ton_yr  n_obs  n_obs_countries
+region                                                                    
+E. Asia & Pacific                 0.649      0.622     53                6
+S. Asia                           0.160      0.143      0                0
+L. Amer. & the Caribbean          0.092      0.129      1                1
+Sub-Saharan Africa                0.065      0.051      0                0
+Eur. & Cent. Asia                 0.020      0.029      9                5
+Mid. East & N. Africa             0.013      0.017      0                0
+N. Amer.                          0.003      0.009      1                1
+(none)                            0.000      0.000      0                0
