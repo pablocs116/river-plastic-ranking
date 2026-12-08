@@ -1,0 +1,72 @@
+cand_id,river,country,status,source_key,reason,l1_priority
+E1,Rhine,DE,extracted,gnann2026,,High
+E2,Rhine,CH/DE/NL,extracted,kuizenga2023,items/h only,Medium
+E3,"Rhine, Meuse, IJssel, Waal",NL,extracted,vanemmerik2022_ef,,High (full year)
+E4,"Rhine, Meuse, IJssel",NL,to_extract,,EGU abstract only; find the paper,Medium (find paper)
+E5,Meuse,NL,to_extract,,"flood factor context (items/h, inland Meuse)",High (flood factor)
+E6,Rhine,NL,rejected,,"depth-profile evidence, no flux",Low (dedupe; depth evidence)
+E7,Nieuwe Maas,NL,rejected,,"depth-profile evidence, no flux",Medium (depth factor)
+E8,"Waal, Rhine, IJssel",NL,rejected,,"depth-profile evidence, no flux",Low
+E9,Rhine branches,NL,rejected,,"depth-profile evidence, no flux",Low
+E10,"Rhine, Po, Danube, Dalälven",NL/IT/RO/SE,to_extract,,values only as cited by Gnann 2026; find the original report,Medium
+E11,Rhine,DE/NL,rejected,,values only as cited by Gnann 2026,Medium
+E12,Seine,FR,rejected,,duplicate of the Seine series already in stibora2026 / Meijer,Low (dedupe)
+E13,Seine estuary,FR,rejected,,"upper-bound hybrid estimate, not a measurement",Medium (flag hybrid)
+E14,Danube,AT,to_extract,,Hainburg 15-80 kg/day; check the macro fraction (Liedermann 2018 itself has no macro flux),Medium (check macro fraction)
+E15,Danube,AT,rejected,,"micro/meso (pellets, flakes)",Low (micro/meso)
+E16,Danube,RO,extracted,procop2024,,Medium (check size classes)
+E17,"12 Italian rivers (incl. Tiber, Sarno, Po)",IT,to_extract,,"ISPRA agency data, per-river values not in the text; data request","High (full year, agency)"
+E18,Tiber,IT,rejected,,Tiber already in stibora2026,Low
+E19,3 SE Black Sea rivers (names VERIFY),TR,to_extract,,"Black Sea rivers, items only; partly in stibora2026 (Chorokhi, Rioni, Supsa, Natanebi)",Medium
+E20,10 Black Sea rivers (incl. Fırtına),UA/RU/GE/TR,to_extract,,"Black Sea rivers, items only; partly in stibora2026",Medium
+E21,Thames,UK,rejected,,"submerged item count, not a flux","Low (count, not flux)"
+E22,Amsterdam canals (Westerdok),NL,rejected,,"urban canal, not a river",Low (canal)
+A1,Odaw,Ghana,extracted,odaw2023,,High (only SSA site)
+A2,Odaw (10 catchment sites),Ghana,to_extract,,"Odaw catchment sites (items/h, inland)",Medium
+A3,Athi–Nairobi system,Kenya,extracted,cleancurrents,Athi via the Clean Currents Zenodo CSV,High via Clean Currents CSV
+A4,Black River (Salt River system),South Africa,to_extract,,"boom catch, gross waste; needs a plastic fraction and period",Medium
+A5,Big & Little Lotus,South Africa,rejected,,"gross waste, no period",Low
+A6,Cape Town rivers (aggregate),South Africa,rejected,,"aggregate, no per-river split",Low (no per-river split)
+A7,3 stormwater outlets,South Africa,to_extract,,extrapolated stormwater outlets (hybrid),Medium (hybrid)
+A8,Umgeni (Durban rivers),South Africa,rejected,,booms overtopped in floods; no period split,Low
+A9,unnamed river,Tanzania,to_extract,,not read,Low
+S1,Mekong upstream,Cambodia,extracted,mekong2023,excluded from the model test (above the delta),High
+S2,Mekong downstream (Tsubasa Br.),Cambodia,extracted,mekong2023,,High
+S3,Tonlé Sap (Prek Pnov),Cambodia,extracted,mekong2023,,High (not net export)
+S4,Bassac (Monivong Br.),Cambodia,extracted,mekong2023,,High
+S5,Mekong confluence,Cambodia,extracted,haberstroh2021,"variant, unreconciled with mekong2023",High (depth ratio)
+S6,Red River + Duong,Vietnam,extracted,vanthi2024,4TU raw counts; excluded from the model test (above the delta),High (open multi-month data)
+S7,Saigon,Vietnam,rejected,,"hyacinth entrapment, not a flux (read 2026-12-08)",Medium
+S8,Saigon,Vietnam,rejected,,Saigon already in the Meijer SI / V2 set,Low (dedupe)
+S9,Tullahan,Philippines,to_extract,,"Talavera 2024, PDF downloaded; items/h",Medium
+S10,"Pasig, Tullahan, Meycauayan",Philippines,rejected,,Manila rivers already in the Meijer SI,Low (dedupe)
+S11,"9 outlets to Jakarta Bay (Cengkareng, Angke, Ciliwung outlets, Marunda…; list VERIFY)",Indonesia,extracted,cordova2019,,High
+S12,"Jakarta, 5 canalised sections",Indonesia,rejected,,Jakarta already in the Meijer SI,Low (dedupe)
+S13,Citarum,Indonesia,extracted,cordova2022,,High
+S14,Citarum,Indonesia,extracted,aisyah2022,items only,Low
+S15,Cimandiri,Indonesia,extracted,cordova2023,,High
+S16,Klang,Malaysia,to_extract,,"van Emmerik 2020 crowd-based, PDF downloaded; items/h",Medium
+S17,Klang,Malaysia,to_extract,,not verified,Low
+S18,Bago (Yangon trib.),Myanmar,extracted,hurley2025,items/h only,Medium
+S19,7 Japanese rivers (RiSIM),Japan,rejected,,RiSIM: absolute fluxes not published (M7),High (replaces Nihei model rows)
+S20,"Edo (Noda Br.), Ohori",Japan,rejected,,"Kataoka & Nihei 2020: method paper, per-width flux",Medium
+S21,Nakdong,South Korea,to_extract,,Korean-language report,Medium
+S22,Klang,Malaysia,to_extract,,"interceptor, width covered unknown",Medium
+S23,Trombay & Malad creeks,India,rejected,,"total waste, no period",Low (only South Asian number)
+S24,Bali / East Java small rivers,Indonesia,rejected,,no per-river split,Low (no per-river split)
+S25,Ganga (Kanpur) + Mangaluru,India,rejected,,no verifiable per-river values,Low
+L1,Tamandaré + Tucunduba,Brazil,extracted,rosa2024,excluded from the model test (basin too small),High (only LatAm net-flux study)
+L2,"Acará, Guamá, Guajará Bay + above",Brazil,to_extract,,possible Guamá main stem,Medium (possible Guamá main stem)
+L3,17 rivers to Guanabara Bay,Brazil,rejected,,no per-river split (data request to INEA),Medium (request INEA per-barrier data)
+L4,Rio Las Vacas (Motagua trib.),Guatemala,to_extract,,data request to The Ocean Cleanup,Medium (data request)
+L5,Ozama,Dominican Rep.,to_extract,,Ozama; derived rate only,Medium
+L6,"Kingston gullies (Barnes, Tivoli, Sandy…)",Jamaica,extracted,cleancurrents,Kingston via Clean Currents,Medium (KHCP impact report)
+L7,Juan Díaz,Panama,extracted,cleancurrents,Juan Díaz via Clean Currents,High (calendar years)
+L8,Matías Hernández,Panama,rejected,,"cumulative total, no period",Low
+L9,"Jones Falls, Harris Creek, Masonville, Gwynns Falls",USA,extracted,trashwheel,,High (only open event-level record)
+L10,Ballona Creek,USA,to_extract,,boom width covered not stated,Medium
+L11,Nash Run (Anacostia trib.),USA,rejected,,pre-2014 period,Low (pre-2014 period)
+L12,Chilean rivers (N–S gradient),Chile,to_extract,,rates not extracted,Medium
+M1,"8 rivers (MX, JM, PA, EC, KE, VN, TH, ID)",multi,extracted,cleancurrents,,High
+M2,24 locations (Europe + Asia),7 countries,to_extract,,site table not extracted,High (site table)
+M3,42 European rivers,11 countries,extracted,stibora2026,,High
