@@ -9,6 +9,9 @@ authors:
 repository-code: "https://github.com/pablocs116/river-plastic-ranking"
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.24983625
+    description: "V3 database: harmonised river macroplastic flux observations (Zenodo, v3.0.0)"
+  - type: doi
     value: 10.5281/zenodo.20793131
     description: "Raw input datasets (Zenodo archive)"
 license: MIT

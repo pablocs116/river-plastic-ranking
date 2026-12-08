@@ -23,6 +23,7 @@ OUT = ROOT / 'data/zenodo_v3'
 DATA = ['observations_qc.csv', 'extractions.csv', 'observations.csv', 'site_matches.csv', 'multi_sites.csv',
         'site_match_overrides.csv', 'sources.csv', 'lit_candidates.csv', 'audit_extractions.csv', 'manual_findings.csv']
 CODE = ['v3_build_observations.py', 'v3_match_sites.py', 'v3_qc.py', 'v3_audit_extractions.py', 'v3_release.py']
+DOI = '10.5281/zenodo.24983625'  # Zenodo DOI reserved for the V3 database record
 TITLE = 'Harmonised river macroplastic flux observations (V3 database)'
 AUTHOR = dict(family='Cabriada Sierra', given='Pablo', affiliation='Universidad de Zaragoza',
               orcid='0009-0001-0699-4013')
@@ -73,6 +74,7 @@ type: dataset
 version: "{v}"
 date-released: "{date.today().isoformat()}"
 license: CC-BY-4.0
+doi: "{DOI}"
 authors:
   - family-names: "{AUTHOR['family']}"
     given-names: "{AUTHOR['given']}"
@@ -99,7 +101,7 @@ repository-code: "https://github.com/pablocs116/river-plastic-ranking"
             f"flagged for model comparison. Each value is traceable to a page or table of its source and was re-located "
             f"in the source text. See README.md for columns, methods and limitations.</p>")
     meta = dict(metadata=dict(
-        title=TITLE, upload_type='dataset', version=v, description=desc, access_right='open', license='cc-by-4.0',
+        title=TITLE, upload_type='dataset', version=v, description=desc, access_right='open', license='cc-by-4.0', doi=DOI,
         creators=[dict(name=f"{AUTHOR['family']}, {AUTHOR['given']}", affiliation=AUTHOR['affiliation'], orcid=AUTHOR['orcid'])],
         keywords=['river plastic', 'macroplastic', 'plastic flux', 'marine litter', 'model validation', 'Meijer 2021', 'HydroRIVERS'],
         related_identifiers=[

@@ -100,6 +100,9 @@ the source PDFs are not redistributed.
 
 ## Licence and citation
 
+Cite as: Cabriada Sierra, P. (2026). *Harmonised river macroplastic flux observations (V3 database)* (v3.0.0)
+[Data set]. Zenodo. https://doi.org/10.5281/zenodo.24983625
+
 Database: **CC BY 4.0**. The values are factual data from the cited sources; please also cite the original
 studies (`sources.csv`), in particular when using single rivers. Data reused under their own terms: Clean Currents
 Coalition (CC BY 4.0), van Thi et al. 4TU dataset (CC0), Meijer et al. (2021) outfall emissions, HydroRIVERS
