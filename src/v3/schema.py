@@ -21,6 +21,7 @@ EXTRACTION_COLUMNS = [
     'extrapolation',        # free text: how the source scaled up (width, depth, discharge, population)
     'comparable_to_visual', # y/n: is this variant comparable to surface visual counts (same extrapolation logic)?
     'paired_method_group',  # same river, different methods
+    'campaign_id',          # same field campaign reported by several sources (keep one per campaign in analysis)
     'in_meijer_si',         # y / river / n
     'source_doi', 'page_table', 'verification',  # verification: full_text / data_file / abstract / manual_pending
     'extracted_by', 'notes',

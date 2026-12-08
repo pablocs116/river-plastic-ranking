@@ -1,0 +1,19 @@
+site_lat,site_lon,obs_example,rule,reason
+53.54,8.57,stibora2026_weser,outfall:24864,v2 high-confidence S3 match (location+s3_value); HydroRIVERS Weser main stem ends ~25 km upstream of the Bremerhaven site
+39.2847,-76.6062,trashwheel_mister_2015,outfall:30190,v2 high-confidence S3 match for Jones Falls (location+s3_value); approximate wheel coordinates snapped to the neighbouring outfall
+11.730851,104.983018,mekong2023_up_wet,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+11.534125,105.055145,mekong2023_down_wet,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+11.462558,104.979622,mekong2023_bassac_wet,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+11.661339,104.866375,mekong2023_tonlesap_wet,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+11.752342,105.003625,mekong2023_up_dry,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+11.275617,105.279131,mekong2023_down_dry,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+11.530877,104.933064,mekong2023_bassac_dry,exclude,"Mekong system at Phnom Penh: ~300 km inland, above a delta with ~9 Mekong mouths + Bassac, Tonle Sap flow reverses; needs a basin-level model comparison (not one outfall)"
+41.21,-8.61,stibora2026_leca,default_confirmed,small coastal stream near Porto sampled by RIMMEL; the larger river nearby is the Douro (separate site)
+41.03,-8.65,stibora2026_prego,default_confirmed,small coastal stream near Porto sampled by RIMMEL; the larger river nearby is the Douro (separate site)
+41.09,-8.66,stibora2026_valaderes,default_confirmed,small coastal stream near Porto sampled by RIMMEL; the larger river nearby is the Douro (separate site)
+5.56863,-0.21775,odaw2023_A,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
+5.55657,-0.22124,odaw2023_B,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
+5.53756,-0.2196,odaw2023_C,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
+5.53064,-0.22133,odaw2023_D,default_confirmed,"Odaw (~250 km2 urban basin, Accra); larger rivers nearby are different basins"
+39.2783,-76.5716,trashwheel_professor_2017,default_confirmed,Baltimore harbour stream; the larger river nearby is the Patapsco (different basin)
+39.265,-76.6446,trashwheel_gwynnda_2022,default_confirmed,Baltimore harbour stream; the larger river nearby is the Patapsco (different basin)

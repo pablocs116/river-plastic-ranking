@@ -40,7 +40,7 @@ def trashwheel_rows():
             if yr < FIRST_FULL_YEAR[name] or yr > 2023:
                 continue
             r = {c: '' for c in EXTRACTION_COLUMNS}
-            r.update(obs_id=f'trashwheel_{name.split()[0].lower()}_{yr}', source_key='trashwheel_tidytuesday2024',
+            r.update(campaign_id='trashwheel_baltimore', obs_id=f'trashwheel_{name.split()[0].lower()}_{yr}', source_key='trashwheel_tidytuesday2024',
                      river=river, country='USA', site_name=f'{name}, Baltimore Inner Harbor', site_lat=lat, site_lon=lon,
                      coord_quality='approximate (manual check)', site_type='mouth', period_start=f'{yr}-01-01',
                      period_end=f'{yr}-12-31', n_sampling_days=365, method_class='collection_surface', quantity='mass',
@@ -64,6 +64,8 @@ def to_t_yr(v, unit):
         return v * 365.25
     if unit == 't/yr':
         return v
+    if unit == 'kg/day':
+        return v * 365.25 / 1e3
     if unit == 'kg/yr':
         return v / 1e3
     if unit == 'log10_kg/yr':

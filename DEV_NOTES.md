@@ -935,3 +935,18 @@ The email to The Ocean Cleanup is on hold until L4. Phase L1 (literature search)
 - Access: Europe PMC full-text API and Frontiers work with curl; Zenodo API (403), Nature (login redirect),
   Elsevier are blocked → manual checklist.
 
+## V3 L2/L3 progress (2026-12-08, later)
+
+- Added: Mekong (van Emmerik 2023; wet nets + dry bridge counts, 4 sites), Odaw (Pinto 2023; Table 2 = period
+  means, text = typical values, consistent), Rhine–Meuse 1-year counts (van Emmerik et al. 2022, Earth's
+  Future; Rhine at Rotterdam 1.3–56.8 t/yr plastic depending only on item-mass statistics, ×40).
+  77 observations, 47 rivers. `campaign_id` added for deduplication (e.g. Stibora's Rhine/Meuse/IJssel = the
+  Earth's Future campaign).
+- L3: `scripts/v3_match_sites.py` → `data/reference/v3/site_matches.csv` (HydroRIVERS snap, NEXT_DOWN to the
+  outlet, Meijer outfall(s), upstream area share; flags sites with a ≥5× larger river within 15 km).
+  Decisions in `data/reference/v3/site_match_overrides.csv`: Weser and Jones Falls use v2's high-confidence
+  outfalls; Mekong excluded (inland delta, flow reversal: needs a basin-level comparison); small streams
+  confirmed. Automatic matches agree with v2's curated matches for 7/9 overlapping rivers.
+- First look (not L4): RIMMEL rivers (Stibora-harmonised, n = 28) median obs/Meijer = 0.08, slope 0.16, r = 0.28;
+  Odaw 17–150 vs Meijer 1,300 t/yr; Rhine/Meuse/IJssel 3–8× below Meijer. New data mostly lie below Meijer.
+

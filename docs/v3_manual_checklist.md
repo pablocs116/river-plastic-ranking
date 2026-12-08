@@ -65,14 +65,22 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
      supplementary data.
   2. Save to `data/raw/v3/manual/risim/`.
 
+- [ ] **M10 — Coordinates of the Jakarta river outlets** (10 min)
+  1. Open https://pmc.ncbi.nlm.nih.gov/articles/PMC6904567/ (Cordova & Nurhati 2019), Figure 1 (map of
+     the 9 outlets).
+  2. In Google Maps, find where each river meets Jakarta Bay: **Dadap, Angke, Pluit, Ciliwung, Kali Item,
+     Koja, Cilincing, Marunda, Bekasi**. Right-click the river mouth → copy the coordinates.
+  3. Record them in `manual_findings.csv` (row M10, `result` column), e.g.
+     `Dadap -6.08,106.70; Angke ...`. Approximate is fine (± 500 m).
+
 ## C. Contacts (only after A–B; drafts can be prepared by Claude)
 
 - [ ] **M8 — Ocean Cleanup interceptor logs**: on hold until the database is ready (V3_PLAN L5).
-- [ ] **M9 — Odaw (Ghana) authors**: only if Claude cannot resolve the table-vs-text discrepancy
-  after reading the paper (Claude will tell you).
+- [x] **M9 — Odaw (Ghana) authors**: not needed. Claude resolved it: Table 2 gives period means
+  (incl. a rain event), the text gives typical values; Table 2 is internally consistent.
 
 ---
 
 ### What Claude does meanwhile (no action needed)
-Mekong, Odaw, Rhine–Meuse year-long series (Earth's Future), Kuizenga Rhine, Belém, Cimandiri,
-geocoding of the Jakarta outlets, and matching all sites to HydroRIVERS / Meijer outfalls.
+Done 2026-12-08: Mekong, Odaw, Rhine–Meuse year-long series (Earth's Future), matching of all sites to
+HydroRIVERS / Meijer outfalls. Still to do by Claude: Kuizenga Rhine (items only), Belém, Cimandiri.
