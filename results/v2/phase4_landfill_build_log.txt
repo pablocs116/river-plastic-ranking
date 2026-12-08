@@ -1,0 +1,1036 @@
+landfills: 58,228, total area 9,175 km2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:37: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  cx, cy = lf.geometry.centroid.x.values, lf.geometry.centroid.y.values
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -180,+50: 3 landfills, 29 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -180,+60: 1 landfills, 2 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -170,+50: 5 landfills, 2,777 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -170,+60: 23 landfills, 13,485 reaches, snapped 21
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -160,+50: 6 landfills, 6,875 reaches, snapped 6
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -160,+60: 16 landfills, 25,210 reaches, snapped 16
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -150,+60: 40 landfills, 27,582 reaches, snapped 40
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -150,+70: 1 landfills, 12 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -140,+50: 11 landfills, 15,922 reaches, snapped 10
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -140,+60: 125 landfills, 16,715 reaches, snapped 125
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -130,+30: 75 landfills, 5,722 reaches, snapped 75
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -130,+40: 115 landfills, 39,226 reaches, snapped 114
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -130,+50: 111 landfills, 50,354 reaches, snapped 111
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -130,+60: 5 landfills, 10,863 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -130,+70: 1 landfills, 5 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -120,+20: 6 landfills, 2,600 reaches, snapped 6
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -120,+30: 238 landfills, 40,537 reaches, snapped 237
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -120,+40: 131 landfills, 47,366 reaches, snapped 131
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -120,+50: 167 landfills, 33,433 reaches, snapped 167
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -120,+60: 43 landfills, 12,351 reaches, snapped 43
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -120,+70: 1 landfills, 6 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -110,+10: 23 landfills, 3,225 reaches, snapped 23
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -110,+20: 76 landfills, 43,185 reaches, snapped 75
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -110,+30: 205 landfills, 47,698 reaches, snapped 205
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -110,+40: 111 landfills, 41,959 reaches, snapped 111
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -110,+50: 181 landfills, 35,748 reaches, snapped 181
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -110,+60: 2 landfills, 9 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,-10: 4 landfills, 36 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,+10: 119 landfills, 40,645 reaches, snapped 119
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,+20: 81 landfills, 18,969 reaches, snapped 76
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,+30: 224 landfills, 55,769 reaches, snapped 224
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,+40: 271 landfills, 41,881 reaches, snapped 271
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,+50: 143 landfills, 27,449 reaches, snapped 143
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -100,+60: 8 landfills, 6,876 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,-10: 16 landfills, 2,209 reaches, snapped 15
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+0: 41 landfills, 10,052 reaches, snapped 41
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+10: 84 landfills, 39,356 reaches, snapped 79
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+20: 239 landfills, 9,501 reaches, snapped 235
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+30: 801 landfills, 67,585 reaches, snapped 801
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+40: 1,027 landfills, 50,981 reaches, snapped 1,027
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+50: 16 landfills, 14,928 reaches, snapped 16
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+60: 9 landfills, 3,768 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -90,+70: 2 landfills, 494 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,-60: 3 landfills, 2,704 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,-50: 17 landfills, 24,779 reaches, snapped 16
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,-40: 204 landfills, 18,457 reaches, snapped 204
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,-30: 228 landfills, 3,815 reaches, snapped 228
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,-20: 58 landfills, 46,257 reaches, snapped 58
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,-10: 42 landfills, 167,284 reaches, snapped 42
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+0: 99 landfills, 139,544 reaches, snapped 99
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+10: 62 landfills, 8,577 reaches, snapped 60
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+20: 79 landfills, 3,920 reaches, snapped 76
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+30: 229 landfills, 15,340 reaches, snapped 228
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+40: 1,094 landfills, 63,807 reaches, snapped 1,090
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+50: 13 landfills, 6,134 reaches, snapped 13
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+60: 11 landfills, 4,741 reaches, snapped 10
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -80,+70: 1 landfills, 2 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,-60: 3 landfills, 574 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,-50: 10 landfills, 13,736 reaches, snapped 10
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,-40: 253 landfills, 39,080 reaches, snapped 253
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,-30: 308 landfills, 51,323 reaches, snapped 308
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,-20: 290 landfills, 60,640 reaches, snapped 290
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,-10: 5 landfills, 62,774 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+0: 12 landfills, 73,529 reaches, snapped 12
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+10: 137 landfills, 4,672 reaches, snapped 117
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+40: 461 landfills, 24,627 reaches, snapped 457
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+50: 63 landfills, 47,736 reaches, snapped 63
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+60: 13 landfills, 7,900 reaches, snapped 10
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+70: 2 landfills, 126 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -70,+80: 1 landfills, 1 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,-60: 1 landfills, 4 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,-40: 94 landfills, 33,658 reaches, snapped 94
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,-30: 157 landfills, 78,184 reaches, snapped 157
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,-20: 22 landfills, 53,355 reaches, snapped 22
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,-10: 5 landfills, 42,155 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,+0: 13 landfills, 55,580 reaches, snapped 13
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,+10: 1 landfills, 23 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,+40: 89 landfills, 9,415 reaches, snapped 81
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,+50: 31 landfills, 8,411 reaches, snapped 30
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,+60: 16 landfills, 2,312 reaches, snapped 6
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -60,+70: 7 landfills, 2,560 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -50,-30: 171 landfills, 33,878 reaches, snapped 171
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -50,-20: 141 landfills, 65,705 reaches, snapped 141
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -50,-10: 63 landfills, 73,608 reaches, snapped 63
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -50,+60: 5 landfills, 1,111 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -40,-20: 27 landfills, 8,230 reaches, snapped 27
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -40,-10: 172 landfills, 17,152 reaches, snapped 172
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -40,+60: 6 landfills, 118 reaches, snapped 6
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -30,+60: 12 landfills, 3,898 reaches, snapped 11
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -30,+70: 2 landfills, 3 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -20,+0: 8 landfills, 14,752 reaches, snapped 8
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -20,+10: 93 landfills, 35,695 reaches, snapped 92
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -20,+20: 63 landfills, 21,711 reaches, snapped 56
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -20,+30: 14 landfills, 18 reaches, snapped 13
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -20,+60: 7 landfills, 6,331 reaches, snapped 7
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+0: 73 landfills, 33,570 reaches, snapped 73
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+10: 297 landfills, 24,229 reaches, snapped 297
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+20: 9 landfills, 11,018 reaches, snapped 9
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+30: 751 landfills, 34,997 reaches, snapped 735
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+40: 881 landfills, 27,056 reaches, snapped 876
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+50: 1,884 landfills, 26,255 reaches, snapped 1,877
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile -10,+60: 13 landfills, 205 reaches, snapped 13
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+0: 172 landfills, 47,524 reaches, snapped 172
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+10: 29 landfills, 39,557 reaches, snapped 29
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+20: 54 landfills, 27,331 reaches, snapped 54
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+30: 214 landfills, 32,100 reaches, snapped 214
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+40: 3,893 landfills, 42,300 reaches, snapped 3,892
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+50: 2,063 landfills, 20,370 reaches, snapped 2,055
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +0,+60: 54 landfills, 9,195 reaches, snapped 54
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,-40: 58 landfills, 4,257 reaches, snapped 58
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,-30: 84 landfills, 25,492 reaches, snapped 84
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,-20: 18 landfills, 29,381 reaches, snapped 18
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,-10: 3 landfills, 60 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+0: 18 landfills, 40,334 reaches, snapped 18
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+10: 4 landfills, 10,239 reaches, snapped 4
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+20: 28 landfills, 12,853 reaches, snapped 28
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+30: 327 landfills, 13,021 reaches, snapped 319
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+40: 3,603 landfills, 42,475 reaches, snapped 3,590
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+50: 2,772 landfills, 26,447 reaches, snapped 2,764
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+60: 114 landfills, 28,368 reaches, snapped 114
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +10,+70: 12 landfills, 578 reaches, snapped 12
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,-40: 82 landfills, 19,044 reaches, snapped 82
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,-30: 1,782 landfills, 50,607 reaches, snapped 1,782
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,-20: 482 landfills, 51,294 reaches, snapped 482
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,-10: 22 landfills, 45,742 reaches, snapped 22
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+0: 3 landfills, 4,993 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+20: 32 landfills, 5,437 reaches, snapped 32
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+30: 501 landfills, 14,452 reaches, snapped 470
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+40: 3,305 landfills, 40,042 reaches, snapped 3,305
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+50: 1,239 landfills, 30,863 reaches, snapped 1,238
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+60: 531 landfills, 22,613 reaches, snapped 518
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +20,+70: 6 landfills, 562 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,-40: 8 landfills, 192 reaches, snapped 8
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,-30: 595 landfills, 20,415 reaches, snapped 593
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,-20: 122 landfills, 32,366 reaches, snapped 122
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,-10: 109 landfills, 55,510 reaches, snapped 109
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+0: 99 landfills, 48,107 reaches, snapped 99
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+10: 45 landfills, 20,374 reaches, snapped 45
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+20: 85 landfills, 34,019 reaches, snapped 85
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+30: 906 landfills, 36,394 reaches, snapped 902
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+40: 2,810 landfills, 26,247 reaches, snapped 2,809
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+50: 1,451 landfills, 37,399 reaches, snapped 1,451
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +30,+60: 290 landfills, 21,324 reaches, snapped 289
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,-30: 6 landfills, 6,310 reaches, snapped 6
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,-20: 23 landfills, 13,631 reaches, snapped 16
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+0: 2 landfills, 4,873 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+10: 44 landfills, 21,863 reaches, snapped 44
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+20: 225 landfills, 41,774 reaches, snapped 223
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+30: 782 landfills, 49,561 reaches, snapped 782
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+40: 835 landfills, 40,126 reaches, snapped 835
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+50: 1,106 landfills, 38,330 reaches, snapped 1,106
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +40,+60: 105 landfills, 21,352 reaches, snapped 102
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+10: 43 landfills, 3,924 reaches, snapped 43
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+20: 156 landfills, 20,089 reaches, snapped 145
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+30: 792 landfills, 38,625 reaches, snapped 792
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+40: 48 landfills, 27,825 reaches, snapped 48
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+50: 1,185 landfills, 38,109 reaches, snapped 1,185
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+60: 162 landfills, 28,403 reaches, snapped 162
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +50,+70: 4 landfills, 1,686 reaches, snapped 4
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +60,+20: 58 landfills, 20,539 reaches, snapped 57
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +60,+30: 129 landfills, 33,286 reaches, snapped 129
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +60,+40: 424 landfills, 39,336 reaches, snapped 424
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +60,+50: 781 landfills, 36,564 reaches, snapped 781
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +60,+60: 100 landfills, 29,612 reaches, snapped 100
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +60,+70: 2 landfills, 8 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+0: 81 landfills, 4,385 reaches, snapped 62
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+10: 365 landfills, 52,749 reaches, snapped 365
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+20: 96 landfills, 52,247 reaches, snapped 96
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+30: 89 landfills, 55,641 reaches, snapped 89
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+40: 258 landfills, 43,723 reaches, snapped 258
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+50: 270 landfills, 36,366 reaches, snapped 269
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+60: 39 landfills, 16,687 reaches, snapped 39
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +70,+70: 37 landfills, 437 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+0: 26 landfills, 4,542 reaches, snapped 26
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+10: 214 landfills, 11,050 reaches, snapped 214
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+20: 181 landfills, 86,100 reaches, snapped 181
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+30: 19 landfills, 35,488 reaches, snapped 19
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+40: 182 landfills, 39,963 reaches, snapped 182
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+50: 982 landfills, 35,879 reaches, snapped 982
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+60: 37 landfills, 22,615 reaches, snapped 37
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +80,+70: 1 landfills, 1 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+0: 24 landfills, 17,898 reaches, snapped 19
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+10: 32 landfills, 50,042 reaches, snapped 31
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+20: 136 landfills, 169,314 reaches, snapped 136
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+30: 162 landfills, 53,130 reaches, snapped 162
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+40: 294 landfills, 43,783 reaches, snapped 294
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+50: 202 landfills, 32,505 reaches, snapped 202
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +90,+60: 3 landfills, 3,582 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,-10: 95 landfills, 45,537 reaches, snapped 95
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+0: 69 landfills, 29,554 reaches, snapped 68
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+10: 79 landfills, 82,391 reaches, snapped 77
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+20: 500 landfills, 85,373 reaches, snapped 500
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+30: 284 landfills, 58,718 reaches, snapped 284
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+40: 180 landfills, 40,061 reaches, snapped 180
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+50: 143 landfills, 30,776 reaches, snapped 143
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+60: 2 landfills, 6,879 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +100,+70: 2 landfills, 19 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,-40: 52 landfills, 10,294 reaches, snapped 51
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,-30: 29 landfills, 28,113 reaches, snapped 27
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,-10: 112 landfills, 45,984 reaches, snapped 111
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+0: 17 landfills, 40,177 reaches, snapped 16
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+10: 9 landfills, 942 reaches, snapped 5
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+20: 315 landfills, 85,100 reaches, snapped 310
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+30: 558 landfills, 51,336 reaches, snapped 556
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+40: 210 landfills, 44,704 reaches, snapped 210
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+50: 96 landfills, 37,951 reaches, snapped 96
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+60: 63 landfills, 20,070 reaches, snapped 63
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +110,+70: 3 landfills, 748 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,-40: 27 landfills, 12,805 reaches, snapped 27
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,-30: 21 landfills, 50,285 reaches, snapped 21
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,-20: 19 landfills, 18,813 reaches, snapped 19
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,-10: 24 landfills, 16,610 reaches, snapped 22
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+0: 36 landfills, 15,097 reaches, snapped 35
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+10: 147 landfills, 26,507 reaches, snapped 124
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+20: 110 landfills, 9,620 reaches, snapped 97
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+30: 396 landfills, 17,273 reaches, snapped 381
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+40: 408 landfills, 42,821 reaches, snapped 408
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+50: 78 landfills, 25,163 reaches, snapped 78
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+60: 39 landfills, 19,841 reaches, snapped 39
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +120,+70: 4 landfills, 538 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,-40: 42 landfills, 13,386 reaches, snapped 41
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,-30: 36 landfills, 39,624 reaches, snapped 36
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,-20: 41 landfills, 36,509 reaches, snapped 40
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,-10: 3 landfills, 10,277 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,+0: 4 landfills, 35 reaches, snapped 4
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,+30: 177 landfills, 25,713 reaches, snapped 170
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,+40: 114 landfills, 17,957 reaches, snapped 100
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,+50: 67 landfills, 36,208 reaches, snapped 67
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,+60: 31 landfills, 20,860 reaches, snapped 31
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +130,+70: 9 landfills, 654 reaches, snapped 9
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,-50: 26 landfills, 4,988 reaches, snapped 26
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,-40: 227 landfills, 37,358 reaches, snapped 227
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,-30: 49 landfills, 48,184 reaches, snapped 49
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,-20: 10 landfills, 16,688 reaches, snapped 10
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,-10: 14 landfills, 50,654 reaches, snapped 12
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,+10: 4 landfills, 93 reaches, snapped 3
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,+30: 151 landfills, 2,701 reaches, snapped 151
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,+40: 53 landfills, 11,237 reaches, snapped 53
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,+50: 10 landfills, 5,016 reaches, snapped 9
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,+60: 24 landfills, 22,014 reaches, snapped 24
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +140,+70: 2 landfills, 68 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +150,-40: 92 landfills, 5,296 reaches, snapped 88
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +150,-30: 91 landfills, 9,943 reaches, snapped 90
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +150,-10: 2 landfills, 24 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +150,+0: 1 landfills, 27 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +150,+50: 17 landfills, 12,755 reaches, snapped 16
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +150,+60: 36 landfills, 20,548 reaches, snapped 36
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +160,-50: 32 landfills, 7,391 reaches, snapped 31
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +160,-30: 39 landfills, 1,323 reaches, snapped 39
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +160,-20: 1 landfills, 22 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +160,-10: 1 landfills, 2 reaches, snapped 1
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +160,+50: 2 landfills, 330 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +160,+60: 19 landfills, 15,747 reaches, snapped 19
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +170,-50: 106 landfills, 12,414 reaches, snapped 106
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +170,-40: 76 landfills, 10,766 reaches, snapped 76
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +170,-20: 2 landfills, 1,161 reaches, snapped 2
+/mnt/c/Users/pablo/Documents/GithubRepos/river-plastic-ranking/scripts/build_landfill_pressure.py:53: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  scale = 1 / np.cos(np.radians(sub.geometry.centroid.y.values))
+tile +170,+60: 13 landfills, 14,627 reaches, snapped 12
+outfalls with a reach: 31,792/31,819
+outfalls with upstream landfill (3 km, no decay): 2,816; median among them 0.117 km2
+Motagua outfall 28545: {'MAIN_RIV': 70936730.0, 'DIST_DN_KM': 0.0, 'lf_n_s1': 7.0, 'lf_km2_s1_L50': 0.0, 'lf_km2_s1_L200': 0.069, 'lf_km2_s1_L1000': 0.288, 'lf_km2_s1_Linf': 0.413, 'lf_n_s3': 8.0, 'lf_km2_s3_L50': 0.0, 'lf_km2_s3_L200': 0.071, 'lf_km2_s3_L1000': 0.302, 'lf_km2_s3_Linf': 0.433, 'lf_n_s5': 8.0, 'lf_km2_s5_L50': 0.0, 'lf_km2_s5_L200': 0.071, 'lf_km2_s5_L1000': 0.302, 'lf_km2_s5_Linf': 0.433}
+347.53 s, 1137660 KB

@@ -100,11 +100,15 @@ Priority order:
 
 Log every attempt, including failures, in `DEV_NOTES.md`.
 
+**Status (2026-12-08):** 4.1 landfill **rejected** (negative sign in all variants; OSM
+landfills proxy good waste management), 4.2 monthly seasonality proxy **rejected**, ERA5
+runoff (3.5) **rejected**. 4.3–4.5 not started. See DEV_NOTES.
+
 ---
 
 ## Phase 5 — Outputs
 
-- [x] **5.1** (done 2026-12-08; landfill (4.1) to be added if it passes; see DEV_NOTES for the median-vs-mean caveat) `data/processed/v2/ranking_v2.csv`: all outfalls, with the final estimate, 95 % CI and rank. Also include the change vs Meijer and vs v1.
+- [x] **5.1** (done 2026-12-08; 4.1 landfill rejected so the model is final as is; see DEV_NOTES for the median-vs-mean caveat) `data/processed/v2/ranking_v2.csv`: all outfalls, with the final estimate, 95 % CI and rank. Also include the change vs Meijer and vs v1.
 - [x] **5.2** (done 2026-12-08: 8 cities = 15–18 % Meijer vs 4–6 % v2; see DEV_NOTES) **The Ocean Cleanup 30 Cities view**: aggregate outfalls per coastal city (radius or catchment-based) and compute each city's share of the global total under Meijer vs v2.
   - Announced cities so far: Panama City, Mumbai, Manila, Montego Bay, Jakarta, Kuala Lumpur, Bangkok, Los Angeles.
   - Add a "candidates for the remaining cities" list: high-ranked v2 cities not yet announced.

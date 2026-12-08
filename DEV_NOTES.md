@@ -604,3 +604,26 @@ factor); the catchment rule credits a city with its whole basin, which over-attr
 for cities on big rivers (Patna, Kolkata); the full candidate list includes overlapping
 metros (flagged in `overlaps`).
 
+## V2 Phase 4.1 — Landfill pressure: rejected (2026-12-08)
+
+Data: Overture/OSM, 58,228 landfill polygons (see 4.1 above). `build_landfill_pressure.py`
+(~6 min) → `data/processed/v2/landfill_pressure_outfalls.csv`; test
+`v2_phase4_covariates.py landfill` → `results/v2/phase4_landfill_{cv,summary,log}`,
+build log `results/v2/phase4_landfill_build_log.txt`.
+
+- 2,816 outfalls have upstream landfill (3 km snap); 47/64 observations nonzero.
+  Motagua: 8 landfills, 0.43 km² upstream (incl. Guatemala City "Basurero Zona 3", 0.32 km²).
+- **Primary (3 km, no decay): rejected.** LOCO RMSE 0.521 → 0.531, **negative coefficient**
+  (−0.04), Motagua residual does not shrink (1.105 → 1.123), new Elbe outlier.
+- All 12 variants have a negative sign. Short-decay variants (L = 50 km) lower LOCO RMSE
+  (to 0.501–0.508) and the Motagua residual (to ~0.97), but with the wrong sign, so they fail
+  the a-priori acceptance. Not adopted (and choosing them post hoc would be overfitting).
+- Interpretation: the largest upstream landfill areas are in DEU/FRA/NLD/ITA/JPN (Rhine
+  104 km², Elbe 97, Seine 21). OSM `landuse=landfill` maps engineered/sanitary sites,
+  densest where waste management is good, so it proxies *good* management, not leakage. It
+  cannot isolate open dumps like Zona 3. A dumpsite-specific source (e.g. Cottom et al. 2024
+  uncollected waste, 4.5) would be needed; an income × landfill interaction was not tried
+  (post hoc at n = 64).
+- **Phase 4 status:** 4.1 landfill, 4.2 seasonality proxy and runoff (3.5) all rejected. The
+  v2 model stays log-log on `E_plastic_only`; 5.1/5.2 outputs stand.
+

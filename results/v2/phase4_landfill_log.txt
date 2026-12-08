@@ -1,0 +1,84 @@
+   dataset       covariate   coef  rmse_loco  rmse_loo  spearman_loco  motagua_loo_resid  n_outliers_gt1          new_outliers  n_obs_nonzero  pass_loco  pass_sign  pass_motagua  pass_spearman  pass_outliers accept
+       all        baseline    NaN      0.521     0.513          0.682              1.105               5                                  NaN       True      False         False           True           True   None
+       all   lf_km2_s1_L50 -0.147      0.508     0.511          0.695              1.015               5                  Elbe           44.0       True      False          True           True          False  False
+       all  lf_km2_s1_L200 -0.071      0.522     0.519          0.697              1.102               5                  Elbe           44.0      False      False          True           True          False  False
+       all lf_km2_s1_L1000 -0.040      0.532     0.523          0.683              1.127               6                  Elbe           44.0      False      False         False           True          False  False
+       all  lf_km2_s1_Linf -0.033      0.535     0.523          0.674              1.130               6                  Elbe           44.0      False      False         False           True          False  False
+       all   lf_km2_s3_L50 -0.166      0.503     0.505          0.693              0.979               4                  Elbe           47.0       True      False          True           True          False  False
+       all  lf_km2_s3_L200 -0.085      0.516     0.517          0.693              1.091               5                  Elbe           47.0       True      False          True           True          False  False
+       all lf_km2_s3_L1000 -0.049      0.528     0.522          0.692              1.120               5                  Elbe           47.0      False      False         False           True          False  False
+       all  lf_km2_s3_Linf -0.041      0.531     0.523          0.688              1.123               6                  Elbe           47.0      False      False         False           True          False  False
+       all   lf_km2_s5_L50 -0.170      0.501     0.503          0.688              0.971               4                  Elbe           47.0       True      False          True           True          False  False
+       all  lf_km2_s5_L200 -0.090      0.515     0.516          0.700              1.088               5                  Elbe           47.0       True      False          True           True          False  False
+       all lf_km2_s5_L1000 -0.054      0.528     0.522          0.693              1.120               5                  Elbe           47.0      False      False         False           True          False  False
+       all  lf_km2_s5_Linf -0.046      0.532     0.523          0.686              1.123               6                  Elbe           47.0      False      False         False           True          False  False
+no_kuantan        baseline    NaN      0.473     0.464          0.739              1.051               3                                  NaN       True      False         False           True           True   None
+no_kuantan   lf_km2_s1_L50 -0.189      0.450     0.452          0.744              0.926               3                  Elbe           44.0       True      False          True           True          False  False
+no_kuantan  lf_km2_s1_L200 -0.107      0.463     0.464          0.746              1.043               5           Elbe, Seine           44.0       True      False          True           True          False  False
+no_kuantan lf_km2_s1_L1000 -0.069      0.471     0.470          0.746              1.083               5           Elbe, Seine           44.0       True      False         False           True          False  False
+no_kuantan  lf_km2_s1_Linf -0.061      0.473     0.471          0.744              1.088               5           Elbe, Seine           44.0      False      False         False           True          False  False
+no_kuantan   lf_km2_s3_L50 -0.209      0.449     0.442          0.730              0.882               3        Elbe, Tullahan           47.0       True      False          True           True          False  False
+no_kuantan  lf_km2_s3_L200 -0.121      0.459     0.459          0.743              1.027               5           Elbe, Seine           47.0       True      False          True           True          False  False
+no_kuantan lf_km2_s3_L1000 -0.080      0.467     0.468          0.741              1.071               5           Elbe, Seine           47.0       True      False         False           True          False  False
+no_kuantan  lf_km2_s3_Linf -0.071      0.470     0.470          0.738              1.077               5           Elbe, Seine           47.0       True      False         False           True          False  False
+no_kuantan   lf_km2_s5_L50 -0.212      0.446     0.439          0.723              0.872               3        Elbe, Tullahan           47.0       True      False          True          False          False  False
+no_kuantan  lf_km2_s5_L200 -0.126      0.457     0.457          0.743              1.022               6 Elbe, Seine, Tullahan           47.0       True      False          True           True          False  False
+no_kuantan lf_km2_s5_L1000 -0.085      0.466     0.467          0.741              1.070               5           Elbe, Seine           47.0       True      False         False           True          False  False
+no_kuantan  lf_km2_s5_Linf -0.075      0.469     0.469          0.742              1.077               5           Elbe, Seine           47.0       True      False         False           True          False  False
+
+PRIMARY (lf_km2_s3_Linf):
+   dataset      covariate   coef  rmse_loco  rmse_loo  spearman_loco  motagua_loo_resid  n_outliers_gt1 new_outliers  n_obs_nonzero  pass_loco  pass_sign  pass_motagua  pass_spearman  pass_outliers accept
+       all       baseline    NaN      0.521     0.513          0.682              1.105               5                         NaN       True      False         False           True           True   None
+       all lf_km2_s3_Linf -0.041      0.531     0.523          0.688              1.123               6         Elbe           47.0      False      False         False           True          False  False
+no_kuantan       baseline    NaN      0.473     0.464          0.739              1.051               3                         NaN       True      False         False           True           True   None
+no_kuantan lf_km2_s3_Linf -0.071      0.470     0.470          0.738              1.077               5  Elbe, Seine           47.0       True      False         False           True          False  False
+
+Observations with nonzero primary covariate:
+           name country  lf_km2_s3_Linf
+           Eems     DEU           4.147
+          Weser     DEU          26.796
+           Elbe     DEU          97.167
+    Chao Phraya     THA           0.848
+     Bangpakong     THA           0.096
+          Aichi     JPN           0.802
+         Aomori     JPN           0.344
+          Chiba     JPN           0.630
+          Fukui     JPN           0.040
+        Fukuoka     JPN           0.192
+      Fukushima     JPN           0.242
+       Hokkaido     JPN           0.346
+          Hyogo     JPN           2.120
+        Ibaraki     JPN           2.411
+       Ishikawa     JPN           0.043
+         Kagawa     JPN           0.024
+      Kagoshima     JPN           0.610
+       Kanagawa     JPN           0.214
+          Kochi     JPN           0.052
+       Kumamoto     JPN           0.004
+         Miyagi     JPN           0.468
+       Nagasaki     JPN           0.064
+        Niigata     JPN           0.521
+        Okayama     JPN           0.053
+        Okinawa     JPN           0.012
+          Osaka     JPN           2.204
+           Saga     JPN           0.225
+        Shimane     JPN           0.305
+       Shizuoka     JPN           0.432
+      Tokushima     JPN           0.164
+          Tokyo     JPN           0.282
+        Tottori     JPN           0.275
+         Toyama     JPN           0.003
+      Yamaguchi     JPN           1.092
+        Motagua     GTM           0.433
+          Seine     FRA          21.410
+          Rhone     FRA          16.151
+          Tiber     ITA           6.080
+          Rhine     NLD         104.484
+         Saigon     VNM           1.416
+      Llobregat     ESP           2.930
+          Besos     ESP           0.188
+          Pasig     PHL           1.735
+      Meycuayan     PHL           0.127
+       Ciliwung     IDN           0.129
+         Pahang     MYS           1.077
+Chao Phraya Nov     THA           0.848
