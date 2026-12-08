@@ -1,5 +1,8 @@
 # V2 plan — river-plastic-ranking
 
+> **2026-12-08: superseded as the project direction by `V3_PLAN.md`** (build a harmonised observation
+> database, then re-validate). V2 is complete; its methods and outputs carry over.
+
 Working plan for v2 of this repo. **Read this together with `CLAUDE.md` and `DEV_NOTES.md` before touching code.**
 Work top to bottom: each phase depends on the one before it. Tick boxes as you go and log decisions in `DEV_NOTES.md`.
 

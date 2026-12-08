@@ -8,6 +8,11 @@ An independent **recalibration** of the Meijer et al. (2021) global river-plasti
 
 **The real method is log-log linear calibration + data-quality fixes, NOT machine learning.** ML was tried and failed (XGBoost R²=−0.03 with n=64). The README/`docs/paper_outline.md` still contain aspirational ML/XGBoost framing and reference `src/` modules and notebooks that **do not exist** (`src/features/*.py`, `src/models/xgboost_model.py`, `uncertainty.py`, `04_validation.ipynb`, `05_results_figures.ipynb`). Only `src/models/baseline.py` is real. Don't trust the repo-structure section of the README as ground truth — verify files exist.
 
+## Current plan
+
+`V3_PLAN.md` (since 2026-12-08): build a harmonised river-plastic flux observation database, then
+re-validate. `V2_PLAN.md` is complete and kept for reference.
+
 ## Environment — IMPORTANT
 
 **Always use the project venv: `.river-env/bin/python`** (Python 3.10, has `numpy`, `pandas`, `rasterio`, `scipy`).

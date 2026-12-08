@@ -910,3 +910,11 @@ Ranks identical to primary (monotone transform of one predictor).
 Trees also predict a flat constant outside the training range, which covers 68 % of outfalls (all below
 E = 4.5 t/yr). Conclusion unchanged from v1: with ≤ 25 independent measurements, the line wins.
 
+## DIRECTION CHANGE → V3 (2026-12-08)
+
+User decision after red-team 8: a recalibration that only re-analyses Meijer's own 25 measurements is too
+weak to challenge the model or to justify a data request. New goal: an open, harmonised, method-tagged
+database of measured river macroplastic fluxes (incl. post-2020 studies and public interceptor/trap data),
+then re-validation of Meijer 2021 and other global models. Plan: `V3_PLAN.md` (phases L1–L5).
+The email to The Ocean Cleanup is on hold until L4. Phase L1 (literature search) started.
+

@@ -34,6 +34,12 @@ This project starts from the Meijer 2021 outfall emissions and calibrates them a
 
 ---
 
+## Current direction (Dec 2026): v3
+
+V2 found that only 25 of Meijer's 64 calibration values are measurements (12 countries, large rivers
+surface-only). The project is now building an **open, harmonised database of measured river plastic
+fluxes** to re-test Meijer 2021 and other global models. See `V3_PLAN.md`.
+
 ## v2 results (Dec 2026)
 
 The primary fit was chosen after six red-team tests of the method (`DEV_NOTES.md`, "Red-team 1–6"):
