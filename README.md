@@ -66,6 +66,10 @@ to HydroRIVERS and the Meijer outfalls, seasonally annualised, tiered (A/B/C) an
 - The pooled slope of ~1.0 is not evidence that Meijer is unbiased: it comes from joining groups with
   different method offsets.
 
+Analysis and figures: `notebooks/12_v3_revalidation_executed.ipynb`, `results/figures/v3/`.
+
+![Observed vs Meijer by measurement method](results/figures/v3/fig2_observed_vs_meijer.png)
+
 A method-corrected, recalibrated ranking is planned as a later, explicitly provisional product once more
 weighed tropical flux data are available.
 
@@ -156,7 +160,8 @@ river-plastic-ranking/
 │   ├── 08_improved_model.ipynb          # Plastic-fraction + nightlight correction (v1)
 │   ├── 09_paper_figures.ipynb           # Manuscript figures (v1)
 │   ├── 10_motagua_case_study.ipynb      # v2: Motagua model vs observation vs claims
-│   └── 11_v2_figures.ipynb              # v2 figures → results/figures/v2/
+│   ├── 11_v2_figures.ipynb              # v2 figures → results/figures/v2/
+│   └── 12_v3_revalidation.ipynb         # v3 re-validation + figures → results/figures/v3/
 │   (each NN_*.ipynb has a paired NN_*_executed.ipynb with outputs)
 │
 ├── scripts/

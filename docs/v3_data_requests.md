@@ -14,12 +14,12 @@ What we ask for, in every request (keep it the same so the data can be harmonise
 
 | # | Recipient | Rivers | Status |
 |---|---|---|---|
-| R1 | The Ocean Cleanup (river programme) | Interceptors: Klang (MYS), Cengkareng (IDN), Ozama (DOM), Las Vacas (GTM), Can Tho (VNM), Kingston gullies (JAM), Ballona (USA), Mumbai creeks (IND) | draft; **decide whether to merge with the planned L5 email to L. Lebreton** |
-| R2 | Sungai Watch | Bali/Java barriers | draft |
-| R3 | Plastic Fischer | TrashBoom rivers (IDN, IND, VNM) | draft |
-| R4 | The Litterboom Project | Durban and Cape Town rivers (ZAF), incl. Black River booms | draft |
-| R6 | 4ocean | River Booms in East Java / Jembrana, Bali (Cangaan, Bongkoran, Yosomulyo, Sukosari, Truko, Temuguruh); other river programmes | draft (TrashTracker logs: weight, GPS, date, photos; audited by GreenCircle) |
-| R5 | ISPRA | 12 Italian rivers (MSFD floating litter) | draft (Europe, lower priority) |
+| R1 | The Ocean Cleanup (river programme) | Interceptors: Klang (MYS), Cengkareng (IDN), Ozama (DOM), Las Vacas (GTM), Can Tho (VNM), Kingston gullies (JAM), Ballona (USA), Mumbai creeks (IND) | **sent 2026-12-08** (standalone) |
+| R2 | Sungai Watch | Bali/Java barriers | **sent 2026-12-08** |
+| R3 | Plastic Fischer | TrashBoom rivers (IDN, IND, VNM) | **sent 2026-12-08** |
+| R4 | The Litterboom Project | Durban and Cape Town rivers (ZAF), incl. Black River booms | **sent 2026-12-08** |
+| R6 | 4ocean | River Booms in East Java / Jembrana, Bali (Cangaan, Bongkoran, Yosomulyo, Sukosari, Truko, Temuguruh); other river programmes | **not sent yet** (user's choice) |
+| R5 | ISPRA | 12 Italian rivers (MSFD floating litter) | **sent 2026-12-08** |
 
 ---
 
