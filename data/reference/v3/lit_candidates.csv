@@ -46,7 +46,7 @@ S13,Citarum,Indonesia,extracted,cordova2022,,High
 S14,Citarum,Indonesia,extracted,aisyah2022,items only,Low
 S15,Cimandiri,Indonesia,extracted,cordova2023,,High
 S16,Klang,Malaysia,rejected,,"van Emmerik 2020 (Front. Earth Sci. 8:298): crowd-based counts 200-10,000 items/h, snapshot; method paper",Low (read 2026-12-08)
-S17,Klang,Malaysia,rejected,,"round 6: Klang counts exist only inside van Calcar 2019 (M2), figure only",Low
+S17,Klang,Malaysia,extracted,vancalcar2019,round 6: Klang in van Calcar 2019 supplement (3310 items/h),Low
 S18,Bago (Yangon trib.),Myanmar,extracted,hurley2025,items/h only,Medium
 S19,7 Japanese rivers (RiSIM),Japan,rejected,,RiSIM: absolute fluxes not published (M7),High (replaces Nihei model rows)
 S20,"Edo (Noda Br.), Ohori",Japan,rejected,,"Kataoka & Nihei 2020: method paper, per-width flux",Medium
@@ -68,7 +68,7 @@ L10,Ballona Creek,USA,rejected,,"Ballona Creek: TMDL areal loading (kg/ha), not 
 L11,Nash Run (Anacostia trib.),USA,rejected,,pre-2014 period,Low (pre-2014 period)
 L12,Chilean rivers (N–S gradient),Chile,rejected,,"Chile (Cientificos de la Basura): single-visit floating-litter counts, not a flux",Medium
 M1,"8 rivers (MX, JM, PA, EC, KE, VN, TH, ID)",multi,extracted,cleancurrents,,High
-M2,24 locations (Europe + Asia),7 countries,to_extract,,"round 6: per-site values only in Fig. 2; supplementary data (stacks.iop.org/ERL/14/124051/mmedia) blocks scripts, download by hand",High (site table)
+M2,24 locations (Europe + Asia),7 countries,extracted,vancalcar2019,"round 6: 24 sites from the supplementary xlsx (downloaded by hand), annual-mean items/h; Tiber, Rhone, Seine compiled from earlier studies",High (site table)
 M3,42 European rivers,11 countries,extracted,stibora2026,,High
 N1,"Ozama, Umgeni, Chao Phraya",DOM/ZAF/THA,extracted,mani2026,"Mani et al. 2026 Environ. Pollut. 404:128428; camera x median item mass, model-assisted annual flux",search 2026-12-08
 N2,Saigon (Thu Thiem),VNM,extracted,schreyers2024,"Schreyers et al. 2024 HESS 28:589; net tidal transport, visual x weighed item mass",search 2026-12-08

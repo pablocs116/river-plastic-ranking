@@ -1248,8 +1248,17 @@ E20 (primary not found; partly covered by `pogojeva2023` and `stibora2026`), A7 
 outlets), A9 (issuu viewer only, no text), S17 (only inside van Calcar 2019), S21 (Korean report),
 L5 (Ozama already in `mani2026`).
 
-**Left for the user:** M2 van Calcar 2019 has its per-site values only in Fig. 2. Its supplementary data
-(stacks.iop.org/ERL/14/124051/mmedia) block scripts, so they need a manual download.
+**M2 van Calcar 2019 (done after a manual download of the supplement):** `vancalcar2019` adds 24 sites in
+7 countries, annual-mean items/h from `ERL_14_12_124051_suppdata.xlsx` (sheet Data), stored in
+`data/raw/v3/manual/round6/vancalcar2019/`.
+- Tiber, Rhone and the 4 Seine sites are compiled from earlier studies, and this is flagged in the notes.
+- Kuantan, Pahang and the two Can Tho canals are the same data as Meijer's S3 (`in_meijer_si = y`).
+- S17 Klang is covered here.
+- The supplement has no coordinates or year, so these rows are items-only, unmatched and outside the model test.
+  The analysis numbers below are unchanged.
+- The audit now reads `.xlsx` sources (every cell, with rounded spellings).
+
+Totals after van Calcar: 208 observations, 28 sources, 90 rivers, 32 countries.
 
 **Database working copy (not released; v3.0.0 is unchanged on Zenodo):** 184 observations, 27 sources,
 80 rivers, 31 countries (v3.0.0: 166 / 22 / 76 / 30). New rivers: Po, Don, Sochi, Matsesta. Model test:

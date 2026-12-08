@@ -41,6 +41,7 @@ SRC = {
     'vanemmerik2023': 'manual/round6/10.1038_s44221-023-00092-7.pdf',
     'pinto2024': 'manual/round6/10.1016_j.marpolbul.2023.115813.pdf',
     'pogojeva2023': 'manual/round6/10.3390_jmse11010105.pdf',
+    'vancalcar2019': 'manual/round6/vancalcar2019/ERL_14_12_124051_suppdata.xlsx',
 }
 _cache = {}
 # rows checked by hand on 2026-12-08 (value or bound not found automatically, or bounds derived from +/- SD)
@@ -62,7 +63,17 @@ MANUAL = {
 def text(key):
     if key not in _cache:
         p = RAW / SRC[key]
-        if p.suffix == '.xml':
+        if p.suffix == '.xlsx':  # supplementary data: every cell, numbers also rounded as a paper would print them
+            import pandas as pd
+            cells = []
+            for sh in pd.read_excel(p, sheet_name=None, header=None).values():
+                for x in sh.to_numpy().ravel():
+                    if isinstance(x, float) and x == x:
+                        cells += [repr(x), f'{x:.1f}', f'{x:.0f}']
+                    elif x == x:
+                        cells.append(str(x))
+            t = ' ; '.join(cells)
+        elif p.suffix == '.xml':
             t = re.sub(r'<[^>]+>', ' ', p.read_text(errors='ignore'))
         else:
             logging.disable(logging.CRITICAL)
@@ -75,6 +86,9 @@ def text(key):
                     parts.append('')
             t = ' '.join(parts)
         t = ' '.join(t.split())
+        if p.suffix == '.xlsx':  # a data file has no abstract
+            _cache[key] = (t, 0)
+            return _cache[key]
         m = re.search(r'\b(1\.?\s*Introduction|INTRODUCTION|Introduction)\b', t)
         _cache[key] = (t, m.start() if m and m.start() < len(t) // 2 else min(3000, len(t) // 10))
     return _cache[key]
