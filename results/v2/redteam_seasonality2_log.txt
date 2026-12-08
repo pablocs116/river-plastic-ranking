@@ -1,0 +1,24 @@
+           name country  n_months  s_meijer  s_era5                                  months
+       Tullahan     PHL         1      0.05    0.07                                     mar
+          Pasig     PHL         1      0.10    0.14                                     mar
+      Meycuayan     PHL         1      0.15    0.06                                     mar
+        Kuantan     MYS         1      0.34    2.49                                     nov
+Chao Phraya Nov     THA         1      0.44    0.73                                     nov
+         Saigon     VNM         9      0.47    1.29     mar,may,jun,jul,aug,sep,oct,nov,dec
+          Rhine     NLD         2      0.58    0.90                                 apr,nov
+       Ciliwung     IDN         1      0.88    0.90                                     may
+          Besos     ESP        10      1.02    0.86 nov,dec,jan,feb,mar,apr,may,jun,jul,aug
+         Pahang     MYS         1      1.26    2.28                                     nov
+        Motagua     GTM         7      1.30    1.16             jan,may,jun,jul,aug,sep,oct
+          Seine     FRA         2      1.56    1.27                                 mar,sep
+     Cengkareng     IDN         2      5.61    0.90                                 may,dec
+
+Spearman(log s_meijer, log s_era5) = +0.48 (p=0.098)
+
+                  variant  n     b  b_lo  b_hi  p_b_lt_1  rmse_loco      c   c_lo  c_hi
+  as used (no correction) 64 0.635 0.411 0.898     0.993      0.521    NaN    NaN   NaN
+             k=1 s_meijer 64 0.791 0.521 1.036     0.954      0.509    NaN    NaN   NaN
+free coef on log s_meijer 64 0.766 0.489 1.121     0.918      0.580  0.839 -0.034 2.557
+               k=1 s_era5 64 0.750 0.386 1.020     0.969      0.606    NaN    NaN   NaN
+  free coef on log s_era5 64 0.621 0.368 1.061     0.959      0.767 -0.121 -3.324 5.741
+     drop 13 partial-year 51 0.609 0.284 2.141     0.908      0.420    NaN    NaN   NaN

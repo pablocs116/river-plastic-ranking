@@ -672,3 +672,27 @@ seasons, annualised observations are not comparable. Script `scripts/v2_seasonal
   seasonal correction as the v2 baseline (better LOCO, principled: Meijer's own flow scaling) and
   re-run 5.1/5.2/5.3/figures. Pending user decision.
 
+### Follow-up checks (`scripts/v2_seasonality_checks2.py` → `results/v2/redteam_seasonality2_*`)
+
+| variant | b [95 %] | P(b<1) | LOCO |
+|---|---|---|---|
+| as used | 0.64 [0.41, 0.90] | 0.99 | 0.521 |
+| k=1, Meijer factor | 0.79 [0.52, 1.04] | 0.95 | **0.509** |
+| k=1, ERA5 factor | 0.75 [0.39, 1.02] | 0.97 | 0.606 |
+| free coef on log s_meijer | 0.77 [0.49, 1.12] | 0.92 | 0.580 |
+| drop 13 partial-year | 0.61 [0.28, 2.14] | 0.91 | 0.420* |
+
+\*different (smaller) sample, RMSE not comparable.
+
+- **ERA5 independently confirms the Manila dry-season bias:** Tullahan 0.07 (Meijer 0.05), Pasig
+  0.14 (0.10), Meycuayan 0.06 (0.15). These are the observations that drive the top end.
+- ERA5 **disagrees** elsewhere: Kuantan Nov 2.49 vs 0.34 (east-coast monsoon peak; Meijer's factor
+  says low), Cengkareng 0.90 vs 5.6 (Meijer's factor there is site mismatch, not season), Saigon
+  1.29 vs 0.47. Overall ρ = 0.48 (p = 0.10): s_meijer mixes season with site/daily-discharge effects.
+- Data-estimated strength: with obs_measured ≈ obs_true × s, the k = 1 correction is c = +1 on log s.
+  Fitted c = 0.84 [−0.03, 2.56] for s_meijer: consistent with 1, barely excludes 0. For s_era5 the
+  coefficient is unidentified (−0.12 [−3.3, 5.7]).
+- **Verdict:** direction robust (P(b<1) ≥ 0.91 in every variant), magnitude not: b ∈ ~0.6–0.8
+  depending on how the 13 short campaigns are treated. Report k = 1 (Meijer factor) as primary with
+  "as used" and "drop partial-year" as bounds. Not yet adopted downstream.
+
