@@ -1,0 +1,16 @@
+                                  subset  n  n_countries      a     b  b_lo  b_hi  p_b_lt_1  loco_rmse  log10E_range
+                        all 64 (primary) 64           13  0.044 0.859 0.576 1.074     0.907      0.497         4.086
+measured only (no Japan model estimates) 25           12  0.015 0.897 0.594 1.132     0.800      0.712         4.086
+          measured, excl. unknown method 24           11 -0.018 0.900 0.626 1.140     0.776      0.706         4.086
+                 surface visual/net only 15            9  0.082 0.890 0.547 1.147     0.754      0.816         3.956
+
+Japan model estimates vs Meijer (OLS within Japan): b = 0.24
+
+                      n  countries  logE_median  resid_primary_mean  resid_measured_fit_mean
+method_class                                                                               
+collection_surface   6          2         2.86               -0.11                    -0.18
+model_estimate      39          1         1.50                0.03                      NaN
+multi_compartment    3          1         1.13               -0.19                    -0.20
+surface_net          1          1         1.02                0.07                     0.06
+surface_visual      14          9         3.31               -0.04                    -0.11
+unknown              1          1         2.40                0.81                     0.75

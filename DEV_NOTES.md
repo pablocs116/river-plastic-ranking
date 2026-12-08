@@ -858,3 +858,34 @@ true − γ·(log10 E − mean), i.e. the undercount grows γ dex per decade of 
   catches (which include submerged debris), are the data that would settle it: the core scientific argument
   for the The Ocean Cleanup data request.
 
+## Red-team 8 — What was actually measured? (2026-12-08): Japan is not observational
+
+Sources from Meijer SI Tables S1/S2, methods checked per study → `data/reference/s3_obs_methods.csv`
+(column `verified_via` says how; several are from literature knowledge, not re-read). Script
+`scripts/v2_redteam_methods.py` → `results/v2/redteam_methods_{fits,groups,log}`.
+
+| method class | n | sources |
+|---|---|---|
+| model_estimate | 39 | Japan, Nihei et al. 2020 (Water 12:951) |
+| surface_visual | 14 | van Emmerik / van Calcar / Vriend / Crosti / Schirinzi |
+| collection_surface | 6 | Thai river-mouth barges (partial width), Jones Falls trash wheel |
+| multi_compartment | 3 | Ems/Weser/Elbe, Schöneich-Argent 2020 (surface + water column + bed) |
+| surface_net | 1 | Rhône, Castro-Jiménez 2019 |
+| unknown | 1 | Motagua (Meijer et al. 2020 report not found) |
+
+- **Japan's 39 "observations" are model outputs**: microplastic concentration regressed on urban-area ratio /
+  population density (surface 0.335 mm net, 90 sites, mostly low flow) × a MacP/MicP ratio from other
+  countries' literature × water-balance discharge, summed over 1 km cells. No macroplastic was measured.
+  Model-vs-model; the within-Japan slope 0.24 is the ratio of two models' population sensitivities.
+- **Measured only (n = 25, 12 countries): b = 0.90 [0.59, 1.13], P(b<1) 0.80, LOCO RMSE 0.71.** The slope
+  barely moves (same as the Japan-as-one sensitivity), but the out-of-country error rises 0.50 → 0.71: the
+  primary fit's error was flattered by smooth model estimates. Surface visual/net only: b = 0.89, LOCO 0.82.
+- **Size-bias test (red-team 7) is not possible with these data:** every observation of a large river is
+  surface-based; the only depth-integrated set (German, n = 3) is small rivers in one country (residual
+  −0.2, i.e. not above surface methods, but uninformative). Barges/trash wheel −0.18 (consistent with partial
+  catch, n = 6).
+- **Consequence:** 64 observations → 25 measurements from 12 countries, essentially all surface-based. Quote the
+  error of real measurements (≈0.7 dex, ×5). Candidate change: drop Japan from calibration (or keep it only as
+  a model-comparison sensitivity). Depth-integrated or weighed full-catch data from large rivers are the only
+  way to test red-team 7.
+
