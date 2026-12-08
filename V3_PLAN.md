@@ -48,7 +48,7 @@ test the global models; your interceptor data would fill the large-river gap."*
       compilations, model estimates kept separate, ranked extraction list; notes in `research_notes/`).
       Most values are from abstracts and flagged VERIFY. Key lead: Rhine trap (Gnann et al. 2026) 446–697 t/yr
       vs visual counts 0.5–3.5 t/yr: method can shift a large river's flux by >100×.
-- [ ] Output: `data/reference/lit_candidates.csv`, one row per study × river, with the columns below
+- [x] Output (2026-12-08, as `data/reference/v3/lit_candidates.csv`: 23 extracted / 22 to_extract / 26 rejected): `data/reference/lit_candidates.csv`, one row per study × river, with the columns below
       filled as far as the abstract/paper allows, plus `status` (to_extract / extracted / rejected + reason).
 
 ### L2 — Extraction and harmonisation
@@ -86,6 +86,9 @@ Multi-site observations (one value for several outlets/devices) take sub-site co
 
 ### L4 — Re-validation
 - [ ] Re-run the V2 calibration and all red-teams on the new database, by method class and tier.
+      **First pass 2026-12-08** (`scripts/v3_revalidate.py`, Tobit with lower bounds censored): 52 units, slope
+      1.03 [0.84, 1.26], offset -0.70 dex (obs ~5x below Meijer); surface-visual only: slope 0.57 [0.12, 0.83].
+      Red-teams not yet re-run.
 - [ ] Add other global models as competitors (needs their per-river outputs).
 - [ ] Decide what the database supports: recalibrated ranking, or validation/evidence map only.
 

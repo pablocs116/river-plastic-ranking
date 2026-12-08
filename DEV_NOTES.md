@@ -1010,3 +1010,25 @@ Manual checklist done (M1–M7, M9, M10; M8 on hold). Findings per item in `data
   Note: the Danube delta is accepted as one HydroRIVERS outlet, whereas Mekong/Red River are excluded.
 - **Bago** (Hurley 2025): items/h only (31 / 252 / 200 items/h upstream / city / downstream).
 - Totals: 159 observations (A 65 / B 47 / C 47); model test 73 obs, 52 units, 49 rivers, 12 countries.
+
+## V3 L4 first pass: re-validation (2026-12-08, night)
+
+`scripts/v3_revalidate.py` -> `data/reference/v3/revalidation_{units,summary}.csv`. Observations of one analysis
+unit are averaged in log10; a unit is censored (Tobit, from below) when all its observations are lower bounds;
+intrinsic scatter fitted on top of sigma_obs; unit bootstrap (500) for slope CIs.
+
+| subset | units (censored) | slope [95 % CI] | offset at slope 1 (dex) | median obs/Meijer |
+|---|---|---|---|---|
+| all (Tobit) | 52 (9) | 1.03 [0.84, 1.26] | -0.70 | 0.12 |
+| all, lower bounds dropped | 43 | 0.92 [0.67, 1.15] | -0.90 | 0.11 |
+| no Meijer overlap | 42 (9) | 1.03 [0.79, 1.29] | -0.65 | 0.13 |
+| surface visual only | 33 | 0.57 [0.12, 0.83] | -1.09 | 0.08 |
+| not visual | 19 (9) | 1.13 [0.53, 1.81] | -0.12 | 0.23 |
+| Meijer >= 10 t/yr | 29 (9) | 1.31 [0.82, 1.84] | -0.65 | 0.11 |
+
+Reading: on the independent database the dominant signal is a **level offset** (observed ~5-10x below Meijer),
+not the V2 slope of ~0.7; a slope < 1 appears only in the surface-visual subset (mostly RIMMEL European rivers,
+tiny fluxes). The offset is method-dependent (visual -1.1 dex vs non-visual -0.1 dex), consistent with the
+Gnann 2026 Rhine finding that visual counts can be >100x below trap-based totals. Do not over-read yet:
+tier A has only 14 units, and surface-visual mass conversions carry large systematic uncertainty.
+Next: method-class offsets as nuisance terms, V2 red-teams on V3, and combining with Meijer's 64 S3 rivers.
