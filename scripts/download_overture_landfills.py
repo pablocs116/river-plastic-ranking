@@ -76,8 +76,9 @@ def main():
         else:
             raise SystemExit(f'giving up on {k}; rerun to resume')
 
-    df = pd.concat([pd.read_parquet(p) for p in sorted(PARTS.glob(f'{args.release}_*.parquet'))],
-                   ignore_index=True)
+    # read with DuckDB (no pyarrow in the venv)
+    df = con.sql(f"SELECT * FROM read_parquet('{PARTS.as_posix()}/{args.release}_*.parquet') "
+                 "ORDER BY overture_id").df()
     geom = shapely.from_wkb(df.pop('wkb').map(bytes))
     g = gpd.GeoDataFrame(df, geometry=geom, crs='EPSG:4326')
     g = g[g.geom_type.isin(['Polygon', 'MultiPolygon'])].copy()

@@ -481,7 +481,8 @@ automated/bulk use should self-host; mirrors still broken. New downloader
 (`class='landfill'`, OSM-derived, ODbL) with DuckDB and writes the same
 `landfills_osm.gpkg`. DuckDB does **not** skip data here (landfills are spread over every
 row group): each part file is downloaded in full, so the total is **~19 GB** (32 files,
-~3.5 min each at 3.4 MB/s). Paused after 1/32 (1,297 landfills); resumable.
+~3.5 min each at 3.4 MB/s). Finished 2026-12-08 on a faster link (~20 MB/s, 13 min):
+**58,228 polygons, 9,175 km²** (Overture 2026-11-18.0), incl. Guatemala City "Basurero Zona 3" (0.32 km²).
 
 **Paused 2026-12-04.** First Overpass run used fixed 30° tiles and died on a 502 at tile
 (-60,-60) after 4/60 tiles. The downloader now splits failing tiles recursively (down to
