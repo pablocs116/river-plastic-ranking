@@ -1142,8 +1142,11 @@ report could not be found. Added:
 - **van Emmerik et al. 2026** (MPB 232:120055): Saigon, Thu Thiem, 2018 nets (151 samples, 88 days, 0-1.3 m):
   net transport 7458 +/- 2255 t/yr (same 2018 data as the Meijer SI Saigon value, re-analysed). Rhine, Nieuwe
   Maas, 2018 nets at 0/2.5/5 m (17 days, Feb-Jun): 58 +/- 22 t/yr. Both assume constant concentration over depth.
-- **Cordova et al. 2021** (Chemosphere 268:129360): Cilincing + Marunda outlets, Mar-Apr 2020 nets, 0.13 t/day
-  debris (57 % plastic), read as the combined daily release (abstract wording; per-outlet split unchecked).
+- **Cordova et al. 2021** (Chemosphere 268:129360): Cilincing + Marunda outlets, Mar-Apr 2020 nets, 1.68 t/day
+  debris for both outlets (1.78 March, 1.58 April; 50-62 % plastic) -> 171 t/yr plastic after seasonal correction
+  vs Meijer 1302. **Correction:** first entered as 0.13 t/day, which is the PPE share only (abstract); fixed from
+  Sec. 3. Re-run: surface counting -0.74 [-1.15, -0.34], Europe -0.39 [-0.82, 0.01], capture outside Europe
+  -0.03 [-0.47, 0.43]; pooled slope 1.02 [0.88, 1.20]; counterfactual slope 0.83, offset -0.26.
 - Rejected: Kenya Sabaki/Tana thesis (flux through the net opening only), Ganges ES&T 2022 (land transects).
 
 **Same-river method pairs are now three, one tropical:** Saigon visual (Schreyers 2024) vs nets: -1.12 dex;
