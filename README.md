@@ -97,7 +97,8 @@ river-plastic-ranking/
 │   ├── 07_updated_ranking.ipynb         # Ranking with data-quality fixes
 │   ├── 08_improved_model.ipynb          # Plastic-fraction + nightlight correction (v1)
 │   ├── 09_paper_figures.ipynb           # Manuscript figures (v1)
-│   └── 10_motagua_case_study.ipynb      # v2: Motagua model vs observation vs claims
+│   ├── 10_motagua_case_study.ipynb      # v2: Motagua model vs observation vs claims
+│   └── 11_v2_figures.ipynb              # v2 figures → results/figures/v2/
 │   (each NN_*.ipynb has a paired NN_*_executed.ipynb with outputs)
 │
 ├── scripts/
