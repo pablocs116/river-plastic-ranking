@@ -40,10 +40,14 @@ test the global models; your interceptor data would fill the large-river gap."*
 ## Phases
 
 ### L1 — Literature search (candidate list)
-- [ ] Systematic search for studies **reporting a river macroplastic flux** (mass or items per time at a
+- [x] Systematic search for studies **reporting a river macroplastic flux** (mass or items per time at a
       known site), 2014–2026, any method. Sources: Scholar/OpenAlex queries, citation chains of Meijer 2021,
       van Emmerik reviews, EU RIMMEL / JRC (González-Fernández et al. 2021), trash wheels and traps,
       The Ocean Cleanup publications, grey literature. Search terms and repositories: `docs/literature_search_guide.md`.
+- [x] **Done 2026-12-08:** `reports/River macroplastic flux measurements.md` (≈75 study × river candidates,
+      compilations, model estimates kept separate, ranked extraction list; notes in `research_notes/`).
+      Most values are from abstracts and flagged VERIFY. Key lead: Rhine trap (Gnann et al. 2026) 446–697 t/yr
+      vs visual counts 0.5–3.5 t/yr: method can shift a large river's flux by >100×.
 - [ ] Output: `data/reference/lit_candidates.csv`, one row per study × river, with the columns below
       filled as far as the abstract/paper allows, plus `status` (to_extract / extracted / rejected + reason).
 
@@ -53,7 +57,8 @@ test the global models; your interceptor data would fill the large-river gap."*
       collection_surface / multi_compartment / full_depth / model_estimate), depth_covered_m,
       width_covered_frac, size_cutoff_cm, quantity (mass / items), value, unit, plastic_only (y/n),
       mass_conversion (local / regional / global item mass), uncertainty_lo, uncertainty_hi,
-      depth_or_width_correction_applied, source_doi, page_table, extracted_by, notes`.
+      depth_or_width_correction_applied, capture_device_lower_bound, mass_estimator (mean/median item mass,
+      weighed), paired_method_group, source_doi, page_table, extracted_by, notes`.
 - [ ] Harmonise to **t/yr of plastic**, keeping the raw value and every conversion step; flag
       items→mass conversions and annualisation from short campaigns (seasonal factor as in V2).
 - [ ] Deduplicate against Meijer S1–S3 (same campaign reported twice).

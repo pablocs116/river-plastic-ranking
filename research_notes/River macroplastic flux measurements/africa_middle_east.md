@@ -1,0 +1,98 @@
+# Measured river macroplastic fluxes: Africa and Middle East / North Africa (MENA)
+
+Scope: published 2014–2026, measured fluxes only (model estimates flagged separately). Research done 2026-12-08 with about 18 web searches and fetches. Coverage is **thin**. The searches found only one peer-reviewed, site-resolved, visual-count flux study in sub-Saharan Africa (Odaw, Ghana). In MENA, the only per-river visual-count data found are Turkish Black Sea rivers, and these come from abstracts or secondary citations. Most of the other "data" are interceptor catch totals from municipal or NGO press releases.
+
+## Candidate table (one row per study × river)
+
+| # | River | Country | Site | Period / days | Method class | Quantity, unit | Value | Size cutoff | Width / depth | Mass conversion | DOI / URL | OA | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Odaw | Ghana (Accra) | 4 bridges: A Ring Rd 5.56863,−0.21775 (5.1 km from mouth); B Graphic Rd 5.55657,−0.22124 (3.5 km); C Guggisberg 5.53756,−0.21960 (0.9 km, tidal); D Winneba 5.53064,−0.22133 (0.1 km, tidal/mouth) | Mar–May 2021 (dry season), **8 days**, 312 observations | surface_visual (bridge counts, 2 min per section, 2–3 sections) | items/h; kg/day | Mean items/h in the text: A 402, B 1041, C 785, D 322. Table 2 gives 800 / 2400 / 1900 / 270, **inconsistent with the text**. Mass: A 100–190, B 310–570, C 250–450, D 35–65 kg/d. Peak C 9810 items/h after rain | not reported | full bridge width, surface only | 5.4–10.0 g/item (Vriend 2020; van Emmerik 2019) | [10.3389/fenvs.2023.1125541](https://www.frontiersin.org/articles/10.3389/fenvs.2023.1125541) | Yes | Pinto et al. 2023. No annual estimate (dry season only). Tidal sites show bidirectional transport. **Best African candidate.** |
+| 2 | Odaw (catchment, 10 sites) | Ghana | 10 locations in the catchment | Dec 2021 (≈1 month) | surface_visual (+ bank/land density) | items/h (daily mean) | 530–1,100 items/h at urban sites | n/a | surface | n/a | [TU Delft repository](https://repository.tudelft.nl/record/uuid:9dcb0b28-5752-4f7a-9487-7eb4dc68777c) | Yes | Pinto et al. (2024), catchment-scale study. Snapshot campaign; sachets and foam dominate. |
+| 3 | 3 small SE Black Sea rivers (names not given in the abstract) | Turkey | Rize area (RTEU group) | Jan–Aug 2020, monthly | surface_visual | items/h (median) | 35–96 items/h | fragments 2.5–50 cm (≈ JRC >2.5 cm protocol) | not stated | none | [EGU21-15887](https://meetingorganizer.copernicus.org/EGU21/EGU21-15887.html), doi 10.5194/egusphere-egu21-15887 | Yes (abstract) | Aytan et al. 2021. Abstract only; check whether a journal paper followed. |
+| 4 | Fırtına | Turkey | SE Black Sea | not verified | surface_visual (JRC/RIMMEL style) | items/h | maximum ≈700 items/h; medians across 10 Black Sea rivers 4–75 items/h | >2.5 cm (assumed, JRC protocol) | – | – | Secondary citation of González-Fernández et al. (2020) in a [METU Mersin Bay paper](https://open.metu.edu.tr/bitstream/handle/11511/97302/index.pdf) | – | **Not verified against the primary source.** The primary is probably a JRC/EMBLAS Black Sea riverine litter report. |
+| 5 | Black River (Salt River system) | South Africa (Cape Town) | 3 Litterbooms | 4 months (dates in the press release) | collection_surface (booms) | kg per period | 93,963 kg ("nearly 94 t") in 4 months | boom (floating fraction only) | boom spans river | gross waste, **not plastic-only** | [City of Cape Town release](https://www.capetown.gov.za/Media-and-news/City%20partnership%20prevents%2094%20tonnes%20of%20river%20pollution%20from%20reaching%20the%20ocean) | Yes | Municipal press release. Booms cleared weekly. Includes organics and other material. |
+| 6 | Multiple Cape Town rivers | South Africa | Litterboom Project sites | Jan 2025 – mid 2025 | collection_surface | t cumulative | >255 t since Jan 2025 | – | – | gross | [Cape Town release](https://www.capetown.gov.za/Media-and-news/City%20supports%20Litterboom%20initiative%20to%20keep%20our%20rivers%20cleaner); [Daily Maverick 2025-07-07](https://www.dailymaverick.co.za/article/2025-07-07-local-litter-traps-make-a-splash-against-pollution-in-sa) | Yes | Aggregated across sites; no per-river split found. |
+| 7 | Big and Little Lotus rivers (Zeekoevlei catchment) | South Africa | 2 litter traps + booms | 6 months of 2025 | collection_surface (trash traps) | t per 6 months | ≈70 t (7,322 bags) | – | – | gross | [Daily Maverick 2025-07-07](https://www.dailymaverick.co.za/article/2025-07-07-local-litter-traps-make-a-splash-against-pollution-in-sa) | Yes | News source. A separate City release covers [Soet River interceptors](https://www.capetown.gov.za/Media-and-news/Soet%20River%20gets%20clean-up%20boost%20with%20litter%20interceptors) and another reports [23 t cleared](https://www.capetown.gov.za/Media-and-news/Partnership%20clears%2023%20tonnes%20of%20waste%20from%20Cape%20Town's%20rivers) (period not checked). |
+| 8 | 3 stormwater outlets (catchments of different land use) | South Africa (Cape Town) | outlets, not rivers | ≈2018–2019 (time series compared with the 1990s) | collection_surface (nets over outlets) | t/yr (city-wide extrapolation) | 60–570 t plastic/yr for the whole city (thesis version: 70–630 t/yr) | net mesh (not checked) | whole outlet | measured mass | Weideman et al. 2020 ([record](https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_2388001128)); [thesis](https://open.uct.ac.za/items/ee759f5b-aec7-41d8-9f03-893ecc8a003a) | Partly | Measured at outlets and then **extrapolated city-wide**, so it is a hybrid. Stormwater, not river. |
+| 9 | Athi–Nairobi river system | Kenya | 10 trash booms (Smart Villages Research Group + Chemolex) | 2020 onward (cumulative) | collection_surface (booms; one site with mesh + conveyor) | kg cumulative | >529,000 kg plastic | – | – | plastic-sorted (Coalition protocol) | [UCSB release](https://news.ucsb.edu/2022/020720/catching-plastic-its-source); [e4sv](https://e4sv.org/removing-waste-plastic-from-the-nairobi-athi-river-system-in-kenya/) | Yes | Release date not checked. Site-level, per-year data probably sit in the Clean Currents Coalition dashboard and in the JEM 2025 paper (row 10). |
+| 10 | 8 rivers across 4 continents (Kenya included) | Kenya + 7 others | Clean Currents Coalition sites | 2020–2023 (3 years, synchronous) | collection_surface | kg | 3.8 million kg debris in total, 66% plastic (all sites) | – | – | sorted and weighed | [10.1016/j.jenvman.2025.126354](https://doi.org/10.1016/j.jenvman.2025.126354) ([PDF](https://bosl.ucsb.edu/wp-content/uploads/2025/07/Assessing-macroplastic-debris-collected-from-eight-diverse-river-systems-across-four-continents_-Insights-from-synchronous-three-year-community-led-research-efforts.pdf)) | Yes | **The Kenya split could not be extracted** (PDF text is CID-encoded). High priority to read by hand: it gives 3 full years of sorted catch. |
+| 11 | Umgeni | South Africa (Durban) | lower river, banks | drone surveys | camera/AI (UAV, bank accumulation) | – (hotspot density, not flux) | the paper states "tens to hundreds of t/yr" as background context (model/literature) | – | – | – | [Ocean Cleanup, STOTEN Oct 2024](https://theoceancleanup.com/scientific-publications/wasted-shores-using-drones-to-monitor-the-spatio-temporal-evolution-of-debris-accumulation-hotspots-on-south-africas-umgeni-river/); [EGU23-6474](https://meetingorganizer.copernicus.org/EGU23/EGU23-6474.html) (~400 t/yr) | Yes | **Not a flux measurement.** The t/yr figures are context, probably model-based. Litterboom Project started in 2017 as a pilot on the Umgeni ([Duke Nicholas Inst.](https://nicholasinstitute.duke.edu/plastics-technologies/litterboom-project)), but no published kg/yr series was found. |
+| 12 | Tanzanian river (name not checked) | Tanzania | Eco X / WFO floating barrier | Aug 2024 report | collection_surface | kg per period | not extracted | – | – | – | [issuu report](https://issuu.com/modoeyewear/docs/river_trap_report_august_2024) | Yes | NGO report; not read. |
+| 13 | Laou and Martil wadis | Morocco | riverbanks and surface | autumn 2022, spring 2023 | surface/bank survey | items (density) | no flux in the snippet | – | – | – | [E3S Web Conf. 2024](https://doaj.org/article/c9b272b4e306418f8985cf369437a677) | Yes | Probably standing stock, not flux. Low priority. |
+
+### Model estimates or non-flux items (flag separately, do not use as observations)
+- Umgeni "tens to hundreds of t/yr" and "~400 t/yr" (rows 11 above): literature or model context. [Ocean Cleanup STOTEN 2024](https://theoceancleanup.com/scientific-publications/wasted-shores-using-drones-to-monitor-the-spatio-temporal-evolution-of-debris-accumulation-hotspots-on-south-africas-umgeni-river/)
+- Cape Town street-litter GIS model (Gonlag 2023): 26.0 t litter/day citywide, with 56% loaded into the Salt/Black, Eerste and Diep rivers. This is a model. [UCT](https://open.uct.ac.za/items/fd9783f9-4558-4823-b750-1406ba53edb3)
+- Odaw export of 1.3×10⁶ kg/yr: an earlier model figure cited in the introduction of Pinto et al. 2023. [Frontiers](https://www.frontiersin.org/articles/10.3389/fenvs.2023.1125541)
+- Mersin Bay / Göksu: 1,200 billion **microplastic** items/yr. Not macroplastic. [METU](https://open.metu.edu.tr/bitstream/handle/11511/97302/index.pdf)
+
+## Which regions have any measured fluxes?
+
+### Takeaway
+Only Ghana (Odaw) has a peer-reviewed, site-resolved, visual-count macroplastic flux with a mass conversion. Turkey's SE Black Sea rivers have visual-count items/h medians, but only in an abstract or a secondary citation. For Egypt/Nile, Nigeria, Cameroon, Tunisia, Lebanon, Israel, Iran, Iraq and Jordan, I found **no** measured river macroplastic flux. Studies in those countries are microplastic or marine-surface studies.
+
+### Cited Findings
+- Odaw: 4 bridges, 8 days (Mar–May 2021), mean 322–1041 items/h, 35–570 kg/d using 5.4–10 g/item. The authors decline to make an annual estimate. Table 2 and the text disagree on items/h. — [Pinto et al. 2023](https://www.frontiersin.org/articles/10.3389/fenvs.2023.1125541)
+- Odaw catchment campaign (Dec 2021, 10 sites): daily means of 5.3×10²–1.1×10³ items/h in the urban zone. — [TU Delft](https://repository.tudelft.nl/record/uuid:9dcb0b28-5752-4f7a-9487-7eb4dc68777c)
+- SE Black Sea (Turkey), 3 small rivers, monthly visual counts Jan–Aug 2020: medians of 35–96 items/h. — [Aytan et al. EGU21](https://meetingorganizer.copernicus.org/EGU21/EGU21-15887.html)
+- Black Sea rivers (Ukraine, Russia, Georgia, Turkey): medians of 4–75 items/h, with a Fırtına maximum of 700 items/h (citing González-Fernández et al. 2020). — [METU paper (secondary)](https://open.metu.edu.tr/bitstream/handle/11511/97302/index.pdf)
+- Nile: the basin is described as data-scarce for plastic transport. Egyptian studies (Cairo fish microplastics; Upper Egypt meso/macroplastic occurrence in water, sediment and fauna) measure concentrations, not fluxes. — [Nile Basin Initiative](https://nilebasin.org/en/action-area/plastic-pollution); [Khan et al. 2020](https://mdpi.com/2305-6304/8/2/22); [Upper Egypt study (PMC10471642)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10471642/). I extracted the 2023 GIZ Nile factsheet: it contains no flux values. — [GIZ 2023](https://www.giz.de/en/downloads/giz2023-en-plastic-pollution-in-the-nile-and-its-tributaries.pdf)
+- Lagos lagoon (Nigeria): only microplastic studies were found. — [Olarinmoye et al. 2020](https://www.mdpi.com/2076-3263/10/12/494)
+- Iran/Iraq (Arvand/Shatt al-Arab, Qara-sou, Gorgan Bay rivers): microplastic studies only. — search results, e.g. [Frontiers 2024](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1150755/epub)
+- Lebanon: offshore floating litter averages 0.45 items/m³. This is marine, not river flux. — [Springer 2024](https://link.springer.com/article/10.1007/s10661-024-13517-x)
+- The JRC RIMMEL Riverine Litter Observation Network lists participant sites in Haifa (Israel) and Tunis (Tunisia), using visual observation of >2.5 cm floating litter. — [Frontiers fenvs 2021.699343](https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2021.699343/pdf)
+
+### Inferences
+- The Odaw (Accra) is the only African point usable now in a harmonised database. It covers dry season only and 8 days, so any annualisation must be done by the project and flagged.
+- The RIMMEL/JRC dataset (and the related González-Fernández et al. 2021 Nature Sustainability dataset) is the most likely source of unpublished-in-paper MENA visual counts (Turkey, possibly Israel and Tunisia). The JRC data portal is worth querying directly.
+
+### Gaps
+- No measured flux found for Egypt, Nigeria, Cameroon, Tanzania (except one unread NGO report), Morocco (except a bank survey), Tunisia, Lebanon, Israel, Iran, Iraq or Jordan.
+- No visual-count flux found for the Seyhan, Ceyhan, Göksu or Sakarya.
+- The primary source for the Fırtına 700 items/h figure (González-Fernández et al. 2020) was not retrieved.
+- The names of the three Turkish rivers in Aytan et al. were not given in the abstract.
+
+## Interceptor, trash-trap and boom catch records with published kg/t
+
+### Takeaway
+Catch records exist for Cape Town (Black River booms ≈94 t in 4 months; Lotus rivers ≈70 t in 6 months of 2025; Litterboom Project >255 t since Jan 2025) and Kenya (Athi–Nairobi, >529 t of plastic over 10 booms, cumulative). These are mostly **gross waste** (not plastic-only), come from press releases, and have unknown capture efficiency. They should be treated as lower bounds of the floating load, not as fluxes. The Clean Currents Coalition JEM 2025 paper is the one peer-reviewed source of multi-year sorted catch data that includes an African river.
+
+### Cited Findings
+- Three Litterbooms on the Black River prevented 93,963 kg of waste from entering the sea over 4 months. — [City of Cape Town](https://www.capetown.gov.za/Media-and-news/City%20partnership%20prevents%2094%20tonnes%20of%20river%20pollution%20from%20reaching%20the%20ocean)
+- The Litterboom Project has intercepted more than 255 t of river waste in Cape Town since January 2025. — [City of Cape Town](https://www.capetown.gov.za/Media-and-news/City%20supports%20Litterboom%20initiative%20to%20keep%20our%20rivers%20cleaner)
+- Two litter traps plus booms on the Big and Little Lotus rivers collected 7,322 bags (≈70 t) in 6 months of 2025. "You can't trap everything, as more dumping lies after the trap too." — [Daily Maverick](https://www.dailymaverick.co.za/article/2025-07-07-local-litter-traps-make-a-splash-against-pollution-in-sa)
+- The Litterboom Project began in 2017 as a pilot on the Umgeni River, Durban. It is described as South Africa's first large-scale river interception programme. — [Duke Nicholas Institute](https://nicholasinstitute.duke.edu/plastics-technologies/litterboom-project)
+- Cape Town trap placement correlates poorly (R² = 0.28) with the catchments carrying the most plastic litter. — [Gonlag 2023 thesis](https://open.uct.ac.za/bitstreams/0b6225d4-dce5-4959-873f-a32aa40cd6cd/download)
+- Kenya (Smart Villages Research Group + Chemolex): more than 529,000 kg of plastic captured with 10 trash booms on the Nairobi–Athi system. — [UCSB](https://news.ucsb.edu/2022/020720/catching-plastic-its-source); [e4sv](https://e4sv.org/removing-waste-plastic-from-the-nairobi-athi-river-system-in-kenya/)
+- Clean Currents Coalition, 8 rivers on 4 continents (Kenya included), 2020–2023: 3.8 million kg of debris analysed, 66% plastic. — [JEM 2025, doi 10.1016/j.jenvman.2025.126354](https://bosl.ucsb.edu/wp-content/uploads/2025/07/Assessing-macroplastic-debris-collected-from-eight-diverse-river-systems-across-four-continents_-Insights-from-synchronous-three-year-community-led-research-efforts.pdf); [Scoop summary](https://www.scoop.co.nz/stories/WO2508/S00155/data-from-eight-countries-offers-first-real-world-assessment-of-plastic-pollution-in-rivers-worldwide.htm)
+- Cape Town stormwater nets over 3 outlets, extrapolated to 60–570 t plastic/yr leaving the city (thesis: 70–630 t/yr). — [Weideman et al. 2020](https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_2388001128); [Weideman thesis](https://open.uct.ac.za/items/ee759f5b-aec7-41d8-9f03-893ecc8a003a)
+- Ryan & Perold 2021 (Estuar. Coast. Shelf Sci. 251:107186) studied beach stranding of riverine litter near Cape Flats river mouths (Apr–Jun 2020). Most litter washes ashore near the mouths, and more than 80% of drifter blocks beached nearby. This is a fate/dispersal study, **not a river flux measurement**. — [UCT news](https://science.uct.ac.za/node/3627); [X-MOL](https://www.x-mol.com/paper/1352749272022216704)
+
+### Inferences
+- The Cape Town Black River booms give roughly 94 t / 4 months ≈ 280 t/yr of gross floating waste, if the period is representative (it may be the wet season). This is an inference: it is not plastic-only and the boom efficiency is unknown.
+- The Kenyan cumulative 529 t spans 10 booms and several years. A per-river t/yr needs the dashboard or the JEM 2025 supplementary data.
+
+### Gaps
+- No Durban (Umgeni) Litterboom kg/yr time series and no Msunduzi data were found.
+- No Ryan/Perold river-trap mass series per river was found. A "Ryan & Perold Durban/Umgeni trap" paper was not located.
+- Not found: Ocean Cleanup Interceptors in Africa, Plastic Fischer Africa, TerraCycle river data, or UNEP/MAP riverine flux data.
+- The site-level Kenya numbers in the JEM 2025 paper were not extracted (the PDF text is not machine-readable with the available tools).
+
+## Which report mass, and which are full-year?
+
+### Takeaway
+None of the measured sources is a full-year measured flux at a river site. Mass is reported by the Odaw study (converted from item counts, dry season, kg/d) and by the interceptor catch records (gross weighed mass over 4–6 months, or cumulative). The Turkish visual counts are items/h only. Weideman et al. reports t/yr, but it is an extrapolation from stormwater outlets.
+
+### Cited Findings
+- Odaw: kg/d by item-to-mass conversion, dry season only. The authors say the data cannot support annual estimates. — [Pinto et al. 2023](https://www.frontiersin.org/articles/10.3389/fenvs.2023.1125541)
+- Cape Town booms and traps: weighed gross mass over 4 months (Black River) and 6 months (Lotus). — [City of Cape Town](https://www.capetown.gov.za/Media-and-news/City%20partnership%20prevents%2094%20tonnes%20of%20river%20pollution%20from%20reaching%20the%20ocean); [Daily Maverick](https://www.dailymaverick.co.za/article/2025-07-07-local-litter-traps-make-a-splash-against-pollution-in-sa)
+- Clean Currents Coalition: 3-year synchronous sorted and weighed catch (2020–2023). This is the only multi-year source, and its per-site, per-year values are not yet extracted. — [JEM 2025](https://doi.org/10.1016/j.jenvman.2025.126354)
+- Turkey SE Black Sea: items/h only, monthly Jan–Aug 2020 (8 months, not a full year). — [EGU21-15887](https://meetingorganizer.copernicus.org/EGU21/EGU21-15887.html)
+
+### Inferences
+- The best route to a full-year African point is the Clean Currents Coalition Kenya site data (JEM 2025 supplement or dashboard). Next would be the City of Cape Town and Litterboom annual reports, if they give per-boom monthly weights.
+- For calibration against Meijer et al. 2021, Odaw is the only candidate with defensible metadata. Even so, an annualisation factor would need to be assumed and flagged as low confidence.
+
+### Gaps
+- No Litterboom Project annual report with per-river monthly kg was found online in this pass.
+- Capture efficiency (the fraction of the floating load intercepted) is not reported for any African interceptor.
