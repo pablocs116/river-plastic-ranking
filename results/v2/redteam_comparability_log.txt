@@ -1,0 +1,24 @@
+
+== groups ==
+         obs               group  n  n_countries  mean_resid  sd_resid  median_sigma_obs
+seasonal k=1          annual row 47            3      -0.035     0.352             0.685
+seasonal k=1 full monthly series  4            4      -0.054     0.434             0.610
+seasonal k=1      partial series  6            6       0.290     0.680             0.504
+seasonal k=1        single month  7            4       0.019     0.853             0.626
+ uncorrected          annual row 47            3      -0.020     0.329             0.685
+ uncorrected full monthly series  4            4      -0.120     0.442             0.610
+ uncorrected      partial series  6            6       0.438     0.898             0.504
+ uncorrected        single month  7            4      -0.170     0.853             0.626
+
+== fits ==
+         obs                                           variant  n  n_countries     b  b_lo  b_hi  p_b_lt_1  rmse_loco  levene_p_all  offset_annual  offset_single
+seasonal k=1                                        unweighted 64           13 0.791 0.521 1.036     0.954      0.509         0.088            NaN            NaN
+seasonal k=1 inverse-variance (tau 0.4 + stated obs precision) 64           13 0.859 0.559 1.070     0.909      0.497         0.088            NaN            NaN
+seasonal k=1                           + campaign-type offsets 64           13 0.782 0.466 1.381     0.761      0.658         0.088         -0.187         -0.112
+seasonal k=1                      high-confidence matches only 51            6 0.666 0.294 2.678     0.931      0.433         0.088            NaN            NaN
+ uncorrected                                        unweighted 64           13 0.635 0.411 0.898     0.993      0.521         0.004            NaN            NaN
+ uncorrected inverse-variance (tau 0.4 + stated obs precision) 64           13 0.715 0.410 0.951     0.988      0.542         0.004            NaN            NaN
+ uncorrected                           + campaign-type offsets 64           13 0.730 0.444 1.300     0.848      0.620         0.004         -0.236         -0.596
+ uncorrected                      high-confidence matches only 51            6 0.636 0.294 2.678     0.931      0.417         0.004            NaN            NaN
+
+stated obs precision (sigma, dex):  {'count': 59.0, 'mean': 0.67, 'std': 0.25, 'min': 0.04, '25%': 0.58, '50%': 0.64, '75%': 0.82, 'max': 1.25}

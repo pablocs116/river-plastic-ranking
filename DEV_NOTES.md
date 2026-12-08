@@ -773,3 +773,24 @@ Script `scripts/v2_redteam_selection.py` → `results/v2/redteam_selection_{rang
   regions. Flag South Asia / Africa estimates and the small-river share as extrapolations. The
   redistribution among large rivers is the supported finding.
 
+## Red-team 5 — Comparability of observations (2026-12-08): no systematic bias; large noise, unequal precision
+
+Script `scripts/v2_redteam_comparability.py` → `results/v2/redteam_comparability_{obs,groups,fits,log}`.
+Measurement methods per observation are **not recorded** (neither S3 nor repo), so they are not tested;
+precision, campaign type and match quality are.
+
+- **Stated observational precision is poor:** S3 observed low/high bounds give σ_obs median **0.64 dex**
+  (×4.4; IQR 0.58–0.82). That is larger than the fit's out-of-country RMSE (0.51–0.52): measurement
+  noise, not the model, limits what 64 observations can show.
+- **Scatter differs by campaign type:** residual SD 0.35 (annual rows; 47 obs but only JPN/DEU/THA) vs
+  0.85 (single-month). Levene p = 0.004 uncorrected → **0.088 after the seasonal correction**: red-team 1's
+  correction removes most of the heterogeneity (independent support for it).
+- **No systematic offset by campaign type** after correction (−0.19 annual, −0.11 single-month; adding
+  offsets worsens LOCO 0.509 → 0.658).
+- Inverse-variance weights (τ = 0.4 + stated σ_obs): b = **0.86 [0.56, 1.07]**, P(b<1) 0.91, LOCO 0.497,
+  the best LOCO of all variants so far.
+- High-confidence matches only: 51 obs but 6 countries; b = 0.67 [0.29, 2.68], uninformative.
+- **Consequence:** objection does not reveal a bias, but supports (i) the seasonal correction, (ii)
+  inverse-variance weighting as the primary fit, (iii) stating that observational noise (~×4) is the
+  binding limit. Unrecorded methods remain an open caveat (would need the original studies).
+
