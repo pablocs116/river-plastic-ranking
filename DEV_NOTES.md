@@ -1201,3 +1201,28 @@ fig2 observed vs Meijer by method (lower bounds hollow + arrow, 1:1 and pooled T
 fig3 same-river method contrasts (Saigon, Danube, Rhine), fig4 within-group slopes vs attenuation expected from
 0.4/0.6 dex noise, fig5 method x region offsets at slope 1. Method colours: categorical slots 1-4 (validated CVD
 dE >= 11.8); marker shapes as secondary encoding. Numbers unchanged from the L4 red-team pass.
+
+## V3 side analysis: does the pattern repeat for Lebreton et al. 2017? (2026-12-08)
+
+`scripts/v3_other_models.py` -> `othermodels_units.csv`, `othermodels_summary.csv`. Lebreton 2017 (figshare
+10.6084/m9.figshare.4725541, 40,760 mouths; raw in data/raw/lebreton2017, not redistributed: no licence on figshare)
+matched to HydroRIVERS outlets by distance + catchment-area agreement (area ratio median 1.00, all within x2), summed
+over the same outlet reaches as each unit's Meijer value. 58/59 units (Douro: Lebreton input exactly 0 t/yr).
+Mai et al. 2020: no public per-basin data found.
+
+Same units, Tobit, unit bootstrap (slope [95% CI]):
+| group | Meijer 2021 | Lebreton 2017 |
+|---|---|---|
+| all units (58) | 1.01 [0.86, 1.18] | 0.56 [0.40, 0.71] |
+| Europe (38) | 0.59 [0.32, 0.93] | 0.36 [0.12, 0.55] |
+| surface counting (36) | 0.76 [0.51, 0.96] | 0.49 [0.25, 0.65] |
+| outside Europe (20, 9 censored) | 0.02 [-0.44, 0.76] | 0.18 [-0.05, 0.42] |
+SD of log E: Meijer 1.26, Lebreton 1.95 dex. Implied per-river noise if each model were unbiased-but-noisy:
+Meijer ~0.53-0.66 dex, Lebreton ~1.2-1.3 dex. Models vs each other on these units: r = 0.71, SD of
+log10(Lebreton/Meijer) = 1.39 dex, median Lebreton/Meijer 0.18.
+Reading: the pattern repeats and is stronger: Lebreton also spreads rivers further apart than the observations do
+(slope < 1 in every group, also pooled), consistent with its known concentration of emissions in a few large
+rivers. Model-free reading of slope < 1: the model's between-river contrasts exceed the observed ones, so its top
+rivers are overstated; the noise reading (sigma_u) additionally assumes errors independent of the true flux.
+Method offsets at slope 1 are not identifiable with Lebreton (intervals +-1 dex) because a slope-1 model misfits
+badly; the same-river method contrasts (Saigon, Danube, Rhine) do not depend on the model at all.
