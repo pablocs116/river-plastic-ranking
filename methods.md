@@ -50,6 +50,12 @@ bugs are fixed (DEV_NOTES "V2 Phase 1").
 - **Weights** `1 / (0.4² + σ_obs²)`, σ_obs = stated observational precision from S3
   (`data/reference/s3_obs_precision.csv`, median 0.64 dex).
 - Sensitivity: Japan weighted as one group (b = 0.89).
+- Parallel scenario **measured only** (n = 25, 12 countries): the 39 Japanese prefecture values are model
+  estimates (Nihei et al. 2020: microplastic regression × literature macro/micro ratio × modelled
+  discharge), not macroplastic measurements (`data/reference/s3_obs_methods.csv`). b = 0.90 [0.59, 1.13],
+  LOCO RMSE 0.71 dex; columns `v2m_*` in the ranking. All 25 measured large-river values are surface-based.
+- Flexible models (quadratic, kNN, XGBoost with up to four features) all have higher LOCO error than the
+  line (`scripts/v2_ml_comparison.py`).
 
 Model selection used **leave-one-country-out (LOCO)** cross-validation as the headline metric
 (does the calibration transfer to an unseen country?), plus LOO and a country-cluster
