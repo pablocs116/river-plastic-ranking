@@ -105,7 +105,7 @@ Log every attempt, including failures, in `DEV_NOTES.md`.
 ## Phase 5 — Outputs
 
 - [x] **5.1** (done 2026-12-08; landfill (4.1) to be added if it passes; see DEV_NOTES for the median-vs-mean caveat) `data/processed/v2/ranking_v2.csv`: all outfalls, with the final estimate, 95 % CI and rank. Also include the change vs Meijer and vs v1.
-- [ ] **5.2** **The Ocean Cleanup 30 Cities view**: aggregate outfalls per coastal city (radius or catchment-based) and compute each city's share of the global total under Meijer vs v2.
+- [x] **5.2** (done 2026-12-08: 8 cities = 15–18 % Meijer vs 4–6 % v2; see DEV_NOTES) **The Ocean Cleanup 30 Cities view**: aggregate outfalls per coastal city (radius or catchment-based) and compute each city's share of the global total under Meijer vs v2.
   - Announced cities so far: Panama City, Mumbai, Manila, Montego Bay, Jakarta, Kuala Lumpur, Bangkok, Los Angeles.
   - Add a "candidates for the remaining cities" list: high-ranked v2 cities not yet announced.
   - v1 (before the matching fix) already suggested the 8 announced cities cover ~8 % of global emissions under the recalibration vs ~20 % under Meijer. Confirm or revise this.

@@ -475,6 +475,14 @@ transport; revisit only with daily data.
 upstream landfill area in the same MAIN_RIV, decay L = 50/200/1000 km/∞).
 Primary covariate fixed a priori: 3 km snap, no decay.
 
+**Source switched 2026-12-08:** overpass-api.de now answers 502 with a notice that
+automated/bulk use should self-host; mirrors still broken. New downloader
+`scripts/download_overture_landfills.py` reads Overture Maps `base/land_use`
+(`class='landfill'`, OSM-derived, ODbL) with DuckDB and writes the same
+`landfills_osm.gpkg`. DuckDB does **not** skip data here (landfills are spread over every
+row group): each part file is downloaded in full, so the total is **~19 GB** (32 files,
+~3.5 min each at 3.4 MB/s). Paused after 1/32 (1,297 landfills); resumable.
+
 **Paused 2026-12-04.** First Overpass run used fixed 30° tiles and died on a 502 at tile
 (-60,-60) after 4/60 tiles. The downloader now splits failing tiles recursively (down to
 1.875°) and resumes from finished tiles (`data/raw/osm/landfill_tiles/`). Expect a few
@@ -564,4 +572,34 @@ countries. Cluster-bootstrap slope 95 % [0.42, 0.91]: Meijer overestimates top e
   (real errors are spatially correlated), but rankings of single rivers should be
   presented with these intervals, and country/regional aggregates preferred.
 - The fit is on observation units (sums of outfalls) and applied per outfall, as in v1.
+
+## V2 Phase 5.2 — 30 Cities view (2026-12-08)
+
+`scripts/v2_phase5_cities.py` (~2 min) → `results/v2/phase5_cities_{announced,candidates,summary,log}`.
+City = NE-10m populated place (`data/raw/natural_earth_10m/ne_10m_populated_places`, public
+domain). An outfall belongs to a city if it lies within R km, **or** its HydroRIVERS basin
+(MAIN_RIV) has a reach within R km, so that inland cities get the river draining them (KL → Klang,
+Bangkok → Chao Phraya, LA → LA River). R = 15 km primary, 30 km sensitivity.
+
+**8 announced cities combined, share of global emission:**
+
+| R | Meijer | v1 | v2 |
+|---|---|---|---|
+| 15 km | 14.8 % | 4.9 % | **4.2 %** |
+| 30 km | 17.9 % | 7.3 % | **5.9 %** |
+
+The v1 claim (~20 % Meijer vs ~8 % recalibrated) is **revised to ~15–18 % vs ~4–6 %**. Manila
+drives it: 10.1 % of global under Meijer (Pasig = Meijer's #1, 62.6 kt/yr) vs 1.6 % under v2.
+Montego Bay and Los Angeles are ≤0.1 % under every model; Panama City 0.3–0.4 %.
+
+**Candidates for the remaining cities** (R = 15 km, by v2 share, distinct top outfall):
+Yangon 0.44 %, George Town 0.43 %, Davao 0.36 %, Kochi 0.34 %, Rio de Janeiro 0.34 %,
+Kalyan 0.33 % (Mumbai metro, separate outlet), Cagayan de Oro, Bekasi (Jakarta metro),
+Chattogram, Recife. Cities Meijer ranks highly but v2 drops: Douala (Meijer city #4 → v2
+#41), Patna (#5 → #18, inland on the Ganges, so it inherits the whole basin).
+
+Caveats: shares are fractions of each model's own total (unaffected by the median/mean
+factor); the catchment rule credits a city with its whole basin, which over-attributes
+for cities on big rivers (Patna, Kolkata); the full candidate list includes overlapping
+metros (flagged in `overlaps`).
 
