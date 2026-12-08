@@ -1,6 +1,7 @@
 # Data — never commit raw or processed data
 data/raw/*
 data/processed/*
+data/zenodo_v2/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
