@@ -1,0 +1,7 @@
+                       variant     a     b  loco_rmse  total_median_kt  duan_factor  total_duan_kt  total_lognorm_0.25_kt  total_lognorm_0.40_kt  total_lognorm_locoRMSE_kt  top1000_share  meijer_total_kt
+                as used in 5.1 0.424 0.635      0.521          401.334        1.937        777.330                473.655                613.357                    824.127          0.397         1005.984
+                  seasonal k=1 0.177 0.791      0.509          489.266        1.700        831.636                577.432                747.742                    972.106          0.547         1005.984
+    seasonal k=1, Japan as one 0.041 0.886      0.514          607.402        2.090       1269.336                716.856                928.288                   1225.025          0.633         1005.984
+seasonal k=1, inverse-variance 0.044 0.859      0.497          523.655        1.736        909.186                618.018                800.298                   1008.446          0.609         1005.984
+
+Meijer top-1000 share: 0.718

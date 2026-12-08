@@ -794,3 +794,25 @@ precision, campaign type and match quality are.
   inverse-variance weighting as the primary fit, (iii) stating that observational noise (~×4) is the
   binding limit. Unrecorded methods remain an open caveat (would need the original studies).
 
+## Red-team 6 — Median vs mean totals (2026-12-08): objection HOLDS
+
+Script `scripts/v2_redteam_totals.py` → `results/v2/redteam_totals{.csv,_log.txt}`. Meijer total 1,006 kt/yr.
+
+| fit | b | median total | σ=0.25 | σ=0.40 | Duan (residuals) | σ=LOCO RMSE | top-1000 share |
+|---|---|---|---|---|---|---|---|
+| as used in 5.1 | 0.63 | 401 | 474 | 613 | 777 | 824 | 40 % |
+| seasonal k=1 | 0.79 | 489 | 577 | 748 | 832 | 972 | 55 % |
+| seasonal, Japan as one | 0.89 | 607 | 717 | 928 | 1,269 | 1,225 | 63 % |
+| seasonal, inverse-variance | 0.86 | 524 | 618 | 800 | 909 | 1,008 | 61 % |
+
+(kt/yr; Meijer top-1000 share 72 %.)
+
+- Converted to expected (mean) totals, v2 spans **~470–1,270 kt/yr**, bracketing Meijer's 1,006.
+  **"v2 lowers global emission" is not supported**; drop it. The right smearing σ (true scatter, excluding
+  observation noise) is not identified because stated obs noise (0.64 dex) ≈ total residual.
+- **Concentration shrinks too.** The 5.1 numbers (top-1000 share 72 % → 40 %) used the uncorrected slope.
+  With the corrected fits the top-1000 share is **55–63 %**, so the flattening is roughly a third of what 5.1
+  reported, and part of that is below-range extrapolation (red-team 4).
+- **Consequence:** the 5.1/5.2 headline numbers (401 kt, 40 %, 8 cities 4–6 %) are all from the
+  uncorrected fit and must be recomputed with the chosen primary fit before any use.
+
