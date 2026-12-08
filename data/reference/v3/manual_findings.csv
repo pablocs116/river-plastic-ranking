@@ -1,0 +1,10 @@
+item_id,task,status,date,result,file_saved_to,notes
+M1,Trash Wheel weight unit (short vs metric ton) + plastic share by weight,,,,,
+M2,Spot-check 5 rows of Stibora SI Table S4 vs extractions.csv,,,,,
+M3,Confirm Rhine (Gnann 2026) extrapolation reading,,,,,
+M4,Download Clean Currents Coalition Zenodo dataset (latest version),,,,,
+M5,Download Brewster et al. 2025 paper PDF + SI,,,,,
+M6,Find Citarum ~1 t/day source paper,,,,,
+M7,Download RiSIM (Kataoka 2025) PDF + SI,,,,,
+M8,Ocean Cleanup interceptor logs (on hold),,,,,
+M9,Odaw authors contact (only if Claude asks),,,,,

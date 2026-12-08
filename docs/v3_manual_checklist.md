@@ -1,0 +1,78 @@
+# V3 manual checklist — things Claude cannot do
+
+Claude extracts everything it can reach automatically (Europe PMC, Frontiers, open data files).
+This list is only what is **blocked** (login, bot protection, paywall) or needs **a human judgement**.
+
+**How to use it**
+1. Work top to bottom; the items are ordered by value. Each says how long it should take.
+2. When a step says *save file*, put it exactly in the folder given (create it if missing). `data/raw/` is
+   not committed to git, so files there are safe to download.
+3. Record what you found in **`data/reference/v3/manual_findings.csv`** (one row per item is already
+   there: fill `status`, `result`, `file_saved_to`, `notes`). Plain text is fine; Claude will read it.
+4. Tick the box here, then tell Claude "manual items done" and it will extract the data from your files.
+
+`status` values: `done`, `not_found`, `blocked`, `skipped`.
+
+---
+
+## A. Quick checks (≈ 15 min in total)
+
+- [ ] **M1 — Trash Wheel weight unit** (5 min)
+  1. Open https://www.mrtrashwheel.com (FAQ / "Trash Wheel Stats") and the Healthy Harbor reports
+     (https://www.healthyharborbaltimore.org).
+  2. Find whether "tons" means **US short tons (907 kg)** or **metric tonnes (1,000 kg)**.
+  3. While there: is a **plastic share by weight** of the catch published anywhere? (Only item counts are in
+     our dataset.)
+  4. Record: unit, plastic share (if any), link.
+
+- [ ] **M2 — Spot-check Claude's reading of the European table** (5 min)
+  1. Open `data/raw/v3/stibora2026/supp/es6c03752_si_001.pdf`, pages S10–S11 (Table S4).
+  2. Open `data/reference/v3/extractions.csv` and filter `source_key = stibora2026`.
+  3. Compare 5 rows of your choice (river, lat, lon, Min, Max). Note: Drini's lat/lon are swapped in the
+     PDF; Claude corrected that on purpose.
+  4. Record: "5/5 match" or which rows differ.
+
+- [ ] **M3 — Confirm the Rhine reading** (5 min)
+  1. Open https://pmc.ncbi.nlm.nih.gov/articles/PMC12863643/ (Gnann et al. 2026).
+  2. In *Results* find "surface flux ... 202.6 tonnes" and "linear ML discharge ... 2,169.0 t";
+     in *Methods* find how the linear model is defined.
+  3. Check Claude's claim: the headline 446–697 t/yr of plastic applies the trap's 0–0.8 m concentration
+     to the **whole** river discharge, while the surface-flux variant (≈ 30 t/yr plastic) is the one
+     comparable to visual counts.
+  4. Record: agree / disagree + one sentence.
+
+## B. Downloads that are blocked for Claude (≈ 30–45 min)
+
+- [ ] **M4 — Clean Currents Coalition dataset** (10 min) — *highest value*
+  1. Go to https://zenodo.org and search `Clean Currents Coalition` (or open the paper
+     https://doi.org/10.1016/j.jenvman.2025.126354 → "Data availability" → Zenodo link).
+  2. Take the **latest version** (should run to 2025; ~v3). Note its DOI and licence.
+  3. Download **all** files (CSV + README) into `data/raw/v3/manual/cleancurrents/`.
+  4. Record: Zenodo DOI, version, licence, file names.
+
+- [ ] **M5 — Clean Currents paper PDF** (5 min, needs library access; skip if none)
+  1. https://doi.org/10.1016/j.jenvman.2025.126354 → download PDF (and supplementary material).
+  2. Save to `data/raw/v3/manual/brewster2025/`.
+
+- [ ] **M6 — Citarum, Java (~1 t/day)** (10 min)
+  1. Search Google Scholar for `Citarum floating litter flux tonnes per day` / `Citarum macroplastic
+     river outlet` (an AGRIS record mentions 1.01 ± 0.19 t/day reaching the sea).
+  2. If you find the paper, save the PDF to `data/raw/v3/manual/citarum/`.
+  3. Record: title, authors, year, DOI.
+
+- [ ] **M7 — RiSIM, Japan camera monitoring** (5 min, needs library access; optional)
+  1. https://doi.org/10.1016/j.watres.2025.124678 (Kataoka et al. 2025, Water Research) → PDF +
+     supplementary data.
+  2. Save to `data/raw/v3/manual/risim/`.
+
+## C. Contacts (only after A–B; drafts can be prepared by Claude)
+
+- [ ] **M8 — Ocean Cleanup interceptor logs**: on hold until the database is ready (V3_PLAN L5).
+- [ ] **M9 — Odaw (Ghana) authors**: only if Claude cannot resolve the table-vs-text discrepancy
+  after reading the paper (Claude will tell you).
+
+---
+
+### What Claude does meanwhile (no action needed)
+Mekong, Odaw, Rhine–Meuse year-long series (Earth's Future), Kuizenga Rhine, Belém, Cimandiri,
+geocoding of the Jakarta outlets, and matching all sites to HydroRIVERS / Meijer outfalls.

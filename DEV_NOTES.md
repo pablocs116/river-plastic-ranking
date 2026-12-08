@@ -918,3 +918,20 @@ database of measured river macroplastic fluxes (incl. post-2020 studies and publ
 then re-validation of Meijer 2021 and other global models. Plan: `V3_PLAN.md` (phases L1–L5).
 The email to The Ocean Cleanup is on hold until L4. Phase L1 (literature search) started.
 
+## V3 L2 started (2026-12-08)
+
+- Schema `src/v3/schema.py`; raw extractions `data/reference/v3/extractions.csv`; build
+  `scripts/v3_build_observations.py` → `data/reference/v3/observations.csv` (62 obs, 42 rivers).
+- **Rhine trap (Gnann 2026) correction:** the trap caught 0.29 t plastic/yr (4.7 m of 327 m width, 0–0.8 m).
+  Surface-flux scaling (visual-count logic) → ~30 t/yr plastic at Cologne, in line with earlier estimates and
+  S3 (19–38 t/yr). The headline 446–697 t/yr applies the 0–0.8 m concentration to the whole discharge
+  (×1.5 vertical, population-scaled to the sea). So it is NOT direct evidence that surface counts undercount
+  ×100 (earlier claim in chat withdrawn). Plastic item mass 24.3 g vs 5.38 g used before is a real ×4.5 issue.
+- **Jakarta (Cordova & Nurhati 2019):** full-width 75 m × 1.5 m nets, monthly 13 months, weighed: Dadap 785,
+  7 DKI outlets combined 1,300, Bekasi 953 t/yr plastic. Meijer SI visual snapshot of Ciliwung alone = 3,696 t/yr
+  (> all 7 DKI outlets): hint that snapshots can also overestimate.
+- **Stibora 2026 SI Table S4:** 36 European rivers, harmonised yearly macroplastic mass (log10 kg/yr min–max),
+  28 from RIMMEL visual counts. Drini lat/lon swapped in source (corrected).
+- Access: Europe PMC full-text API and Frontiers work with curl; Zenodo API (403), Nature (login redirect),
+  Elsevier are blocked → manual checklist.
+

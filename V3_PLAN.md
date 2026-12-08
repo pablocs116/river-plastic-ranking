@@ -52,6 +52,11 @@ test the global models; your interceptor data would fill the large-river gap."*
       filled as far as the abstract/paper allows, plus `status` (to_extract / extracted / rejected + reason).
 
 ### L2 — Extraction and harmonisation
+**Status 2026-12-08:** started. `data/reference/v3/extractions.csv` (as reported) →
+`scripts/v3_build_observations.py` → `data/reference/v3/observations.csv` (62 obs, 42 rivers: Stibora 2026 SI
+Table S4 (36 European rivers, mostly RIMMEL), Gnann 2026 Rhine trap (5 extrapolation variants), Cordova &
+Nurhati 2019 Jakarta (full-width nets, 3 outlet units), Baltimore Trash Wheels (3 wheels, yearly)).
+Blocked/human items: `docs/v3_manual_checklist.md`, findings in `data/reference/v3/manual_findings.csv`.
 - [ ] Per observation: `obs_id, river, country, site_lat, site_lon, site_type (mouth/estuary/inland),
       period_start, period_end, n_sampling_days, method_class (surface_visual / surface_net /
       collection_surface / multi_compartment / full_depth / model_estimate), depth_covered_m,
