@@ -816,3 +816,27 @@ Script `scripts/v2_redteam_totals.py` → `results/v2/redteam_totals{.csv,_log.t
 - **Consequence:** the 5.1/5.2 headline numbers (401 kt, 40 %, 8 cities 4–6 %) are all from the
   uncorrected fit and must be recomputed with the chosen primary fit before any use.
 
+## V2 primary fit adopted after red-teams (2026-12-08)
+
+`src/v2/primary.py`: seasonally corrected observations (red-team 1) + precision weights
+1/(0.4² + σ_obs²) (red-team 5; σ_obs in `data/reference/s3_obs_precision.csv`). Sensitivity: Japan as one
+group. Re-run with it: `v2_phase5_ranking.py`, `v2_phase5_cities.py`, `v2_phase4_covariates.py` (all three),
+notebooks 10 and 11, README, methods.md. **The 5.1/5.2/5.3 numbers recorded above are superseded:**
+
+| | before (5.1, uncorrected OLS) | primary |
+|---|---|---|
+| b [95 %] | 0.64 [0.41, 0.90] | **0.86 [0.58, 1.07]**, P(b<1) 0.91 |
+| LOCO RMSE | 0.521 | **0.497** |
+| global total, median / expected (kt/yr) | 401 / ~824 | **524** [320–1,080] / ~910–1,010 |
+| top-1000 share (Meijer 72 %) | 40 % | **61 %** (n80 2,900 vs 1,659) |
+| 8 announced cities (Meijer 15–18 %) | 4–6 % | **9.6–12.4 %** (Manila 10.1 → 4.6 %) |
+| Meijer top-20 drop | 6–23× | **1.9–4.8× (median 3.3×)** |
+| Pasig v2 / rank interval | 2.7 kt, 1–733 | **13.1 kt, 1–146** |
+| Motagua obs vs v2 | 1,073 vs 89 (×12) | **826 (corrected) vs 128 (×6.5)** |
+
+- Countries: PHL 26 %, IND 14 %, MYS 11 %, IDN 9 %, CHN 7 %.
+- Phase 4 under the primary fit: no covariate accepted (best LOCO: landfill L50, 0.494, negative sign).
+  Motagua LOO residual +0.82 dex.
+- City candidates (R = 15 km): Kalyan, George Town, Yangon, Bekasi, Jaipur (inland, whole-basin
+  attribution), Kochi, Rio de Janeiro, Davao, Kolkata, Cagayan de Oro.
+

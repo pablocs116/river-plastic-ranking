@@ -100,6 +100,8 @@ Priority order:
 
 Log every attempt, including failures, in `DEV_NOTES.md`.
 
+**Primary fit (2026-12-08, after red-teams 1–6):** seasonally corrected, precision-weighted (`src/v2/primary.py`); all Phase 4/5 outputs regenerated with it.
+
 **Status (2026-12-08):** 4.1 landfill **rejected** (negative sign in all variants; OSM
 landfills proxy good waste management), 4.2 monthly seasonality proxy **rejected**, ERA5
 runoff (3.5) **rejected**. 4.3–4.5 not started. See DEV_NOTES.

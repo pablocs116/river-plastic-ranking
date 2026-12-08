@@ -1,0 +1,65 @@
+name,sigma_obs_dex,source
+Eems,0.6020599913279624,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Weser,0.7491552768948002,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Elbe,1.1557324386243857,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Chao Phraya,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Thachin,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Mae Klong,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Bangpakong,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Bang Taboon,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Aichi,0.5648893797484554,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Akita,1.1703459645509258,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Aomori,0.9151873915967752,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Chiba,0.5755957048632332,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Ehime,0.81259189508755,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Fukui,0.7385606273598312,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Fukuoka,0.5746905965379799,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Fukushima,0.896195844749127,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Hiroshima,0.719419448376933,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Hokkaido,1.0118240500372888,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Hyogo,0.6018444605500182,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Ibaraki,0.658862307867218,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Ishikawa,0.6853938813142114,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Iwate,1.249980932798095,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kagawa,0.6298186552528781,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kagoshima,0.8344549147025597,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kanagawa,0.459539046188037,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kochi,1.0028761644445456,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kumamoto,0.7435691877385933,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kyoto,0.6790406726967223,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Mie,0.6305124169961988,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Miyagi,0.6447240615570831,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Miyazaki,0.86779944984909,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Nagasaki,0.700151225241246,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Niigata,0.7769752082930579,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Oita,0.8333140409155732,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Okayama,0.6780483551797138,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Okinawa,0.5748463581406357,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Osaka,0.4448303859809942,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Saga,0.6215190243431472,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Shimane,1.06301155895026,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Shizuoka,0.6052038532474859,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Tokushima,0.8194365394407174,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Tokyo,0.45535840890098345,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Tottori,0.8274818517875535,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Toyama,0.6632204512630238,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Wakayama,0.8612582013582939,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Yamagata,1.0301915100641126,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Yamaguchi,0.7858544159043438,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Motagua,0.6267728429014,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Seine,0.3805838844005963,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Rhone,0.5875620045835407,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Tiber,0.6315848193474609,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Rhine,0.6390756251918218,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Cengkareng,0.10153417097589748,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Jones Falls,0.5039970263460325,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Saigon,0.039063566354984765,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Llobregat,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Besos,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations
+Pasig,0.6262916832962624,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Tullahan,0.6255280103510713,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Meycuayan,0.6278114419447388,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Kuantan,0.47712125471966244,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Ciliwung,0.10149878345174362,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Pahang,0.5331081344416286,Meijer 2021 SI Table S3 (p.16-19): median over the observation rows of log10(obs upper/obs lower)/2
+Chao Phraya Nov,0.6390756251918218,no bounds in S3 (NoData): filled with median of all observations

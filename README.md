@@ -30,29 +30,44 @@ Five years later:
 - Waste management data has been substantially updated (World Bank What a Waste 3.0, published 2024 with data through 2022)
 - Post-2021 field observations from additional rivers are now available for validation
 
-This project starts from the Meijer 2021 outfall emissions, diagnoses a structural overestimation for high-emission rivers (log-log calibration slope 0.64, 95 % CI 0.42–0.91), and applies a linear calibration against 64 observed fluxes. The result is an updated ranking of 31,819 river outfalls with calibration, prediction and rank intervals.
+This project starts from the Meijer 2021 outfall emissions and calibrates them against 64 observed fluxes (13 countries). Meijer's top-ranked estimates regress toward the mean (calibration slope 0.86, 95 % CI 0.58–1.07): a river Meijer ranks at the top emits, on average, several times less than its Meijer value. The result is an updated ranking of 31,819 river outfalls with calibration, prediction and rank intervals, and an explicit account of how thin the observational evidence is.
 
 ---
 
 ## v2 results (Dec 2026)
 
-| | Meijer 2021 | v1 | v2 |
-|---|---|---|---|
-| calibration slope b (log-log) | 1 | ~0.7 | **0.64** [0.42–0.91] |
-| global total (kt/yr, median) | 1,006 | 890 | **401** [250–826]; ~824 as a mean |
-| share of top 1,000 outfalls | 72 % | 51 % | 40 % |
-| 8 announced 30 Cities cities, share of global | 15–18 % | 5–7 % | **4–6 %** |
+The primary fit was chosen after six red-team tests of the method (`DEV_NOTES.md`, "Red-team 1–6"):
+partial-year campaigns are seasonally corrected and observations are weighted by their stated precision.
 
-- **Redistribution, not just a smaller total:** emission is spread over more rivers; the top
-  Meijer rivers drop 6–23× (median 9× for the top 20). The lower total is mostly median vs mean (see `methods.md` §5).
-- **Single-river ranks are uncertain** (Pasig/Manila is #1, 95 % rank interval 1–733);
-  country and regional aggregates are robust.
-- **Motagua is under-predicted:** observed 1,073 t/yr vs v2 89 vs The Ocean Cleanup's
-  "up to 20,000"; no tested covariate closes the gap (`notebooks/10_motagua_case_study`).
-- Covariates tested and rejected: upstream landfill area, ERA5 runoff, seasonality (MERIT slope/elevation only screened: |r| ≤ 0.13).
+| | Meijer 2021 | v1 | v2 (primary) | v2 (Japan as one source) |
+|---|---|---|---|---|
+| calibration slope b (log-log) | 1 | ~0.7 | **0.86** [0.58–1.07] | 0.89 |
+| global total, median (kt/yr) | 1,006 | 890 | 524 [320–1,080] | 607 |
+| global total, expected (kt/yr) | — | — | ~910–1,010 | — |
+| share of top 1,000 outfalls | 72 % | 51 % | 61 % | 63 % |
+| 8 announced 30 Cities cities, share of global | 15–18 % | 5–7 % | **9.6–12.4 %** | — |
+
+What the data support:
+- **Regression to the mean at the top.** Meijer's top-20 outfalls drop 1.9–4.8× (median 3.3×). Pasig/Manila
+  stays #1 but falls 62.6 → 13.1 kt/yr; Manila's share of the global total falls 10.1 % → 4.6 %.
+- **Somewhat less concentration** (top-1,000 share 72 % → 61 %), partly from extrapolating below the
+  observed range.
+- **Motagua is under-predicted:** observed 826 t/yr (seasonally corrected; 1,073 as published) vs v2 128 vs
+  Meijer 232 vs The Ocean Cleanup's "up to 20,000"; no tested covariate closes the gap.
+
+What they do **not** support:
+- **A lower global total.** Converted to expected values, v2 brackets Meijer's 1,006 kt/yr.
+- **A structural bias in Meijer's model.** A slope below 1 is also what model noise alone produces
+  (regression dilution), and the CI reaches 1.
+- **Precise single-river ranks.** Pasig's 95 % rank interval is 1–146; country and regional totals are more robust.
+- **South Asia, Sub-Saharan Africa, Middle East:** no observations, so these are extrapolations.
+
+Limits: 13 countries (Japan contributes 39 of 64 observations but acts as one source); stated
+observational uncertainty ~×4 per observation; measurement methods not recorded.
+Covariates tested and rejected: upstream landfill area, ERA5 runoff, seasonality (MERIT slope/elevation only screened: |r| ≤ 0.13).
 
 Outputs: `data/processed/v2/ranking_v2.csv` (all outfalls), `results/v2/` (CV tables,
-country totals, top-50, city shares, figures).
+country totals, top-50, city shares, red-team results), `results/figures/v2/`.
 
 ---
 
@@ -159,8 +174,9 @@ Full description in `methods.md`. This is a **recalibration**, not a machine-lea
 1. **Input correction:** replace Meijer's constant 12 % plastic fraction with each country's
    What a Waste 3.0 value; countries from Natural Earth 10m.
 2. **Observational calibration:** `log10(F) = a + b·log10(E)` on 64 location-matched
-   observations, selected by leave-one-country-out cross-validation, with country-cluster
-   bootstrap uncertainty.
+   observations, with partial-year campaigns seasonally corrected and observations weighted by
+   their stated precision; selected by leave-one-country-out cross-validation, with
+   country-cluster bootstrap uncertainty. The method was stress-tested with six red-team checks.
 
 v1's nightlight term and high-income mismanagement fix were dropped in v2: neither
 improves out-of-country error.

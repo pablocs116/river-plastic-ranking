@@ -1,0 +1,16 @@
+   dataset     covariate   coef  rmse_loco  rmse_loo  spearman_loco  motagua_loo_resid  n_outliers_gt1 new_outliers  n_obs_nonzero  pass_loco  pass_sign  pass_motagua  pass_spearman  pass_outliers accept
+       all      baseline    NaN      0.497     0.487          0.751              0.824               2                         NaN       True      False         False           True           True   None
+       all  rof_upstream  0.183      0.555     0.493          0.730              0.852               3         Elbe           64.0      False       True         False          False          False  False
+       all     rof_pixel  0.185      0.549     0.484          0.733              0.771               2                        64.0      False       True          True          False           True  False
+       all rof_up_iav_cv -0.149      0.515     0.494          0.742              0.822               2                        64.0      False      False          True           True           True  False
+no_kuantan      baseline    NaN      0.449     0.442          0.760              0.770               0                         NaN       True      False         False           True           True   None
+no_kuantan  rof_upstream  0.239      0.593     0.444          0.710              0.806               2  Elbe, Seine           63.0      False       True         False          False          False  False
+no_kuantan     rof_pixel  0.218      0.548     0.434          0.726              0.701               0                        63.0      False       True          True          False           True  False
+no_kuantan rof_up_iav_cv -0.171      0.463     0.447          0.749              0.768               0                        63.0      False      False          True          False           True  False
+
+PRIMARY (rof_upstream):
+   dataset    covariate  coef  rmse_loco  rmse_loo  spearman_loco  motagua_loo_resid  n_outliers_gt1 new_outliers  n_obs_nonzero  pass_loco  pass_sign  pass_motagua  pass_spearman  pass_outliers accept
+       all     baseline   NaN      0.497     0.487          0.751              0.824               2                         NaN       True      False         False           True           True   None
+       all rof_upstream 0.183      0.555     0.493          0.730              0.852               3         Elbe           64.0      False       True         False          False          False  False
+no_kuantan     baseline   NaN      0.449     0.442          0.760              0.770               0                         NaN       True      False         False           True           True   None
+no_kuantan rof_upstream 0.239      0.593     0.444          0.710              0.806               2  Elbe, Seine           63.0      False       True         False          False          False  False

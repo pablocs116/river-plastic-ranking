@@ -1,6 +1,7 @@
 """V2 Phase 4 -- test candidate covariates against the Phase 2 baseline.
 
-Baseline: log10(obs) = a + b log10(E_plastic_only)            (LOCO RMSE 0.521, n=64)
+Baseline: the v2 primary fit (src/v2/primary.py; seasonally corrected obs, precision weights;
+LOCO RMSE 0.497, n=64). Results before 2026-12-08 used the unweighted, uncorrected fit (0.521).
 Candidate: baseline + c * covariate, covariate aggregated per observation by summing
 the per-outfall quantity over the observation's member outfalls, then transformed.
 
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.eval.cv import LogLog, evaluate, oof_predictions  # noqa: E402
 from src.v2.nb08_pipeline import build_outfall_predictors  # noqa: E402
-from src.v2.obs_dataset import load_obs  # noqa: E402
+from src.v2.primary import PRIMARY_MODEL, primary_obs  # noqa: E402
 
 PROC = ROOT / 'data/processed/v2'
 RES = ROOT / 'results/v2'
@@ -64,14 +65,14 @@ def main(name):
     if agg == 'wmean':
         for c in cols:
             P[c] = P[c].fillna(P[c].median()) * P['E_plastic_only']
-    d = load_obs(predictors=P, sum_cols=tuple(cols))
+    d = primary_obs(predictors=P, sum_cols=tuple(cols))
     for c in cols:
         if agg == 'wmean':
             d[c] = d[c] / d['E_plastic_only']
         d['x_' + c] = transform(d[c])
 
-    base = LogLog('E_plastic_only')
-    models = [base] + [LogLog('E_plastic_only', extra=['x_' + c]) for c in cols]
+    base = PRIMARY_MODEL()
+    models = [base] + [PRIMARY_MODEL(extra=['x_' + c]) for c in cols]
     rows, cvs = [], []
     for dname, dd in [('all', d), ('no_kuantan', d[d.name != 'Kuantan'].reset_index(drop=True))]:
         t = evaluate(models, dd)

@@ -1,19 +1,22 @@
 """V2 Phase 5.1 -- final v2 ranking of all Meijer outfalls, with uncertainty.
 
-Model (Phase 2 decision, unchanged by Phase 3/4): log10(F) = a + b log10(E_plastic_only),
-fitted on the 64 location-matched observations; E_plastic_only = Meijer 2021 x WaW 3.0
-plastic ratio, NE-10m countries (3.2). Applied per outfall (the fit is on observation
+Model: the v2 primary calibration (src/v2/primary.py, adopted after red-teams 1-6):
+log10(F) = a + b log10(E_plastic_only), weighted by stated observational precision, on the 64
+location-matched observations with partial-year campaigns seasonally corrected;
+E_plastic_only = Meijer 2021 x WaW 3.0 plastic ratio, NE-10m countries (3.2).
+Sensitivity fit: Japan weighted as one group (totals and shares in the summary). Applied per outfall (the fit is on observation
 units that are sums of outfalls; same simplification as Meijer and v1).
 
 Uncertainty
 - ci_lo/ci_hi: 95 % CI from a country-cluster bootstrap of (a, b) -- calibration uncertainty.
 - pi_lo/pi_hi: 95 % prediction interval for one river: bootstrap (a, b) + residual
-  N(0, sigma), sigma = LOCO RMSE (out-of-country error, 0.521 dex).
+  N(0, sigma), sigma = LOCO RMSE of the primary fit (out-of-country error).
 - rank_lo/rank_hi: 95 % interval of the rank under the same Monte Carlo (residuals drawn
   independently per outfall). Because b > 0 the point ranking equals the ranking of
   E_plastic_only; only residual scatter moves ranks.
-Estimates are medians (no log-normal smearing), like Meijer and v1; the summary reports
-what a mean-unbiased total would be.
+Estimates are medians (no log-normal smearing), like Meijer and v1. Expected (mean) totals
+need a smearing factor that is not identified (red-team 6); the summary gives the Duan and
+LOCO-RMSE log-normal versions as a bracket.
 
 Outputs: data/processed/v2/ranking_v2.csv (row order = Meijer outfalls),
 results/v2/phase5_ranking_{summary,countries,top50}.csv
@@ -27,10 +30,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.eval.cv import LogLog, cluster_bootstrap, evaluate  # noqa: E402
+from src.eval.cv import cluster_bootstrap, evaluate  # noqa: E402
 from src.v2.geo import outfall_admin  # noqa: E402
 from src.v2.nb08_pipeline import build_outfall_predictors  # noqa: E402
-from src.v2.obs_dataset import load_obs  # noqa: E402
+from src.v2.primary import PRIMARY_MODEL, SENSITIVITY_MODEL, primary_obs  # noqa: E402
 
 OUT = ROOT / 'data/processed/v2'
 RES = ROOT / 'results/v2'
@@ -40,12 +43,12 @@ SEED = 42
 
 def main():
     P = build_outfall_predictors()
-    d = load_obs(predictors=P)
-    model = LogLog('E_plastic_only').fit(d)
+    d = primary_obs(predictors=P)
+    model = PRIMARY_MODEL().fit(d)
     a, b = model.coef_
-    cv = evaluate([LogLog('E_plastic_only')], d, schemes=('loco',))
+    cv = evaluate([PRIMARY_MODEL()], d, schemes=('loco',))
     sigma = float(cv['rmse'].iloc[0])
-    boot = cluster_bootstrap(LogLog('E_plastic_only'), d)
+    boot = cluster_bootstrap(PRIMARY_MODEL(), d)
     print(f'fit: a={a:.3f} b={b:.3f}  (n={len(d)}); LOCO RMSE {sigma:.3f} dex; '
           f'bootstrap b 95% [{np.percentile(boot[:, 1], 2.5):.2f}, {np.percentile(boot[:, 1], 97.5):.2f}]')
 
@@ -118,6 +121,10 @@ def main():
         return int(np.searchsorted(np.cumsum(s) / s.sum(), 0.8) + 1)
 
     smear = 10 ** (0.5 * (sigma * np.log(10)) ** 2 / np.log(10))  # E[10^eps], eps~N(0,sigma)
+    res = np.log10(d['obs_annual'].values) - model.predict(d)
+    duan = float(np.average(10 ** res, weights=d['w_ivar'].values))
+    sens = SENSITIVITY_MODEL().fit(d)
+    est_s = np.where(pos, 10 ** (sens.coef_[0] + sens.coef_[1] * lx), 0.0)
     summ = pd.DataFrame([
         dict(quantity='a', value=a), dict(quantity='b', value=b),
         dict(quantity='b_boot_lo', value=np.percentile(boot[:, 1], 2.5)),
@@ -130,6 +137,12 @@ def main():
         dict(quantity='total_v2_hi_t', value=np.percentile(totals_boot, 97.5)),
         dict(quantity='total_v2_mean_unbiased_t', value=est.sum() * smear),
         dict(quantity='smearing_factor', value=smear),
+        dict(quantity='duan_factor', value=duan),
+        dict(quantity='total_v2_duan_t', value=est.sum() * duan),
+        dict(quantity='sens_japan_one_a', value=sens.coef_[0]), dict(quantity='sens_japan_one_b', value=sens.coef_[1]),
+        dict(quantity='sens_japan_one_total_t', value=est_s.sum()),
+        dict(quantity='sens_japan_one_top1000_share', value=share_top(est_s, 1000)),
+        dict(quantity='sens_japan_one_n80', value=n80(est_s)),
         *[dict(quantity=f'top1000_share_{k}', value=share_top(r[c].values, 1000))
           for k, c in [('meijer', 'meijer_ton_yr'), ('v1', 'v1_ton_yr'), ('v2', 'v2_ton_yr')]],
         *[dict(quantity=f'n80_{k}', value=n80(r[c].values))

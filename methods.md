@@ -40,14 +40,26 @@ bugs are fixed (DEV_NOTES "V2 Phase 1").
 
 ## 4. Calibration model
 
-`log10(F_obs) = a + b · log10(E_plastic_only)`, ordinary least squares on the 64 observations
-(`src/eval/cv.py`, `LogLog`). Current fit: a = 0.424, b = 0.635.
+`log10(F_obs) = a + b · log10(E_plastic_only)`, weighted least squares on the 64 observations
+(`src/v2/primary.py`). Current fit: a = 0.044, b = 0.859 [0.58, 1.07], LOCO RMSE 0.497 dex.
+
+- **Seasonal correction** of the 13 partial-year campaigns: Meijer's S3 model values are scaled to
+  the discharge of the sampled month, so `obs_annual / s` with
+  `s = mean(Meijer modelled t/month, sampled months) × 12 / Meijer annual`. The Manila campaigns were
+  single dry-season days (s = 0.05–0.15); ERA5 runoff confirms this independently.
+- **Weights** `1 / (0.4² + σ_obs²)`, σ_obs = stated observational precision from S3
+  (`data/reference/s3_obs_precision.csv`, median 0.64 dex).
+- Sensitivity: Japan weighted as one group (b = 0.89).
 
 Model selection used **leave-one-country-out (LOCO)** cross-validation as the headline metric
 (does the calibration transfer to an unseen country?), plus LOO and a country-cluster
-bootstrap. Baseline LOCO RMSE = 0.521 dex (Spearman 0.68). Alternatives tested and not
-adopted: raw Meijer, log-log on E_raw, Huber, country random intercept, Japan down-weighting,
-income adjustments.
+bootstrap. Alternatives tested and not adopted: raw Meijer, log-log on E_raw, Huber, country
+random intercept, income adjustments. The unweighted, uncorrected fit (b = 0.635, LOCO 0.521)
+was the v2 baseline until the red-team checks (DEV_NOTES "Red-team 1–6").
+
+**Interpretation.** A slope below 1 means Meijer's high values regress toward the mean. It does not
+by itself show a structural bias: with model noise of ~0.4 dex, regression dilution alone produces
+a slope of ~0.83 (red-team 2).
 
 **Covariate tests** (`scripts/v2_phase4_covariates.py`): a covariate is accepted only if LOCO
 RMSE does not get worse, Spearman holds, the sign is physically plausible, the Motagua residual
@@ -61,13 +73,15 @@ area-weighted, 2015–2025). MERIT slope/elevation were only screened (|r| ≤ 0
 
 - estimate `10^(a + b log10 E_plastic_only)` per outfall (a median estimate);
 - 95 % **calibration CI** from 2,000 country-cluster bootstrap fits of (a, b);
-- 95 % **prediction interval** for one river: bootstrap (a, b) + residual N(0, 0.521 dex);
+- 95 % **prediction interval** for one river: bootstrap (a, b) + residual N(0, LOCO RMSE = 0.497 dex);
 - 95 % **rank interval** from 1,000 Monte Carlo draws of the same (independent residuals,
   a pessimistic assumption);
 - ranks and ratios vs Meijer 2021 and v1.
 
-Totals are sums of median estimates, as in Meijer. With 0.52 dex scatter the mean is ×2.05
-higher; global totals should be quoted with that caveat (v2: 401 kt/yr median, ~824 kt/yr mean).
+Totals are sums of median estimates, as in Meijer (v2: 524 kt/yr). The expected (mean) total
+needs a smearing factor that the data cannot pin down, because observation noise is as large as
+the residual scatter: Duan ×1.74 → 909 kt/yr, log-normal at the LOCO RMSE ×1.93 → 1,008 kt/yr.
+v2 therefore does not show a lower global total than Meijer (1,006 kt/yr).
 
 ## 6. City view
 
