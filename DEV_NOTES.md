@@ -987,3 +987,20 @@ Manual checklist done (M1–M7, M9, M10; M8 on hold). Findings per item in `data
   B 37; 29 are capture-device lower bounds). Odaw seasonal factor 0.40 (Mar–May runoff) → ×2.5 annualisation.
 - First look (not L4): measured fluxes mostly below Meijer (Citarum 0.36, Jakarta-7 0.23, Bekasi 0.75), but
   Dadap ×5.7 and the Athi cleanup catch alone ×22 above Meijer (Athi includes land-based collection points).
+
+## V3 literature round 2 (2026-12-08, night)
+
+- 33 rows added to `extractions.csv` (153 observations; tiers A 62 / B 47 / C 44; model test 72 obs, 51 units,
+  49 rivers, 11 countries).
+- **Cimandiri** (Cordova 2023): 300 kg/day plastic -> 114 t/yr after ERA5 seasonal annualisation vs Meijer 323 t/yr
+  (ratio 0.35). Net covers ~3 of 138 m without width scaling: flagged lower bound.
+- **Belém** (Rosa 2024): excluded via override; 3-12 km2 tidal channels snap to the 49,600 km2 Guamá outlet.
+- **Red River** 4TU raw counts (CC0, DOI 10.4121/1ba277d0-...): whole-width items/h from 5-min segment counts,
+  40 days May 2021-Apr 2022; mass via de Lange 2023 category masses (mean; lo = median). Nhat Tan 67 t/yr (primary),
+  Long Bien 19, Dong Tru 11 (variants: bifurcation branches). Excluded from the model test like the Mekong at
+  Phnom Penh (165 km inland, above a multi-mouth delta). Candidate for a future basin-level comparison.
+- **Haberstroh 2021** Mekong: same Aug-Sep 2019 campaign as `mekong2023` but ~60x higher mass loads (104 vs 1.7
+  t/day upstream). Entered as variants in `v3_qc.VARIANTS`; unreconciled.
+- **Kuizenga 2023** Rhine: 21 bridges, items/h only (Table 2 prints lat in the 'Longitude' column).
+  Gorinchem and Nijmegen snap to small side channels (`larger_river_nearby`); harmless while items-only.
+- Springer (Bago 2025, Romania Danube) returns HTML to curl; Frontiers, IOP, Nature and 4TU download fine.

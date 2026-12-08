@@ -84,13 +84,24 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
 Save each PDF (and any supplementary file) in Downloads and tell Claude the file names. If ScienceDirect
 gives a whole-issue zip again, that is fine: Claude picks out the article.
 
-- [ ] **M11 — Cimandiri (Java), ~300 kg/day of plastic at the mouth** (5 min)
+- [x] **M11 — Cimandiri (Java), ~300 kg/day of plastic at the mouth** (5 min)
   https://doi.org/10.1007/s10661-023-11831-4 (Environ. Monit. Assess. 2023) → PDF + supplementary material.
-- [ ] **M12 — Belém (Brazil), Tamandaré + Tucunduba net export** (5 min)
+- [x] **M12 — Belém (Brazil), Tamandaré + Tucunduba net export** (5 min)
   https://www.sciencedirect.com/science/article/abs/pii/S0269749124019961 (Environ. Pollut. 2024) → PDF + SI.
   If there is no access, skip: Claude uses the SSRN preprint.
 - [ ] **M13 — Danube, Romania (93–100 t/yr total plastics)** (2 min, open access; only if Claude reports the
   download failed) https://link.springer.com/article/10.1186/s12302-024-00969-8
+  **Download failed** (Springer returns an HTML page to scripts) → user download needed.
+- [ ] **M14 — Bago River (Myanmar), Hurley et al. 2025** (2 min, open access; Springer blocks scripts)
+  https://doi.org/10.1186/s43591-025-00130-z → PDF + supplementary material.
+
+Round-2 results (2026-12-08): M11 → `cordova2023_cimandiri_mouth` (model test); M12 → 4 `rosa2024_*` rows
+(excluded: 3-12 km2 basins below HydroRIVERS resolution). Open access added: Red River 4TU raw counts
+(`vanthi2024_*`, excluded like the Mekong: above a multi-mouth delta), Haberstroh 2021 Mekong (variants,
+unreconciled with van Emmerik 2023), Kuizenga 2023 Rhine (21 bridges, items/h only). Rejected: Liedermann 2018,
+van Calcar 2019 (figures only), Kataoka & Nihei 2020 (method paper, per-width flux), Saigon hyacinth papers
+2021/2025 (items, entrapment not flux), Strokal 2023 SI Table 7 (secondary compilation). Not yet read: Talavera 2024
+(Tullahan, items/h), Klang crowd-based 2020 (2,000-3,000 items/h).
 
 ---
 

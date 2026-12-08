@@ -31,3 +31,8 @@ site_lat,site_lon,obs_example,rule,reason
 13.818602,100.589287,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct
 13.8090834,100.588901,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct
 13.779883,100.5931,cleancurrents_latphrao_*,default_confirmed,Lat Phrao canal (Bangkok) drains to the Chao Phraya; tiny upstream share is correct
+-1.475972,-48.454119,rosa2024_tucunduba_dry,exclude,"Belem urban tidal channel (3-12 km2 basin) below HydroRIVERS resolution; snaps to the 49,600 km2 Guama outlet"
+-1.462022,-48.504939,rosa2024_tamandare_dry,exclude,"Belem urban tidal channel (3-12 km2 basin) below HydroRIVERS resolution; snaps to the 49,600 km2 Guama outlet"
+21.0936,105.8212,vanthi2024_nhattan,exclude,"Red River at Hanoi: ~165 km inland, above the Red River-Thai Binh delta with several mouths (Duong feeds the Thai Binh); needs a basin-level model comparison, as for the Mekong at Phnom Penh"
+21.0445,105.8611,vanthi2024_longbien,exclude,"Red River at Hanoi: ~165 km inland, above the Red River-Thai Binh delta with several mouths (Duong feeds the Thai Binh); needs a basin-level model comparison, as for the Mekong at Phnom Penh"
+21.071,105.8779,vanthi2024_dongtru,exclude,"Red River at Hanoi: ~165 km inland, above the Red River-Thai Binh delta with several mouths (Duong feeds the Thai Binh); needs a basin-level model comparison, as for the Mekong at Phnom Penh"

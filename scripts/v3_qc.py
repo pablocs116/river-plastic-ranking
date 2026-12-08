@@ -48,6 +48,12 @@ VARIANTS = {
     'gnann2026_linear': 'top-layer concentration spread over the full depth; primary = gnann2026_surface',
     'gnann2026_weighted': 'linear x vertical factor 1.5; primary = gnann2026_surface',
     'gnann2026_northsea': 'further per-capita scale-up to the North Sea; primary = gnann2026_surface',
+    'haberstroh2021_up': 'same 2019 campaign as mekong2023 (van Emmerik 2023), ~60x higher, unreconciled; primary = mekong2023 rows',
+    'haberstroh2021_down': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
+    'haberstroh2021_bassac': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
+    'haberstroh2021_tonlesap': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
+    'vanthi2024_longbien': 'Hong branch downstream of the Hong-Duong bifurcation; primary = vanthi2024_nhattan (total upstream of the split)',
+    'vanthi2024_dongtru': 'Duong distributary branch; primary = vanthi2024_nhattan (total upstream of the split)',
 }
 REHARMONISED = {'vanemmerik2022_rhinemeuse': 'stibora2026'}  # campaign -> source whose rows are re-harmonisations
 
