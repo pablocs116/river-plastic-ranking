@@ -69,6 +69,8 @@ def main():
     parser = argparse.ArgumentParser(description='Derive MERIT slp tiles from elv tiles.')
     parser.add_argument('--elv-dir', required=True, help='Directory containing MERIT elv .tif tiles')
     parser.add_argument('--out-dir', required=True, help='Directory to write MERIT slp .tif tiles')
+    parser.add_argument('--skip-existing', action='store_true',
+                        help='Do not recompute slope tiles that already exist in --out-dir')
     args = parser.parse_args()
 
     elv_dir = Path(args.elv_dir)
@@ -83,6 +85,8 @@ def main():
     skipped = 0
     for src_path in tif_paths:
         dst_path = out_dir / src_path.name
+        if args.skip_existing and dst_path.exists():
+            continue
         if src_path.stat().st_size == 0:
             print(f'  skipping empty {src_path.name}')
             skipped += 1

@@ -75,7 +75,7 @@ Work top to bottom: each phase depends on the one before it. Tick boxes as you g
 - [x] **3.1** (done; finding: the fix rescaled by our own 50 % placeholder - dropped, see DEV_NOTES) Replace the hard-coded `high_income` list in notebook 08 with the World Bank income classification (by ISO3, in a versioned CSV).
 - [~] **3.2** (NE 10m assignment done in `src/v2/geo.py`: 31,817/31,819 outfalls; not yet wired into the ranking) Country assignment: use Natural Earth **10m** (not 110m) or GADM. Re-check the 1,944 outfalls that are still unassigned.
 - [x] **3.3** (MSW-generation year only; composition year not reported) WaW 3.0: document year coverage per country. Flag countries whose waste data predates 2018.
-- [ ] **3.4** MERIT coverage: extract the missing tiles so the elevation/slope/upstream-area coverage goes up from ~30–43 %. See `CLAUDE.md` → MERIT pipeline.
+- [x] **3.4** MERIT coverage (done 2026-12-08: 84 % exact / ~100 % snapped; see DEV_NOTES): extract the missing tiles so the elevation/slope/upstream-area coverage goes up from ~30–43 %. See `CLAUDE.md` → MERIT pipeline.
 - [ ] **3.5** ERA5-Land: make sure runoff forcing covers 2015–2025 and is aggregated *upstream*, not only at the outfall pixel.
 
 ---

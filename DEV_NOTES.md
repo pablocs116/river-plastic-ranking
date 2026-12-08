@@ -464,3 +464,33 @@ Primary covariate fixed a priori: 3 km snap, no decay.
 hundred MB total; run it on a good connection:
 `.river-env/bin/python scripts/download_osm_landfills.py` → `scripts/build_landfill_pressure.py`
 → `scripts/v2_phase4_covariates.py landfill`.
+
+## V2 Phase 3.4 — MERIT coverage (2026-12-08)
+
+`scripts/merit_extract_missing_tiles.py` streams only the missing 5° tiles out of the
+30° `.tar` archives inside `MERIT_Hydro.zip` (no temp copies): +209 elv (incl. the
+corrupt `n10e120`), +165 upa. Every outfall tile is now present (463 elv / 462 slp /
+496 upa). Slope for new tiles via `derive_merit_slope_from_elv.py --skip-existing`.
+The 0-byte `n00w075_elv.tif` was deleted (no outfall falls in it).
+
+`sample_merit_at_outfalls.py` got an opt-in `--snap-px N` (default 0 = v1 behaviour):
+nearest valid pixel for elv/slp, **max** upstream area within N px for upa (snaps onto
+the channel instead of a tiny coastal catchment); snap distance written as
+`{elv,upa}_snap_px`. (The old `extract_merit.py` used a 50 px radius commented "~5 km";
+at 15″ that is ~23 km.) Outputs in `data/processed/v2/`:
+
+| Coverage (31,819 outfalls) | before | exact pixel | snap 4 px (~2 km) |
+|---|---|---|---|
+| elevation | 29.5 % | 83.8 % | 99.9 % |
+| slope | 18.6 % | 57.6 % | 99.8 % |
+| upstream area | 43.3 % | 83.8 % | 99.9 % |
+
+Values present before are unchanged (max diff 0).
+
+**MERIT upstream area at the outfall points is not usable as sampled.** Exact pixel: median
+0 km², Spearman vs HydroRIVERS `UPLAND_SKM` = 0.01 (outfall coords are not on MERIT's
+channel). Snapped 4 px: ρ = 0.36, median log-ratio −0.07 dex, only 49 % within ×2.
+→ For upstream area / along-channel work (4.3) use **HydroRIVERS**, already matched to
+every outfall (`hydrorivers_at_outfalls.csv`). MERIT stays useful for elevation and slope
+(elv snaps are mostly 0 px). MERIT is still not wired into the model (|r| ≤ 0.13, see above).
+

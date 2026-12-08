@@ -39,23 +39,20 @@ Scripts in `scripts/` (run with the venv):
 - `derive_merit_slope_from_elv.py` — compute slope-% tiles from elevation tiles (there are no real `_slp.tif` tiles).
 - `extract_merit.py` — older standalone extractor (nearest-valid-pixel; skips empty/corrupt tiles).
 
-### Status (as of 2026-06-30)
+### Status (as of 2026-12-08, V2 Phase 3.4)
 
-`data/processed/merit_extracted.csv` is now populated with real values:
-elevation ~29.5%, slope ~18.6%, upstream area ~43.3%. Slope is sane
-(median ~2.2%, max ~131%).
-
-1. **Partial tile coverage.** `data/raw/merit_15s_filtered/15s/{elv,slp,upa}`
-   holds only a subset of global tiles (~255 elv / ~331 upa), so outfalls
-   outside them stay NaN. Fuller coverage requires extracting more tiles from
-   `MERIT_Hydro.zip` via `merit_prepare_and_extract.py`.
-2. **A few extracted tiles are corrupt** (`TIFFReadDirectory` / "not
-   recognized as supported format"), e.g. `n00w075_elv.tif`, `n10e120_elv.tif`.
-   Both the derive and sample scripts skip unreadable tiles rather than abort.
-3. There are **no real `_slp.tif` tiles** — slope is derived from elevation via
-   `derive_merit_slope_from_elv.py` (filenames keep the `_elv` suffix; the
-   sampler globs `*.tif` so this is fine). The `slp/` dir was historically
-   polluted with copies of elevation tiles; clear it before re-deriving.
+- `merit_extract_missing_tiles.py` streams only the missing 5° tiles out of the
+  `.tar` archives inside `MERIT_Hydro.zip`. Every outfall tile is now present
+  (463 elv / 462 slp / 496 upa). The corrupt `n10e120_elv.tif` was replaced and
+  the 0-byte `n00w075_elv.tif` was deleted.
+- There are **no real `_slp.tif` tiles**: slope is derived from elevation with
+  `derive_merit_slope_from_elv.py --skip-existing` (files keep the `_elv`
+  suffix; the sampler globs `*.tif`).
+- `sample_merit_at_outfalls.py --snap-px 4` → `data/processed/v2/merit_extracted_snap4.csv`
+  (coverage ~99.9 %); `--snap-px 0` (v1 behaviour) → `merit_extracted_exact.csv` (~84 %).
+- **Do not use MERIT upstream area at the outfalls.** It does not match
+  HydroRIVERS `UPLAND_SKM` (snapped ρ = 0.36). Use HydroRIVERS
+  (`hydrorivers_at_outfalls.csv`). See DEV_NOTES "V2 Phase 3.4".
 
 ## Conventions
 
