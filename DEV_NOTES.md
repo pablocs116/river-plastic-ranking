@@ -1004,3 +1004,9 @@ Manual checklist done (M1–M7, M9, M10; M8 on hold). Findings per item in `data
 - **Kuizenga 2023** Rhine: 21 bridges, items/h only (Table 2 prints lat in the 'Longitude' column).
   Gorinchem and Nijmegen snap to small side channels (`larger_river_nearby`); harmless while items-only.
 - Springer (Bago 2025, Romania Danube) returns HTML to curl; Frontiers, IOP, Nature and 4TU download fine.
+- **Danube, Romania** (Procop 2024): multipoint nets to 3.6 m, 5 seasonal campaigns 2022-23. Meso-macro (5-100 mm)
+  taken as total minus MiPs. Isaccea (primary, 143 km above the outlet) 9.5 t/yr vs Meijer 69 t/yr; flux falls
+  downstream (Moldova Veche 48.5 t/yr). Agrees with `stibora2026_danube` (1.8 t/yr) in that Meijer is high.
+  Note: the Danube delta is accepted as one HydroRIVERS outlet, whereas Mekong/Red River are excluded.
+- **Bago** (Hurley 2025): items/h only (31 / 252 / 200 items/h upstream / city / downstream).
+- Totals: 159 observations (A 65 / B 47 / C 47); model test 73 obs, 52 units, 49 rivers, 12 countries.

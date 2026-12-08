@@ -89,10 +89,10 @@ gives a whole-issue zip again, that is fine: Claude picks out the article.
 - [x] **M12 — Belém (Brazil), Tamandaré + Tucunduba net export** (5 min)
   https://www.sciencedirect.com/science/article/abs/pii/S0269749124019961 (Environ. Pollut. 2024) → PDF + SI.
   If there is no access, skip: Claude uses the SSRN preprint.
-- [ ] **M13 — Danube, Romania (93–100 t/yr total plastics)** (2 min, open access; only if Claude reports the
+- [x] **M13 — Danube, Romania (93–100 t/yr total plastics)** (2 min, open access; only if Claude reports the
   download failed) https://link.springer.com/article/10.1186/s12302-024-00969-8
   **Download failed** (Springer returns an HTML page to scripts) → user download needed.
-- [ ] **M14 — Bago River (Myanmar), Hurley et al. 2025** (2 min, open access; Springer blocks scripts)
+- [x] **M14 — Bago River (Myanmar), Hurley et al. 2025** (2 min, open access; Springer blocks scripts)
   https://doi.org/10.1186/s43591-025-00130-z → PDF + supplementary material.
 
 Round-2 results (2026-12-08): M11 → `cordova2023_cimandiri_mouth` (model test); M12 → 4 `rosa2024_*` rows
@@ -102,6 +102,7 @@ unreconciled with van Emmerik 2023), Kuizenga 2023 Rhine (21 bridges, items/h on
 van Calcar 2019 (figures only), Kataoka & Nihei 2020 (method paper, per-width flux), Saigon hyacinth papers
 2021/2025 (items, entrapment not flux), Strokal 2023 SI Table 7 (secondary compilation). Not yet read: Talavera 2024
 (Tullahan, items/h), Klang crowd-based 2020 (2,000-3,000 items/h).
+M13 → 3 `procop2024_*` rows (Isaccea = primary, model test); M14 → 3 `hurley2025_bago_*` rows (items/h only).
 
 ---
 
