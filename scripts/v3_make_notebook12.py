@@ -19,7 +19,8 @@ Frozen V3 L4 analysis. Input: the V3 database **v3.0.0** (`data/reference/v3/`, 
 3. re-runs the analysis scripts (`v3_revalidate.py`, `v3_revalidate2.py`, `v3_redteam.py`) so every number
    below comes from one run,
 4. shows the result tables, and
-5. draws the V3 figures into `results/figures/v3/`.
+5. draws the V3 figures into `results/figures/v3/`, and
+6. repeats the test for Lebreton et al. (2017).
 
 Model (per analysis unit = campaign x outfall set): `log10 obs = a + b log10 Meijer + e`,
 `e ~ N(0, s^2 + sigma_obs^2)`, Tobit likelihood for lower bounds (capture devices, partial-width nets),
@@ -275,6 +276,59 @@ fig.savefig(FIG / 'fig5_method_region_offsets.png'); plt.show()
 """)
 
 md("""
+## 7. Does the pattern repeat for another global model? Lebreton et al. (2017)
+
+`scripts/v3_other_models.py`: Lebreton's 40,760 river mouths matched to HydroRIVERS outlets (distance + catchment
+area agreement) and summed over the same outlet reaches as each unit's Meijer value; same Tobit fits on the same
+units. Needs `data/raw/lebreton2017/` (figshare 10.6084/m9.figshare.4725541; not redistributed).
+""")
+code(r"""
+import v3_other_models
+if (ROOT / 'data/raw/lebreton2017/shp/PlasticRiverInputs.shp').exists():
+    v3_other_models.main()
+om = pd.read_csv(REF / 'othermodels_summary.csv'); ou = pd.read_csv(REF / 'othermodels_units.csv')
+om[om.analysis == 'slope'][['model', 'group', 'n_units', 'n_censored', 'sd_logE', 'slope', 'ci_lo', 'ci_hi', 'implied_sigma_u']]
+""")
+
+md("""
+### Figure 6 — Lebreton 2017 against the observations, and both models side by side
+(a) Observed vs Lebreton 2017 per unit (as Figure 2). (b) Calibration slope of each model on the same units:
+below 1 means the model spreads rivers further apart than the observations do.
+""")
+code(r"""
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.6), gridspec_kw=dict(width_ratios=[1, 1.15], wspace=0.55))
+ou['group'] = ou.method_class.map(GROUP)
+v = ou[ou.lebreton_t_yr > 0]
+lim = np.array([-4.3, 4.8])
+fl = om[(om.model == 'Lebreton 2017') & (om.analysis == 'slope') & (om.group == 'all units')].iloc[0]
+a1.plot(lim, lim, ls='--', lw=1, color=AXIS); a1.plot(lim, fl.intercept + fl.slope * lim, color=INK, lw=1.5)
+for g in ORDER:
+    k = v[v.group == g]
+    if k.empty: continue
+    x, yy, c = np.log10(k.lebreton_t_yr), np.log10(k.obs_t_yr), k.censored.astype(bool)
+    a1.scatter(x[~c], yy[~c], marker=MRK[g], s=26, c=COL[g], edgecolors='white', linewidths=.6, zorder=3)
+    a1.scatter(x[c], yy[c], marker=MRK[g], s=26, facecolors='white', edgecolors=COL[g], linewidths=1.1, zorder=3)
+a1.set(xlim=lim, ylim=lim, xlabel='Lebreton et al. (2017) input, log10 t/yr', ylabel='Observed plastic flux, log10 t/yr')
+a1.text(lim[1] - .1, lim[0] + .3, f'solid: fit, slope {fl.slope:.2f}', ha='right', fontsize=7)
+a1.text(-3.4, -3.95, '1:1', color=INK2, fontsize=7)
+h = legend_handles([g for g in ORDER if (v.group == g).any()])
+a1.legend(handles=h, loc='upper left', fontsize=6)
+a1.set_title(f'(a) Lebreton 2017, {len(v)} units', loc='left')
+
+sl = om[(om.analysis == 'slope') & (om.group != 'outside Europe')]  # outside Europe: 9/20 censored, not identified
+grp = list(dict.fromkeys(sl.group)); yy = np.arange(len(grp))
+for dy, (mname, mk, fc) in zip((-0.12, 0.12), (('Meijer 2021', 'o', INK), ('Lebreton 2017', 's', 'white'))):
+    k = sl[sl.model == mname].set_index('group').loc[grp]
+    a2.errorbar(k.slope, yy + dy, xerr=[k.slope - k.ci_lo, k.ci_hi - k.slope], fmt='none', ecolor=INK, elinewidth=1.1)
+    a2.scatter(k.slope, yy + dy, marker=mk, s=36, facecolors=fc, edgecolors=INK, linewidths=1.2, zorder=3, label=mname)
+a2.axvline(1, color=AXIS, lw=1, ls='--')
+a2.set_yticks(yy, [f'{g} (n={int(sl[sl.group == g].n_units.iloc[0])})' for g in grp]); a2.invert_yaxis(); a2.grid(axis='y', visible=False)
+a2.set_xlim(0, 1.3); a2.set_ylim(len(grp) - 0.55, -0.45); a2.set_xlabel('calibration slope (95 % CI)')
+a2.legend(loc='upper left', bbox_to_anchor=(0, -0.2), ncol=2); a2.set_title('(b) Calibration slope, same units', loc='left')
+fig.savefig(FIG / 'fig6_lebreton_vs_meijer.png'); plt.show()
+""")
+
+md("""
 ## 6. Reading
 
 - **Meijer's per-river values are noisy by about a factor of 4** (0.5–0.65 dex): within comparable data,
@@ -283,6 +337,10 @@ md("""
   slope 1 and below nets/traps on the same river (Saigon, Danube, Rhine). Capture methods outside Europe sit at
   Meijer's level; a Europe-specific offset is not established (interval touches 0).
 - The pooled slope of ~1 comes from joining groups with different offsets; it is not evidence of an unbiased model.
+- **The pattern repeats, stronger, for Lebreton et al. (2017)** (section 7): slopes 0.36–0.56 in every group and
+  pooled; read as noise, ~1.2–1.3 dex per river. Both models spread rivers further apart than the observations do.
+  Method offsets cannot be estimated with Lebreton (its slope is far from 1); the same-river contrasts do not depend
+  on any model.
 - Limits: 59 units; few weighed tropical fluxes; capture devices are lower bounds; Europe is dominated by one
   visual programme. Data requests for weighed tropical catches were sent 2026-12-08 (`docs/v3_data_requests.md`).
 """)

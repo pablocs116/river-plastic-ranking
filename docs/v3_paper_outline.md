@@ -1,0 +1,121 @@
+# Paper outline (V3) — draft 2026-12-08
+
+Replaces the aspirational `docs/paper_outline.md` (ML framing, v1) for the V3 paper. Every number below comes from
+`notebooks/12_v3_revalidation_executed.ipynb` or `DEV_NOTES.md`; re-check them after any data update.
+
+## Format and target
+
+- **Type:** data paper with a validation section (database = main contribution; model test = what the data show).
+- **Target:** *Earth System Science Data* (ESSD), which publishes data papers of this kind (data in a repository,
+  open review, numbers must be reproducible). Fallbacks: *Scientific Data* (stricter data-descriptor template,
+  shorter validation section), *Environmental Research Letters* (only for a short results-first version).
+- **Length:** ~6,000–8,000 words, 6 figures, 3–4 tables, supplement with the per-observation table.
+
+## Working titles
+
+1. "A harmonised database of measured river plastic fluxes shows that global models overstate differences between rivers"
+2. "Measured river macroplastic fluxes (2015–2025): an open, audited database for validating global emission models"
+
+## Key messages (what a reader should remember)
+
+1. An open, audited, model-matched database of measured river plastic fluxes now exists (166 observations,
+   22 sources, 76 rivers, 30 countries), every value traceable to a page or table of its source.
+2. **Measurement method changes the measured flux by a factor of 4–13 on the same river** (Saigon, Danube,
+   Rhine; surface counts below nets and traps), so validating a model without a method term mixes method with model error.
+3. **Global models spread rivers further apart than observations do.** Within comparable data, calibration slopes
+   are 0.5–0.7 for Meijer et al. (2021) and 0.36–0.56 for Lebreton et al. (2017): the top of current river
+   rankings is overstated. Read as noise, ~0.6 dex (×4) per river for Meijer and ~1.2–1.3 dex for Lebreton.
+
+## Abstract (draft skeleton, ~250 words)
+
+Problem (global river rankings steer clean-up investments; they are validated on few, method-mixed data) ->
+what we built (database, harmonisation, audit, matching) -> what the data show (method factor 4–13 on the
+same river; slopes < 1 for two models; pooled slope ~1 is an artefact of mixing method groups) -> implication
+(validation needs method terms; per-river model values carry factor-4+ uncertainty; top rankings inflated) ->
+availability (Zenodo 10.5281/zenodo.24983625, CC BY 4.0; code on GitHub).
+
+## 1. Introduction
+
+- Why per-river emission estimates matter: Meijer et al. 2021 ranking used for targeting (30 Cities, interceptors).
+- How they are validated today: Meijer's calibration set (V2 finding: only 25 of 64 values are measurements;
+  39 are Japanese model estimates) and scattered case studies; no open compilation of measured fluxes.
+- Known methodological heterogeneity (visual counts, nets, booms, cameras; size cut-offs; partial width/depth).
+- Aim: (1) build an open, harmonised, auditable database; (2) use it to test two global models while
+  accounting for method.
+
+## 2. Data and methods
+
+2.1 **Literature search and screening** — 2014–2026; 96 screened candidates: 27 extracted, 48 rejected with
+    reasons, 13 open, 8 data requests (`lit_candidates.csv`). Inclusion: measured flux at a known site; model-only
+    estimates excluded or tagged. Open datasets: Clean Currents Coalition (Zenodo), Baltimore Trash Wheels,
+    4TU Red River counts.
+2.2 **Extraction** — values as printed, bounds, method, depth/width covered, size cut-off, mass estimator,
+    page/table (`extractions.csv`). Unit and plastic-share conversion in code, not by hand.
+2.3 **Harmonisation** — to plastic t/yr; all-litter -> plastic with reported shares; items -> mass only where the
+    source gives item masses (`mass_basis`: weighed 83, converted 58, items-only 25).
+2.4 **Seasonal annualisation** — partial-year values scaled by the basin's ERA5-Land runoff share of the sampled months.
+2.5 **Network matching** — HydroRIVERS snap (largest reach within 5 km, overrides documented), route to outlet,
+    Meijer outfalls on the outlet reach; multi-outlet observations summed over sub-sites; exclusions (multi-mouth
+    deltas above the delta, basins below HydroRIVERS resolution).
+2.6 **Quality control** — tiers A/B/C, sigma_obs (reported bounds > interannual SD > tier median), variants and
+    upstream sites, overlap with Meijer's own validation data, analysis units (campaign x outfall set).
+2.7 **Audit** — every reported number re-located in the source text (113 rows: 0 unresolved; one earlier error
+    found and fixed: an abstract subtotal, Cordova 2021) (`audit_extractions.csv`).
+2.8 **Statistical model** — log10 obs = a + b log10 E + e, e ~ N(0, s^2 + sigma_obs^2); Tobit likelihood for lower
+    bounds (capture devices, partial-width nets); unit bootstrap; attenuation expected from noise
+    lambda = 1 − sigma_u^2 / var(log E); method/region offsets at slope 1; leave-one-campaign-out.
+2.9 **Second model** — Lebreton et al. 2017 matched to the same outlets (distance + catchment-area agreement).
+
+## 3. Data records (the database)
+
+- Files and columns (summary table; full schema in the repository README).
+- **Table 1:** observations by method x tier; by region; model-test subset (80 obs, 59 units, 54 rivers, 24 countries, 9 censored).
+- **Figure 1:** map by measurement method (`fig1_observation_map.png`).
+
+## 4. Results: what the database shows about global models
+
+4.1 **Pooled comparison** — slope 1.02 [0.87, 1.20], offset at slope 1 −0.70 dex (observed ≈ 0.2 x Meijer),
+    scatter 0.74 dex. **Figure 2** (`fig2_observed_vs_meijer.png`). Leave-one-campaign-out slopes 0.89–1.05;
+    dropping the European visual programme (28 units) moves the offset to −0.39 dex.
+4.2 **Same river, different methods** — Saigon −1.12, Danube −0.73, Rhine −0.62 dex (visual vs net/trap);
+    model-independent. **Figure 3** (`fig3_same_river_methods.png`).
+4.3 **Method and region** — at slope 1: surface counting −0.74 [−1.15, −0.34]; capture methods outside Europe
+    −0.03 [−0.46, 0.43]; Europe −0.39 [−0.82, 0.01] (not established). **Figure 5** (`fig5_method_region_offsets.png`).
+    Counterfactual: adding the paired contrast back to visual units gives slope 0.83, offset −0.26.
+4.4 **Slopes within comparable data** — Europe 0.59, surface counting 0.71, V2 set 0.64; match the attenuation
+    expected from ~0.5–0.65 dex noise. The pooled slope ~1 arises from joining groups with different method
+    offsets. **Figure 4** (`fig4_slopes_vs_attenuation.png`).
+4.5 **Second model** — Lebreton 2017 on 58 units: slopes 0.56 (all), 0.36 (Europe), 0.49 (surface counting);
+    model–model r = 0.71, SD of log ratio 1.39 dex. **Figure 6** (`fig6_lebreton_vs_meijer.png`).
+
+## 5. Discussion
+
+- Two readings of slope < 1 and what each assumes: model-free (between-river contrasts overstated) vs
+  measurement-error (per-river noise sigma_u; assumes errors independent of the true flux).
+- Consequence for rankings: winner's curse at the top; shrinkage toward the mean is the correct correction.
+- Why surface counts read low (only floating, surface layer, visible size; same-river evidence) and what that
+  means for Europe's RIMMEL-based picture.
+- Recommendations: report method, depth/width covered, size cut-off and mass estimator; validate with method
+  terms; publish device catch logs (operators hold most weighed tropical data).
+
+## 6. Limitations (stated up front, not hidden)
+
+- 59 units; weighed tropical fluxes are few; capture devices are lower bounds (9 censored units).
+- Method and region are confounded (Europe ≈ one visual programme); Europe offset not established.
+- Noise estimate rests on groups being otherwise comparable; intervals are wide (surface counting 0.17–0.93).
+- Converted masses (counts x item mass) for most tropical visual data.
+- Two models only (Mai et al. 2020 per-basin data not public).
+
+## 7. Data and code availability
+
+Database: Zenodo 10.5281/zenodo.24983625 (v3.0.0, CC BY 4.0; v3.1.0 when data requests return). Code and notebook:
+github.com/pablocs116/river-plastic-ranking (tag v3.0.0; `notebooks/12_v3_revalidation.ipynb`). Third-party
+inputs: HydroRIVERS, ERA5-Land, Meijer et al. 2021 (figshare 14515590), Lebreton et al. 2017 (figshare 4725541).
+
+## Open before submission
+
+- [ ] Replies to data requests (R1–R5 sent 2026-12-08; R6 4ocean not sent) -> v3.1.0, rerun notebook 12.
+- [ ] Decide on the 13 remaining to_extract candidates (mostly European, items-only).
+- [ ] Supplement: per-observation table, matching decisions, screening log, audit table.
+- [ ] Author contributions, funding, competing interests; check journal template and figure specs.
+- [ ] Optional: contact Meijer / Lebreton before submission (L5 email on hold).
