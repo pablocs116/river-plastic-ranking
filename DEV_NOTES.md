@@ -1177,3 +1177,15 @@ columns, tiers, methods, limitations), `sources.csv` (citation, DOI, n, terms pe
 `data/zenodo_v3/river-plastic-flux-observations-v<ver>.zip` + `zenodo_metadata.json`; gitignored). Package =
 database CSVs + README + sources + licence + CITATION.cff + MD5SUMS + pipeline scripts; no PDFs, no analysis
 outputs. Separate Zenodo record from the V2 raw-input record 10.5281/zenodo.20793131.
+
+## V3 literature round 5: tropical weighed / capture data (2026-12-08)
+
+Goal: more weighed or capture-device fluxes in tropical rivers (needed for the method-corrected ranking).
+Result: **no new usable flux.** Read and rejected: Talavera 2024 (Tullahan, upstream items/h), van Emmerik 2020
+(Klang crowd counts), Oswald 2026 (Rhine/Meuse items/yr), Dobler 2022 (model), Gutsa 2026 (Umgeni drifters),
+Hariyadi 2022 (Citarum pocket net above reservoirs), Meia Ponte 2026 (densities), Pompeu Rosa 2021 UFPA thesis
+(Guamá net -339 t/yr: tidal residual of one day per season, sign unstable; lesson: visual tidal residuals in
+large estuaries are not emission estimates). MRC Lower Mekong report: DOI exists but the page is still missing.
+Operators (The Ocean Cleanup, Sungai Watch, Plastic Fischer, Litterboom/Cape Town) publish only aggregate
+totals. Data-request drafts in `docs/v3_data_requests.md` (R1–R5). Database stays v3.0.0 until a batch arrives;
+release 3.1.0 for >= 5 new rivers or the first weighed tropical series, 3.0.x for corrections.
