@@ -18,6 +18,7 @@ What we ask for, in every request (keep it the same so the data can be harmonise
 | R2 | Sungai Watch | Bali/Java barriers | draft |
 | R3 | Plastic Fischer | TrashBoom rivers (IDN, IND, VNM) | draft |
 | R4 | The Litterboom Project | Durban and Cape Town rivers (ZAF), incl. Black River booms | draft |
+| R6 | 4ocean | River Booms in East Java / Jembrana, Bali (Cangaan, Bongkoran, Yosomulyo, Sukosari, Truko, Temuguruh); other river programmes | draft (TrashTracker logs: weight, GPS, date, photos; audited by GreenCircle) |
 | R5 | ISPRA | 12 Italian rivers (MSFD floating litter) | draft (Europe, lower priority) |
 
 ---
@@ -49,7 +50,7 @@ https://github.com/pablocs116/river-plastic-ranking
 
 **Subject:** Data request: barrier catch records for an open river-plastic flux database
 
-Dear [team],
+Dear [team],   (R6 4ocean: use this text; data = TrashTracker records of the River Boom sites)
 
 I maintain an open, harmonised database of measured river plastic fluxes (v3.0.0, CC BY 4.0,
 https://doi.org/10.5281/zenodo.24983625), used to test global river-plastic models against observations.
