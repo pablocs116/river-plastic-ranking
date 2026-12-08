@@ -7,7 +7,7 @@ the per-outfall quantity over the observation's member outfalls, then transforme
 Acceptance (V2_PLAN Phase 4): LOCO RMSE not worse, Spearman holds, physically plausible
 sign, Motagua residual shrinks, no new large outlier (|LOO resid| > 1 dex).
 
-Usage:  .river-env/bin/python scripts/v2_phase4_covariates.py {landfill|seasonality}
+Usage:  .river-env/bin/python scripts/v2_phase4_covariates.py {landfill|seasonality|runoff}
 Output: results/v2/phase4_<name>_cv.csv, results/v2/phase4_<name>_summary.csv
 """
 import sys
@@ -34,6 +34,13 @@ def _seasonality():
     return out
 
 
+def _runoff():
+    # 3.5: ERA5-Land 2015-2025 mean runoff, upstream area-weighted vs at the outfall pixel
+    r = pd.read_csv(PROC / 'era5_runoff_outfalls.csv', index_col='outfall_idx')
+    return pd.DataFrame({'rof_upstream': r['ro_up_mm_yr'], 'rof_pixel': r['ro_pixel_mm_yr'],
+                         'rof_up_iav_cv': r['ro_up_cv_interannual']})
+
+
 # name -> (per-outfall loader, column prefix, aggregation, transform, expected sign, primary column)
 #   aggregation 'sum'  : extensive quantity, summed over an observation's outfalls
 #   aggregation 'wmean': intensive quantity, E_plastic_only-weighted mean
@@ -43,6 +50,8 @@ CANDIDATES = {
                  +1, 'lf_km2_s3_Linf'),
     # 4.2 proxy: monthly-climatology seasonality (ERA5 on disk is monthly, no daily data)
     'seasonality': (_seasonality, 'seas_', 'wmean', lambda v: v, +1, 'seas_precip_cv'),
+    # 3.5: the CV transform is harmless for the iav column (log of a positive ratio)
+    'runoff': (_runoff, 'rof_', 'wmean', lambda v: np.log10(np.clip(v, 1e-3, None)), +1, 'rof_upstream'),
 }
 
 

@@ -87,7 +87,7 @@ Without Japan (n=27): slope=0.977, R²=0.756. Total=668,824, top1000=68.0%, n80=
 
 ## ERA5-Land Assessment (Not Used)
 
-ERA5-Land monthly runoff extracted from existing .nc file. Units are meters/month. After conversion to mm/yr, values are ~35 mm/yr vs existing ~1019 mm/yr in feature matrix — unit mismatch with existing data. Correlation r=0.74, no significant trend (p=0.26). **Decision: not used** — doesn't add information beyond WorldClim.
+*(V2 note: the unit diagnosis below was wrong, values are m/day; see "V2 Phase 3.5".)* ERA5-Land monthly runoff extracted from existing .nc file. Units are meters/month. After conversion to mm/yr, values are ~35 mm/yr vs existing ~1019 mm/yr in feature matrix — unit mismatch with existing data. Correlation r=0.74, no significant trend (p=0.26). **Decision: not used** — doesn't add information beyond WorldClim.
 
 ---
 
@@ -117,7 +117,7 @@ Note: `baseline.py` PARAMS_S9 values (epsilon=0.01, tau=0.005, theta=0.07, iota=
 | HydroRIVERS v10 | — | Done | 31,792/31,819 |
 | WorldClim v2.1 precip | 1970-2000 | Done | 31,819/31,819 |
 | WaW3.0 country waste | 2024 | Done | 29,875/31,819 (93.9%) |
-| ERA5-Land runoff | 2015-2025 | Not used | Unit mismatch |
+| ERA5-Land runoff | 2015-2025 | Upstream (V2 3.5); not a covariate | Units were m/day, now fixed |
 | VIIRS VNL v2.1 | 2021 | Done | 31,710/31,819 |
 | MERIT Hydro | — | Blocked | NaN (on other PC) |
 | LandScan population | — | Not needed | Ratio approach |
@@ -265,7 +265,7 @@ the numbers will be regenerated from the recovered raw data first.
 - Meijer R²=0.71 is on MONTHLY obs (52 points from 16 rivers)
 - Numpy arrays from `.values` are read-only; use `.values.copy()` before mutation
 - pandas Series needs `.values.reshape(-1,1)` not `.reshape(-1,1)` for sklearn
-- ERA5 runoff in meters/month; conversion to mm/yr gives values 30x lower than expected — likely units issue in .nc file, not used
+- ERA5-Land **monthly-averaged** runoff (`ro`) is the mean *daily* accumulation in **m/day**, not m/month: mm/yr = Σ(ro × days_in_month) × 1000. The v1 "30× too low / unit mismatch" was this ×12-instead-of-×365 error, not a problem in the .nc (fixed in V2 3.5)
 - Nightlight deviation only applies to rivers with country_iso (93.9% after fixes); missing values filled with 0 (no deviation)
 
 ---
@@ -493,4 +493,29 @@ channel). Snapped 4 px: ρ = 0.36, median log-ratio −0.07 dex, only 49 % withi
 → For upstream area / along-channel work (4.3) use **HydroRIVERS**, already matched to
 every outfall (`hydrorivers_at_outfalls.csv`). MERIT stays useful for elevation and slope
 (elv snaps are mostly 0 px). MERIT is still not wired into the model (|r| ≤ 0.13, see above).
+
+## V2 Phase 3.5 — ERA5-Land runoff, upstream (2026-12-08)
+
+`scripts/era5_upstream_runoff.py` (~7 min, 3.8 GB RAM) → `data/processed/v2/era5_runoff_outfalls.csv`
+(per outfall: `ro_up_mm_yr` 2015–2025 mean, `ro_up_<year>`, `ro_up_cv_interannual`,
+`up_area_km2`, `ro_pixel_mm_yr`). Caches in `data/processed/v2/cache/`.
+
+- **Coverage:** the .nc holds 2015-01 → 2026-05; all 12 months present for every year 2015–2025.
+- **Units fixed:** values are m/day (see Technical Gotchas). After the fix the median outfall
+  runoff is ~1000 mm/yr (v1 reported ~35).
+- **Upstream aggregation:** each HydroRIVERS reach gets the runoff at its midpoint (0.1° cell,
+  ocean cells filled from the nearest land cell); runoff × `CATCH_SKM` and area are summed down
+  `NEXT_DOWN`. 31,792/31,819 outfalls get a value. Accumulated area matches `UPLAND_SKM`
+  (basins > 1000 km²: median ratio 1.000, 95th pct 1.001; tiny coastal catchments up to
+  +16 % at the 95th pct).
+- **Validation vs HydroRIVERS discharge** (`DIS_AV_CMS`/`UPLAND_SKM`, WaterGAP 1971–2000):
+  Spearman 0.77, median −0.10 dex, 73 % within ×2. Amazon 989 vs 1097 mm/yr. For large
+  rivers the pixel value can be badly wrong (one >2 M km² basin: 1516 mm/yr at the pixel,
+  108 upstream, 103 HydroRIVERS). Across all outfalls, pixel and upstream are nearly the same
+  because most catchments are tiny.
+- **As a Phase 4 covariate** (`v2_phase4_covariates.py runoff`, E-weighted mean, log10):
+  **rejected**. LOCO RMSE 0.521 → 0.546 (upstream) / 0.563 (pixel) / 0.561 (inter-annual CV).
+  Spearman drops; upstream adds an Elbe outlier. Meijer's E already contains precipitation,
+  so runoff is redundant at n = 64. It stays available as corrected forcing (e.g. for 4.2/5.x),
+  not as a calibration term.
 
