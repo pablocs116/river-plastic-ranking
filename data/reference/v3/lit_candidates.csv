@@ -2,34 +2,34 @@ cand_id,river,country,status,source_key,reason,l1_priority
 E1,Rhine,DE,extracted,gnann2026,,High
 E2,Rhine,CH/DE/NL,extracted,kuizenga2023,items/h only,Medium
 E3,"Rhine, Meuse, IJssel, Waal",NL,extracted,vanemmerik2022_ef,,High (full year)
-E4,"Rhine, Meuse, IJssel",NL,to_extract,,EGU abstract only; find the paper,Medium (find paper)
-E5,Meuse,NL,to_extract,,"flood factor context (items/h, inland Meuse)",High (flood factor)
+E4,"Rhine, Meuse, IJssel",NL,rejected,,round 6: conference abstract only (EGU23-6918); no paper found (OpenAlex 2026-12-08); the 2021 data of the same bridge network are already in vanemmerik2022_ef,Medium (find paper)
+E5,Meuse,NL,extracted,vanemmerik2023,"round 6: Maastricht/Ravenstein flood and baseline, Moerdijk flood (items/h, Nature Water 2023)",High (flood factor)
 E6,Rhine,NL,rejected,,"depth-profile evidence, no flux",Low (dedupe; depth evidence)
 E7,Nieuwe Maas,NL,rejected,,"depth-profile evidence, no flux",Medium (depth factor)
 E8,"Waal, Rhine, IJssel",NL,rejected,,"depth-profile evidence, no flux",Low
 E9,Rhine branches,NL,rejected,,"depth-profile evidence, no flux",Low
-E10,"Rhine, Po, Danube, Dalälven",NL/IT/RO/SE,to_extract,,values only as cited by Gnann 2026; find the original report,Medium
+E10,"Rhine, Po, Danube, Dalälven",NL/IT/RO/SE,extracted,vanderwal2015,"round 6: primary report found (JRC PDF); Rhine x2, Po, Danube in t/yr (>5 mm, WFW sampler); Dalälven manta only, no mass",Medium
 E11,Rhine,DE/NL,rejected,,values only as cited by Gnann 2026,Medium
 E12,Seine,FR,rejected,,duplicate of the Seine series already in stibora2026 / Meijer,Low (dedupe)
 E13,Seine estuary,FR,rejected,,"upper-bound hybrid estimate, not a measurement",Medium (flag hybrid)
-E14,Danube,AT,to_extract,,Hainburg 15-80 kg/day; check the macro fraction (Liedermann 2018 itself has no macro flux),Medium (check macro fraction)
+E14,Danube,AT,extracted,pessenlehner2024,"round 6: Hainburg mean annual load 2009-2014 (total and >5 mm computed); large items excluded, lower bound",Medium (check macro fraction)
 E15,Danube,AT,rejected,,"micro/meso (pellets, flakes)",Low (micro/meso)
 E16,Danube,RO,extracted,procop2024,,Medium (check size classes)
 E17,"12 Italian rivers (incl. Tiber, Sarno, Po)",IT,data_request,,"ISPRA agency data, per-river values not in the text; data request","High (full year, agency)"
 E18,Tiber,IT,rejected,,Tiber already in stibora2026,Low
-E19,3 SE Black Sea rivers (names VERIFY),TR,to_extract,,"Black Sea rivers, items only; partly in stibora2026 (Chorokhi, Rioni, Supsa, Natanebi)",Medium
-E20,10 Black Sea rivers (incl. Fırtına),UA/RU/GE/TR,to_extract,,"Black Sea rivers, items only; partly in stibora2026",Medium
+E19,3 SE Black Sea rivers (names VERIFY),TR,rejected,,round 6: conference abstract only (EGU21-15887); no journal paper found,Medium
+E20,10 Black Sea rivers (incl. Fırtına),UA/RU/GE/TR,rejected,,"round 6: primary (González-Fernández 2020 / EMBLAS) not found; NE Black Sea rivers now covered by pogojeva2023 (E23), others partly by stibora2026",Medium
 E21,Thames,UK,rejected,,"submerged item count, not a flux","Low (count, not flux)"
 E22,Amsterdam canals (Westerdok),NL,rejected,,"urban canal, not a river",Low (canal)
 A1,Odaw,Ghana,extracted,odaw2023,,High (only SSA site)
-A2,Odaw (10 catchment sites),Ghana,to_extract,,"Odaw catchment sites (items/h, inland)",Medium
+A2,Odaw (10 catchment sites),Ghana,extracted,pinto2024,"round 6: zone means and bridges 6-7 (items/h, Dec 2021); downstream bridges already in odaw2023",Medium
 A3,Athi–Nairobi system,Kenya,extracted,cleancurrents,Athi via the Clean Currents Zenodo CSV,High via Clean Currents CSV
 A4,Black River (Salt River system),South Africa,data_request,,"City of Cape Town press release: 93,963 kg gross waste in 4 months from 3 booms; no plastic share, no dates, unknown efficiency. Usable only with the operator log (Litterboom Project)",Medium
 A5,Big & Little Lotus,South Africa,rejected,,"gross waste, no period",Low
 A6,Cape Town rivers (aggregate),South Africa,rejected,,"aggregate, no per-river split",Low (no per-river split)
-A7,3 stormwater outlets,South Africa,to_extract,,extrapolated stormwater outlets (hybrid),Medium (hybrid)
+A7,3 stormwater outlets,South Africa,rejected,,"round 6: stormwater outlets with extrapolated loads (hybrid), not a river flux measurement",Medium (hybrid)
 A8,Umgeni (Durban rivers),South Africa,rejected,,booms overtopped in floods; no period split,Low
-A9,unnamed river,Tanzania,to_extract,,not read,Low
+A9,unnamed river,Tanzania,rejected,,"round 6: NGO report available only as an image viewer (issuu), river not named in metadata; no extractable values",Low
 S1,Mekong upstream,Cambodia,extracted,mekong2023,excluded from the model test (above the delta),High
 S2,Mekong downstream (Tsubasa Br.),Cambodia,extracted,mekong2023,,High
 S3,Tonlé Sap (Prek Pnov),Cambodia,extracted,mekong2023,,High (not net export)
@@ -46,11 +46,11 @@ S13,Citarum,Indonesia,extracted,cordova2022,,High
 S14,Citarum,Indonesia,extracted,aisyah2022,items only,Low
 S15,Cimandiri,Indonesia,extracted,cordova2023,,High
 S16,Klang,Malaysia,rejected,,"van Emmerik 2020 (Front. Earth Sci. 8:298): crowd-based counts 200-10,000 items/h, snapshot; method paper",Low (read 2026-12-08)
-S17,Klang,Malaysia,to_extract,,not verified,Low
+S17,Klang,Malaysia,rejected,,"round 6: Klang counts exist only inside van Calcar 2019 (M2), figure only",Low
 S18,Bago (Yangon trib.),Myanmar,extracted,hurley2025,items/h only,Medium
 S19,7 Japanese rivers (RiSIM),Japan,rejected,,RiSIM: absolute fluxes not published (M7),High (replaces Nihei model rows)
 S20,"Edo (Noda Br.), Ohori",Japan,rejected,,"Kataoka & Nihei 2020: method paper, per-width flux",Medium
-S21,Nakdong,South Korea,to_extract,,Korean-language report,Medium
+S21,Nakdong,South Korea,rejected,,"round 6: Korean-language report, not accessible",Medium
 S22,Klang,Malaysia,data_request,,Klang Interceptors 002/005: only a 2020 media rate (~30 t/day garbage); per-site catch needs The Ocean Cleanup data request (see N22),Medium
 S23,Trombay & Malad creeks,India,rejected,,"total waste, no period",Low (only South Asian number)
 S24,Bali / East Java small rivers,Indonesia,rejected,,no per-river split,Low (no per-river split)
@@ -59,7 +59,7 @@ L1,Tamandaré + Tucunduba,Brazil,extracted,rosa2024,excluded from the model test
 L2,"Acará, Guamá, Guajará Bay + above",Brazil,rejected,,"Pompeu Rosa 2021 UFPA MSc thesis Table 4: net plastic t/yr from 1 day per season of visual counts as tidal residual (flood minus ebb): Guama -352/-339 (net upstream), Acara 24, Guajara Bay 549. Residual is a small difference of large tidal counts, sign unstable: not an emission estimate",Medium (possible Guamá main stem)
 L3,17 rivers to Guanabara Bay,Brazil,rejected,,no per-river split (data request to INEA),Medium (request INEA per-barrier data)
 L4,Rio Las Vacas (Motagua trib.),Guatemala,data_request,,data request to The Ocean Cleanup,Medium (data request)
-L5,Ozama,Dominican Rep.,to_extract,,Ozama; derived rate only,Medium
+L5,Ozama,Dominican Rep.,rejected,,round 6: Ozama already covered by mani2026; this source gives a derived rate only,Medium
 L6,"Kingston gullies (Barnes, Tivoli, Sandy…)",Jamaica,extracted,cleancurrents,Kingston via Clean Currents,Medium (KHCP impact report)
 L7,Juan Díaz,Panama,extracted,cleancurrents,Juan Díaz via Clean Currents,High (calendar years)
 L8,Matías Hernández,Panama,rejected,,"cumulative total, no period",Low
@@ -68,7 +68,7 @@ L10,Ballona Creek,USA,rejected,,"Ballona Creek: TMDL areal loading (kg/ha), not 
 L11,Nash Run (Anacostia trib.),USA,rejected,,pre-2014 period,Low (pre-2014 period)
 L12,Chilean rivers (N–S gradient),Chile,rejected,,"Chile (Cientificos de la Basura): single-visit floating-litter counts, not a flux",Medium
 M1,"8 rivers (MX, JM, PA, EC, KE, VN, TH, ID)",multi,extracted,cleancurrents,,High
-M2,24 locations (Europe + Asia),7 countries,to_extract,,site table not extracted,High (site table)
+M2,24 locations (Europe + Asia),7 countries,to_extract,,"round 6: per-site values only in Fig. 2; supplementary data (stacks.iop.org/ERL/14/124051/mmedia) blocks scripts, download by hand",High (site table)
 M3,42 European rivers,11 countries,extracted,stibora2026,,High
 N1,"Ozama, Umgeni, Chao Phraya",DOM/ZAF/THA,extracted,mani2026,"Mani et al. 2026 Environ. Pollut. 404:128428; camera x median item mass, model-assisted annual flux",search 2026-12-08
 N2,Saigon (Thu Thiem),VNM,extracted,schreyers2024,"Schreyers et al. 2024 HESS 28:589; net tidal transport, visual x weighed item mass",search 2026-12-08
@@ -95,3 +95,4 @@ N22,"Interceptor rivers (Klang, Cengkareng, Ozama, Las Vacas, ...)",MYS/IDN/DOM/
 N23,Bali rivers (Sungai Watch barriers),IDN,data_request,,"~300 barriers, every item weighed, only aggregate totals public (Bali River Plastic Report 001, 2020; annual impact reports); per-barrier data need a request; partial-width barriers = lower bounds",data request
 N24,TrashBoom rivers (Plastic Fischer),IDN/IND/VNM,data_request,,"third-party verified kg collected, only aggregate total public (502,147 kg)",data request
 N25,"4ocean River Booms (Cangaan, Bongkoran, Yosomulyo, Sukosari, Truko, Temuguruh)",IDN,data_request,,"per-cleanup weights only in blog posts (e.g. 524.8 lb Cangaan, 1,413 lb at 4 booms 14-24 Jul 2026); full TrashTracker logs (weight, GPS, date) not public; small rivers, booms = lower bounds",data request
+E23,"Don, Sochi, Matsesta",RUS,extracted,pogojeva2023,"round 6: new find (JMSE 2023); annual means, items/h, all litter",

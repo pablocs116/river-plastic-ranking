@@ -115,7 +115,8 @@ inputs: HydroRIVERS, ERA5-Land, Meijer et al. 2021 (figshare 14515590), Lebreton
 ## Open before submission
 
 - [ ] Replies to data requests (R1–R5 sent 2026-12-08; R6 4ocean not sent) -> v3.1.0, rerun notebook 12.
-- [ ] Decide on the 13 remaining to_extract candidates (mostly European, items-only).
+- [x] The 13 remaining to_extract candidates: resolved in round 6 (18 rows, 5 sources; M2 van Calcar needs a manual download). See DEV_NOTES.
+- [ ] **Restate key message 3 at v3.1.0:** with round 6 the Europe within-group slope is 0.73 [0.43, 1.10] (was 0.59), while the method offset grew to −1.0 dex. The message shifts towards method (key message 2); surface-counting and Lebreton slopes still support it.
 - [ ] Supplement: per-observation table, matching decisions, screening log, audit table.
 - [ ] Author contributions, funding, competing interests; check journal template and figure specs.
 - [ ] Optional: contact Meijer / Lebreton before submission (L5 email on hold).

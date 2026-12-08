@@ -53,6 +53,7 @@ VARIANTS = {
     'haberstroh2021_bassac': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
     'haberstroh2021_tonlesap': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
     'vanthi2024_longbien': 'Hong branch downstream of the Hong-Duong bifurcation; primary = vanthi2024_nhattan (total upstream of the split)',
+    'pessenlehner2024_hainburg': 'total plastic incl. microplastic (250-500 um nets); primary = pessenlehner2024_hainburg_gt5mm (>5 mm, the macro-comparable size class)',
     'vanthi2024_dongtru': 'Duong distributary branch; primary = vanthi2024_nhattan (total upstream of the split)',
 }
 REHARMONISED = {'vanemmerik2022_rhinemeuse': 'stibora2026'}  # campaign -> source whose rows are re-harmonisations

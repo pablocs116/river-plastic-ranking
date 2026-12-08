@@ -36,6 +36,11 @@ SRC = {
     'stibora2026': 'stibora2026/supp/es6c03752_si_001.pdf',
     'vanemmerik2022_ef': 'earthsfuture2022/paper.pdf',
     'vanemmerik2026': 'manual/round4/saigon_rhine2026_mpb.pdf',
+    'vanderwal2015': 'manual/round6/vanderwal2015/vanderwal2015_jrc.pdf',
+    'pessenlehner2024': 'manual/round6/10.3389_feart.2024.1426158.pdf',
+    'vanemmerik2023': 'manual/round6/10.1038_s44221-023-00092-7.pdf',
+    'pinto2024': 'manual/round6/10.1016_j.marpolbul.2023.115813.pdf',
+    'pogojeva2023': 'manual/round6/10.3390_jmse11010105.pdf',
 }
 _cache = {}
 # rows checked by hand on 2026-12-08 (value or bound not found automatically, or bounds derived from +/- SD)
@@ -49,6 +54,7 @@ MANUAL = {
     'hurley2025_bago_downstream': 'Table 2: 3.34 +/- 3.22 items/min x 60',
     'vanemmerik2026_saigon_nets': 'bounds = 7458 +/- 2255 t/yr (+/- SE, Discussion)',
     'mekong2023_tonlesap_dry': 'Sec. 3: 2.1 x 10^1 - 0.4 x 10^3 kg/day (printed with a different exponent)',
+    'pessenlehner2024_hainburg_gt5mm': 'computed: total plastic 24.7 minus microplastic 10.0 t/yr (both means, Sec. 3.3)',
     'procop2024_moldovaveche': 'bounds by subtraction: total 93-101 minus MiPs 46-51 t/yr (Results)',
 }
 

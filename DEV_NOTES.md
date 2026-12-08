@@ -1226,3 +1226,61 @@ rivers. Model-free reading of slope < 1: the model's between-river contrasts exc
 rivers are overstated; the noise reading (sigma_u) additionally assumes errors independent of the true flux.
 Method offsets at slope 1 are not identifiable with Lebreton (intervals +-1 dex) because a slope-1 model misfits
 badly; the same-river method contrasts (Saigon, Danube, Rhine) do not depend on the model at all.
+
+## V3 literature round 6: the 13 remaining candidates (2026-12-08)
+
+All 13 `to_extract` candidates were resolved; one is left for a manual download.
+
+**Extracted (18 rows, 5 sources, all values found in the source text by `v3_audit_extractions.py`; the one
+computed row is in its MANUAL list):**
+- `vanderwal2015` (E10, primary DG ENV report found on the JRC site): Rhine ×2 (Rotterdam), Po (Ferrara),
+  Danube (Galati); t/yr from the WFW sampler (>5 mm, surface + 0.05 m layer x width x velocity, 5–8 days). Tier C.
+  Dalälven was sampled with a manta net only (no mass).
+- `pessenlehner2024` (E14): Danube at Hainburg, mean annual load 2009–2014. Total plastic 24.7 t/yr includes
+  microplastic (mean 10.0 t/yr), so the macro-comparable row is a computed >5 mm value of 14.7 t/yr (primary). The
+  total is a QC variant. Large items were excluded from the mass, so both rows are lower bounds.
+- `vanemmerik2023` (E5): Meuse flood vs baseline, items/h (Maastricht, Ravenstein, Moerdijk flood).
+- `pinto2024` (A2): Odaw zone means and bridges 6–7, items/h (Dec 2021).
+- `pogojeva2023` (new find, listed as E23): Don, Sochi, Matsesta (NE Black Sea), items/h, all litter.
+
+**Closed:** E4 (abstract only; the 2021 data are already in `vanemmerik2022_ef`), E19 (abstract only),
+E20 (primary not found; partly covered by `pogojeva2023` and `stibora2026`), A7 (extrapolated stormwater
+outlets), A9 (issuu viewer only, no text), S17 (only inside van Calcar 2019), S21 (Korean report),
+L5 (Ozama already in `mani2026`).
+
+**Left for the user:** M2 van Calcar 2019 has its per-site values only in Fig. 2. Its supplementary data
+(stacks.iop.org/ERL/14/124051/mmedia) block scripts, so they need a manual download.
+
+**Database working copy (not released; v3.0.0 is unchanged on Zenodo):** 184 observations, 27 sources,
+80 rivers, 31 countries (v3.0.0: 166 / 22 / 76 / 30). New rivers: Po, Don, Sochi, Matsesta. Model test:
+85 observations, 63 units, 55 rivers, 25 countries (v3.0.0: 80 / 59 / 54 / 24).
+
+**Effect on the analysis (working copy vs frozen v3.0.0). The committed analysis CSVs, notebook 12 and the
+README still show v3.0.0; regenerate them all at the v3.1.0 release:**
+
+| quantity | v3.0.0 | working copy |
+|---|---|---|
+| pooled Meijer slope | 1.02 [0.87, 1.20] | 1.00 [0.86, 1.18] |
+| offset at slope 1 / scatter | −0.70 / 0.74 | −0.60 / 0.80 |
+| within-group slope, Europe | 0.59 | **0.73 [0.43, 1.10]** (unbiased + σu 0.4 would give 0.76) |
+| within-group slope, surface counting | 0.71 | 0.71 [0.16, 0.92] |
+| method × region: surface counting | −0.74 [−1.15, −0.34] | **−1.00 [−1.51, −0.52]** |
+| method × region: Europe | −0.39 [−0.82, 0.01] | −0.17 [−0.68, 0.29] |
+| same river, visual minus other: Danube / Rhine / Saigon | −0.73 / −0.62 / −1.12 | **−1.32** / −0.65 / −1.12 |
+| leave-one-campaign-out slopes | 0.89–1.05 | 0.76–1.04 (dropping RIMMEL) |
+| Lebreton slope, all / Europe | 0.56 / 0.36 | 0.56 / 0.45 |
+
+How to read it:
+- **The method effect got stronger and is now clearly separate from region.** The Europe term shrank to
+  about zero once European non-visual data (van der Wal nets, Hainburg) were added.
+- **The European within-group slope weakened to 0.73,** and its CI includes 1. Key message 3 of the paper
+  outline ("slopes 0.5–0.7") must be restated at v3.1.0. Surface counting (0.71, CI below 1) and Lebreton still
+  support it.
+- **Galati (van der Wal 2015, surface net) is 570 t/yr annualised.** That is ~1.3 dex above Procop's multi-depth
+  value at Isaccea, nearly the same place. Non-visual methods disagree with each other too, not only with visual
+  counts. Both are tier C/B single campaigns.
+
+**Housekeeping for v3.1.0:**
+- The group label 'V3 Europe (32/36 visual)' is hard-coded in `v3_redteam.py:159` and is now stale.
+- Notebook 12 asserts that the tables match v3.0.0, so on `main` it will now stop at section 1. To reproduce v3.0.0,
+  check out tag `v3.0.0`; at the release, bump the notebook to the v3.1.0 package.
