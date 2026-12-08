@@ -564,7 +564,7 @@ countries. Cluster-bootstrap slope 95 % [0.42, 0.91]: Meijer overestimates top e
   out-of-country scatter, the mean is ×2.05 (log-normal smearing), so a mean-unbiased total
   is ~824 kt/yr. Most of the gap to Meijer's 1,006 kt is this, not the calibration. Meijer
   and v1 also report medians. **Do not headline "v2 halves global emissions"**; the robust
-  claim is the *redistribution* (flatter concentration, top rivers down 5–20×).
+  claim is the *redistribution* (flatter concentration, Meijer top-20 rivers down 6–23×, median 9×).
 - **Countries:** PHL 24 %, IDN 11 %, IND 11 %, MYS 8 %, CHN 7 %. IDN rises 5 → 2 (WaW plastic %
   plus NE-10m assignment), PNG 28 → 12, PAN 21 → 15.
 - **Individual river ranks are poorly determined.** The point ranking equals the ranking of

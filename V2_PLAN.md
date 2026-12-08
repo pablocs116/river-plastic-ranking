@@ -114,7 +114,7 @@ runoff (3.5) **rejected**. 4.3–4.5 not started. See DEV_NOTES.
   - Add a "candidates for the remaining cities" list: high-ranked v2 cities not yet announced.
   - v1 (before the matching fix) already suggested the 8 announced cities cover ~8 % of global emissions under the recalibration vs ~20 % under Meijer. Confirm or revise this.
 - [x] **5.3** (done 2026-12-08: notebook 10; obs 1,073 vs v2 89 vs TOC 20,000 t/yr; no covariate closes the gap) Motagua case study notebook: model vs interceptor catches vs TOC claims, and how much each new covariate closes the gap.
-- [ ] **5.4** Update `README.md`, `methods.md` and the figures. Remove claims that depend on the old matching.
+- [~] **5.4** (README + methods.md rewritten for v2 2026-12-08; paper figures in notebook 09 still v1) Update `README.md`, `methods.md` and the figures. Remove claims that depend on the old matching.
 - [ ] **5.5** Archive v2 processed outputs on Zenodo (new version of the existing deposit).
 
 ---

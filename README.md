@@ -1,6 +1,8 @@
 # River Plastic Emission Ranking — Updated Model (2025)
 
-> An independent recalibration of the Meijer et al. (2021) global river plastic emission model against 64 observed flux measurements, with updated waste statistics (World Bank What a Waste 3.0) and a nightlight-based correction for urban waste management quality.
+> An independent recalibration of the Meijer et al. (2021) global river plastic emission model against 64 location-matched observed fluxes, with updated waste statistics (World Bank What a Waste 3.0).
+>
+> **v2 (branch `v2`, Dec 2026)** fixes the v1 observation matching and supersedes the v1 numbers. See *v2 results* below, `methods.md` and `DEV_NOTES.md`.
 
 [License: MIT](LICENSE)
 [Python 3.10](https://www.python.org/)
@@ -28,16 +30,29 @@ Five years later:
 - Waste management data has been substantially updated (World Bank What a Waste 3.0, published 2024 with data through 2022)
 - Post-2021 field observations from additional rivers are now available for validation
 
-This project reproduces the Meijer 2021 baseline, diagnoses a structural overestimation for high-emission rivers (log-log slope ~0.7), and applies a linear calibration against 64 observed flux measurements. The result is an updated ranking of 31,819 river outfalls with bootstrap uncertainty estimates — directly actionable for deployment prioritization.
+This project starts from the Meijer 2021 outfall emissions, diagnoses a structural overestimation for high-emission rivers (log-log calibration slope 0.64, 95 % CI 0.42–0.91), and applies a linear calibration against 64 observed fluxes. The result is an updated ranking of 31,819 river outfalls with calibration, prediction and rank intervals.
 
 ---
 
-## Key outputs
+## v2 results (Dec 2026)
 
-- **Recalibrated global river plastic emission estimates** (31,819 outfalls, metric tons/year)
-- **Bootstrap uncertainty**: 95% CIs on concentration metrics (n=2,000 resamples)
-- **Delta map**: rank change vs Meijer 2021 — which rivers are most affected by recalibration
-- **Validation report**: calibration R², Spearman ρ, Japan sensitivity analysis
+| | Meijer 2021 | v1 | v2 |
+|---|---|---|---|
+| calibration slope b (log-log) | 1 | ~0.7 | **0.64** [0.42–0.91] |
+| global total (kt/yr, median) | 1,006 | 890 | **401** [250–826]; ~824 as a mean |
+| share of top 1,000 outfalls | 72 % | 51 % | 40 % |
+| 8 announced 30 Cities cities, share of global | 15–18 % | 5–7 % | **4–6 %** |
+
+- **Redistribution, not just a smaller total:** emission is spread over more rivers; the top
+  Meijer rivers drop 6–23× (median 9× for the top 20). The lower total is mostly median vs mean (see `methods.md` §5).
+- **Single-river ranks are uncertain** (Pasig/Manila is #1, 95 % rank interval 1–733);
+  country and regional aggregates are robust.
+- **Motagua is under-predicted:** observed 1,073 t/yr vs v2 89 vs The Ocean Cleanup's
+  "up to 20,000"; no tested covariate closes the gap (`notebooks/10_motagua_case_study`).
+- Covariates tested and rejected: upstream landfill area, ERA5 runoff, seasonality (MERIT slope/elevation only screened: |r| ≤ 0.13).
+
+Outputs: `data/processed/v2/ranking_v2.csv` (all outfalls), `results/v2/` (CV tables,
+country totals, top-50, city shares, figures).
 
 ---
 
@@ -47,14 +62,15 @@ This project reproduces the Meijer 2021 baseline, diagnoses a structural overest
 | Dataset                 | Source                                                                                  | Used for                                        |
 | ----------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | Meijer 2021 outputs     | [figshare 10.6084/m9.figshare.14515590](https://figshare.com/articles/dataset/14515590) | Baseline reproduction + validation flux obs     |
-| MERIT Hydro v1.0.1      | [global-hydrodynamics.github.io](https://global-hydrodynamics.github.io/MERIT_Hydro/)   | River network, upstream area, channel width     |
-| HydroRIVERS v1.0        | [hydrosheds.org](https://www.hydrosheds.org/products/hydrorivers)                       | River reach topology                            |
-| ERA5-Land monthly       | [ECMWF CDS](https://cds.climate.copernicus.eu)                                          | Runoff forcing 2015–2025 (early 2026 available) |
+| MERIT Hydro v1.0.1      | [global-hydrodynamics.github.io](https://global-hydrodynamics.github.io/MERIT_Hydro/)   | Elevation/slope at outfalls (tested, not used)  |
+| HydroRIVERS v1.0        | [hydrosheds.org](https://www.hydrosheds.org/products/hydrorivers)                       | Reach topology, upstream aggregation, basins    |
+| ERA5-Land monthly       | [ECMWF CDS](https://cds.climate.copernicus.eu)                                          | Upstream runoff 2015–2025 (tested, not used)    |
 | What a Waste 3.0        | [World Bank](https://datatopics.worldbank.org/what-a-waste/)                            | Waste generation + management rates             |
 | WorldClim v2.1          | [worldclim.org](https://worldclim.org)                                                  | Precipitation climatology                       |
-| NASA VIIRS nightlights  | [NASA Earthdata](https://earthdata.nasa.gov)                                            | Urbanization proxy                              |
-| OSM road network        | [Geofabrik](https://download.geofabrik.de)                                              | Infrastructure access proxy                     |
-| Field flux observations | Meijer S4/S5 + van Emmerik et al.                                                       | Model validation                                |
+| NASA VIIRS nightlights  | [NASA Earthdata](https://earthdata.nasa.gov)                                            | v1 nightlight term (dropped in v2)              |
+| Natural Earth 10m       | [naturalearthdata.com](https://www.naturalearthdata.com)                                | Countries, admin-1, cities                      |
+| OSM landfills (Overture Maps) | [overturemaps.org](https://overturemaps.org) (ODbL)                               | Landfill-pressure covariate (tested, not used)  |
+| Field flux observations | Meijer 2021 Table S3                                                                    | Calibration (64 observations)                   |
 
 
 All data is freely available. See `data_access.md` for download instructions, or recover
@@ -79,20 +95,24 @@ river-plastic-ranking/
 │   ├── 05_updated_ranking.ipynb         # Recalibrated ranking
 │   ├── 06_paper_analysis.ipynb          # Calibration + recalibrated estimates
 │   ├── 07_updated_ranking.ipynb         # Ranking with data-quality fixes
-│   ├── 08_improved_model.ipynb          # Plastic-fraction + nightlight correction
-│   └── 09_paper_figures.ipynb           # Manuscript figures
+│   ├── 08_improved_model.ipynb          # Plastic-fraction + nightlight correction (v1)
+│   ├── 09_paper_figures.ipynb           # Manuscript figures (v1)
+│   └── 10_motagua_case_study.ipynb      # v2: Motagua model vs observation vs claims
 │   (each NN_*.ipynb has a paired NN_*_executed.ipynb with outputs)
 │
 ├── scripts/
-│   ├── plastic_fraction_reorder.py      # Lightweight repro of the top-20 reordering (core result)
+│   ├── plastic_fraction_reorder.py      # Lightweight repro of the top-20 reordering (v1)
+│   ├── match_observations_by_location.py, v2_phase*.py   # v2 pipeline (see Quickstart)
+│   ├── era5_upstream_runoff.py, build_landfill_pressure.py  # v2 covariate builders
 │   ├── extract_merit.py, merit_*.py     # MERIT Hydro extraction pipeline
 │   └── download_*.py                    # Auxiliary dataset download helpers
 │
 ├── src/models/baseline.py               # Meijer 2021 probabilistic reimplementation
+├── src/v2/, src/eval/                   # v2 geography, predictors, observations, CV
 │
 ├── docs/                                # paper_outline.md, literature reviews
 ├── methods.md, data_access.md           # Methods supplement, data download guide
-├── DEV_NOTES.md                         # Full development log, decisions, gotchas
+├── DEV_NOTES.md, V2_PLAN.md             # Development log and v2 plan
 ├── environment.yml / requirements.txt   # Reproducible environment (Python 3.10)
 ├── CITATION.cff
 └── LICENSE
@@ -116,6 +136,13 @@ python -m venv .river-env && .river-env/bin/pip install -r requirements.txt
 # Recover raw inputs from Zenodo, unpack into data/raw/
 #   (2.86 GB — see Data availability). Then reproduce the core reordering:
 .river-env/bin/python scripts/plastic_fraction_reorder.py
+
+# v2 pipeline (after the v1 processed CSVs exist; see DEV_NOTES for full run order)
+.river-env/bin/python -m src.v2.geo                       # NE-10m countries/admin-1 (cached)
+.river-env/bin/python scripts/match_observations_by_location.py
+.river-env/bin/python scripts/v2_phase2_evaluation.py     # CV framework
+.river-env/bin/python scripts/v2_phase5_ranking.py        # ranking_v2.csv + summaries
+.river-env/bin/python scripts/v2_phase5_cities.py         # 30 Cities view
 ```
 
 Rebuilding the full feature matrix (`notebooks/02_feature_engineering.ipynb`) reads the
@@ -126,21 +153,19 @@ or in Google Colab.
 
 ## Methods summary
 
-This work follows Meijer et al.'s conceptual framework (mismanaged plastic waste ×
-mobilization probability × river transport probability) and **recalibrates** it against
-observations — it is not a machine-learning model. Two corrections are applied to the
-published Meijer emissions:
+Full description in `methods.md`. This is a **recalibration**, not a machine-learning model:
 
-1. **Country-specific plastic fraction** — replace Meijer's constant 12% with World Bank
-   What a Waste 3.0 values (1.6–30% per country), plus data-quality fixes (endorheic
-   basins, implausible high-income mismanagement defaults, coastal country assignment).
-2. **Observational calibration** — a log–log linear calibration against 64 rivers with
-   observed annual flux, with a nightlight-based term for within-country waste-management
-   quality, and bootstrap uncertainty.
+1. **Input correction:** replace Meijer's constant 12 % plastic fraction with each country's
+   What a Waste 3.0 value; countries from Natural Earth 10m.
+2. **Observational calibration:** `log10(F) = a + b·log10(E)` on 64 location-matched
+   observations, selected by leave-one-country-out cross-validation, with country-cluster
+   bootstrap uncertainty.
 
-> Note: an earlier design explored XGBoost / conformal prediction. It was dropped — with
-> n = 64 calibration rivers, ML did not outperform linear calibration. The current method
-> is calibration + input correction. See `DEV_NOTES.md` for the full history.
+v1's nightlight term and high-income mismanagement fix were dropped in v2: neither
+improves out-of-country error.
+
+> Note: an earlier design explored XGBoost / conformal prediction. It was dropped. With
+> n = 64 calibration rivers, ML did not outperform linear calibration.
 
 ---
 
