@@ -1,0 +1,16 @@
+                                                     rmse_insample  rmse_loco  spearman_loco
+dataset     model                                                                           
+all 64      log-log line (primary)                           0.464      0.497          0.751
+            quadratic in log E                               0.457      0.522          0.738
+            kNN (k=5), log E                                 0.435      0.569          0.706
+            XGBoost, log E                                   0.341      0.647          0.660
+            XGBoost, log E + area + discharge + dNL          0.224      0.670          0.661
+            constant (mean)                                    NaN      1.137         -0.543
+measured 25 log-log line (primary)                           0.631      0.712          0.837
+            quadratic in log E                               0.628      0.753          0.768
+            kNN (k=5), log E                                 0.577      0.799          0.743
+            XGBoost, log E                                   0.357      0.880          0.697
+            XGBoost, log E + area + discharge + dNL          0.168      0.919          0.684
+            constant (mean)                                    NaN      1.372         -0.848
+all 64: training E range 4.5-55029 t/yr; outfalls below 67.9%, above 0.00% (share of Meijer emission above: 0.0%)
+measured 25: training E range 4.5-55029 t/yr; outfalls below 67.9%, above 0.00% (share of Meijer emission above: 0.0%)

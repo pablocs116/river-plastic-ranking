@@ -4,7 +4,9 @@ Model: the v2 primary calibration (src/v2/primary.py, adopted after red-teams 1-
 log10(F) = a + b log10(E_plastic_only), weighted by stated observational precision, on the 64
 location-matched observations with partial-year campaigns seasonally corrected;
 E_plastic_only = Meijer 2021 x WaW 3.0 plastic ratio, NE-10m countries (3.2).
-Sensitivity fit: Japan weighted as one group (totals and shares in the summary). Applied per outfall (the fit is on observation
+Sensitivity fit: Japan weighted as one group (totals and shares in the summary).
+Parallel scenario 'measured only' (v2m_* columns, m_* summary rows): same model without the 39
+Japanese values, which are model estimates, not measurements (red-team 8). Applied per outfall (the fit is on observation
 units that are sums of outfalls; same simplification as Meijer and v1).
 
 Uncertainty
@@ -33,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 from src.eval.cv import cluster_bootstrap, evaluate  # noqa: E402
 from src.v2.geo import outfall_admin  # noqa: E402
 from src.v2.nb08_pipeline import build_outfall_predictors  # noqa: E402
-from src.v2.primary import PRIMARY_MODEL, SENSITIVITY_MODEL, primary_obs  # noqa: E402
+from src.v2.primary import PRIMARY_MODEL, SENSITIVITY_MODEL, measured_only, primary_obs  # noqa: E402
 
 OUT = ROOT / 'data/processed/v2'
 RES = ROOT / 'results/v2'
@@ -82,6 +84,26 @@ def main():
     rank_lo[pos], rank_hi[pos] = np.percentile(ranks, [2.5, 97.5], axis=0)
     del sims, ranks
 
+    # ---- parallel scenario: measured observations only
+    dm = measured_only(d)
+    mm = PRIMARY_MODEL().fit(dm)
+    am, bm = mm.coef_
+    sig_m = float(evaluate([PRIMARY_MODEL()], dm, schemes=('loco',))['rmse'].iloc[0])
+    boot_m = cluster_bootstrap(PRIMARY_MODEL(), dm)
+    est_m = np.where(pos, 10 ** (am + bm * lx), 0.0)
+    lm = boot_m[:, :1] + boot_m[:, 1:2] * lx[pos][None, :]
+    m_lo, m_hi = np.zeros_like(est), np.zeros_like(est)
+    m_lo[pos], m_hi[pos] = 10 ** np.percentile(lm, [2.5, 97.5], axis=0)
+    totals_boot_m = (10 ** lm).sum(1)
+    del lm
+    sims = (boot_m[pick % len(boot_m), :1] + boot_m[pick % len(boot_m), 1:2] * lx[pos][None, :]
+            + rng.normal(0, sig_m, (N_MC, npos))).astype(np.float32)
+    mp_lo, mp_hi = np.zeros_like(est), np.zeros_like(est)
+    mp_lo[pos], mp_hi[pos] = 10 ** np.percentile(sims, [2.5, 97.5], axis=0)
+    del sims
+    print(f'measured-only scenario: a={am:.3f} b={bm:.3f} (n={len(dm)}, {dm.country.nunique()} countries); '
+          f'LOCO RMSE {sig_m:.3f}; bootstrap b 95% [{np.percentile(boot_m[:, 1], 2.5):.2f}, {np.percentile(boot_m[:, 1], 97.5):.2f}]')
+
     adm = outfall_admin()
     v1 = pd.read_csv(ROOT / 'data/processed/final_ranking_v2.csv', usecols=['lon', 'lat', 'final_ton_yr'])
     assert np.allclose(v1['lon'], P['lon']) and np.allclose(v1['lat'], P['lat'])
@@ -99,7 +121,9 @@ def main():
         'E_plastic_only': E,
         'v2_ton_yr': est, 'v2_ci_lo': lo, 'v2_ci_hi': hi, 'v2_pi_lo': pi_lo, 'v2_pi_hi': pi_hi,
         'v1_ton_yr': v1['final_ton_yr'].values,
+        'v2m_ton_yr': est_m, 'v2m_ci_lo': m_lo, 'v2m_ci_hi': m_hi, 'v2m_pi_lo': mp_lo, 'v2m_pi_hi': mp_hi,
     }, index=P.index)
+    r['rank_v2m'] = rank(r['v2m_ton_yr'])
     r['rank_v2'] = rank(r['v2_ton_yr'])
     r['rank_v2_lo'], r['rank_v2_hi'] = rank_lo, rank_hi
     r['rank_meijer'] = rank(r['meijer_ton_yr'])
@@ -143,6 +167,17 @@ def main():
         dict(quantity='sens_japan_one_total_t', value=est_s.sum()),
         dict(quantity='sens_japan_one_top1000_share', value=share_top(est_s, 1000)),
         dict(quantity='sens_japan_one_n80', value=n80(est_s)),
+        dict(quantity='m_n_obs', value=len(dm)), dict(quantity='m_n_countries', value=dm.country.nunique()),
+        dict(quantity='m_a', value=am), dict(quantity='m_b', value=bm),
+        dict(quantity='m_b_boot_lo', value=np.percentile(boot_m[:, 1], 2.5)),
+        dict(quantity='m_b_boot_hi', value=np.percentile(boot_m[:, 1], 97.5)),
+        dict(quantity='m_p_b_lt_1', value=(boot_m[:, 1] < 1).mean()),
+        dict(quantity='m_loco_rmse_dex', value=sig_m),
+        dict(quantity='m_total_t', value=est_m.sum()),
+        dict(quantity='m_total_lo_t', value=np.percentile(totals_boot_m, 2.5)),
+        dict(quantity='m_total_hi_t', value=np.percentile(totals_boot_m, 97.5)),
+        dict(quantity='m_top1000_share', value=share_top(est_m, 1000)),
+        dict(quantity='m_n80', value=n80(est_m)),
         *[dict(quantity=f'top1000_share_{k}', value=share_top(r[c].values, 1000))
           for k, c in [('meijer', 'meijer_ton_yr'), ('v1', 'v1_ton_yr'), ('v2', 'v2_ton_yr')]],
         *[dict(quantity=f'n80_{k}', value=n80(r[c].values))

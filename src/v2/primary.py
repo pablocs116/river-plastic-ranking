@@ -8,6 +8,8 @@ observations, where
 - weights = 1 / (TAU^2 + sigma_obs^2), sigma_obs = stated observational precision from S3
   (data/reference/s3_obs_precision.csv), TAU = 0.4 dex model noise   [red-team 5]
 Sensitivity: SENSITIVITY_MODEL (Japan weighted as one group).
+Parallel scenario 'measured only' (red-team 8): measured_only(d) drops the 39 Japanese prefecture
+values, which are model estimates (Nihei et al. 2020), not macroplastic measurements; same model.
 
 Usage:
     from src.v2.primary import primary_obs, PRIMARY_MODEL
@@ -59,3 +61,11 @@ def PRIMARY_MODEL(extra=()):
 
 def SENSITIVITY_MODEL(extra=()):
     return LogLog('E_plastic_only', extra=extra, weight='japan_one_group')
+
+
+def measured_only(d: pd.DataFrame) -> pd.DataFrame:
+    """Drop observations whose method_class is 'model_estimate' (data/reference/s3_obs_methods.csv)."""
+    meth = pd.read_csv(ROOT / 'data/reference/s3_obs_methods.csv').set_index('name')['method_class']
+    mc = d['name'].map(meth)
+    assert mc.notna().all(), 'observation without method class'
+    return d[mc != 'model_estimate'].reset_index(drop=True)

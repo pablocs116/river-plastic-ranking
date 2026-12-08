@@ -39,13 +39,14 @@ This project starts from the Meijer 2021 outfall emissions and calibrates them a
 The primary fit was chosen after six red-team tests of the method (`DEV_NOTES.md`, "Red-team 1–6"):
 partial-year campaigns are seasonally corrected and observations are weighted by their stated precision.
 
-| | Meijer 2021 | v1 | v2 (primary) | v2 (Japan as one source) |
-|---|---|---|---|---|
-| calibration slope b (log-log) | 1 | ~0.7 | **0.86** [0.58–1.07] | 0.89 |
-| global total, median (kt/yr) | 1,006 | 890 | 524 [320–1,080] | 607 |
-| global total, expected (kt/yr) | — | — | ~910–1,010 | — |
-| share of top 1,000 outfalls | 72 % | 51 % | 61 % | 63 % |
-| 8 announced 30 Cities cities, share of global | 15–18 % | 5–7 % | **9.6–12.4 %** | — |
+| | Meijer 2021 | v1 | v2 (primary) | v2 (Japan as one source) | v2 (measured only, n = 25) |
+|---|---|---|---|---|---|
+| calibration slope b (log-log) | 1 | ~0.7 | **0.86** [0.58–1.07] | 0.89 | 0.90 [0.59–1.13] |
+| out-of-country error (dex) | — | — | 0.50 | — | 0.71 |
+| global total, median (kt/yr) | 1,006 | 890 | 524 [320–1,080] | 607 | 609 [259–1,350] |
+| global total, expected (kt/yr) | — | — | ~910–1,010 | — | — |
+| share of top 1,000 outfalls | 72 % | 51 % | 61 % | 63 % | 64 % |
+| 8 announced 30 Cities cities, share of global | 15–18 % | 5–7 % | **9.6–12.4 %** | — | — |
 
 What the data support:
 - **Regression to the mean at the top.** Meijer's top-20 outfalls drop 1.9–4.8× (median 3.3×). Pasig/Manila
@@ -62,7 +63,13 @@ What they do **not** support:
 - **Precise single-river ranks.** Pasig's 95 % rank interval is 1–146; country and regional totals are more robust.
 - **South Asia, Sub-Saharan Africa, Middle East:** no observations, so these are extrapolations.
 
-Limits: 13 countries (Japan contributes 39 of 64 observations but acts as one source); stated
+The 39 Japanese values are model estimates (Nihei et al. 2020: microplastic regression × literature macro/micro
+ratio), not measurements, so the measured-only scenario (`v2m_*` columns) runs in parallel.
+The calibration is a monotone transform of one predictor, so every scenario gives the **same order** of rivers:
+only magnitudes, shares and intervals change. XGBoost and other flexible models were re-tested and lose out of
+country (`scripts/v2_ml_comparison.py`).
+
+Limits: 25 measurements from 12 countries, all large rivers measured at the surface only; stated
 observational uncertainty ~×4 per observation; measurement methods not recorded.
 Covariates tested and rejected: upstream landfill area, ERA5 runoff, seasonality (MERIT slope/elevation only screened: |r| ≤ 0.13).
 

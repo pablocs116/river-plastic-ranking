@@ -1,4 +1,5 @@
 fit: a=0.044 b=0.859  (n=64); LOCO RMSE 0.497 dex; bootstrap b 95% [0.58, 1.07]
+measured-only scenario: a=0.015 b=0.897 (n=25, 12 countries); LOCO RMSE 0.712; bootstrap b 95% [0.59, 1.13]
                     quantity       value
                            a       0.044
                            b       0.859
@@ -19,6 +20,19 @@ fit: a=0.044 b=0.859  (n=64); LOCO RMSE 0.497 dex; bootstrap b 95% [0.58, 1.07]
       sens_japan_one_total_t  607401.618
 sens_japan_one_top1000_share       0.633
           sens_japan_one_n80    2590.000
+                     m_n_obs      25.000
+               m_n_countries      12.000
+                         m_a       0.015
+                         m_b       0.897
+                 m_b_boot_lo       0.594
+                 m_b_boot_hi       1.132
+                  m_p_b_lt_1       0.800
+             m_loco_rmse_dex       0.712
+                   m_total_t  609192.140
+                m_total_lo_t  259458.961
+                m_total_hi_t 1349721.704
+             m_top1000_share       0.643
+                       m_n80    2471.000
         top1000_share_meijer       0.718
             top1000_share_v1       0.507
             top1000_share_v2       0.609

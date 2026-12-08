@@ -889,3 +889,24 @@ Sources from Meijer SI Tables S1/S2, methods checked per study → `data/referen
   a model-comparison sensitivity). Depth-integrated or weighed full-catch data from large rivers are the only
   way to test red-team 7.
 
+## Measured-only parallel scenario + ML re-test (2026-12-08)
+
+User decision: keep Japan in the primary fit; run **measured only** (red-team 8) as a parallel scenario.
+`src/v2/primary.py::measured_only`; `v2_phase5_ranking.py` adds `v2m_ton_yr`, `v2m_ci_*`, `v2m_pi_*`, `rank_v2m`
+and `m_*` summary rows: b = 0.90 [0.59, 1.13], P(b<1) 0.80, LOCO 0.712, total 609 kt [259–1,350], top-1000 64 %.
+Ranks identical to primary (monotone transform of one predictor).
+
+**ML re-test** (`scripts/v2_ml_comparison.py` → `results/v2/ml_comparison{.csv,_log.txt}`), LOCO RMSE:
+
+| model | all 64 | measured 25 |
+|---|---|---|
+| log-log line (primary) | **0.497** | **0.712** |
+| quadratic in log E | 0.522 | 0.753 |
+| kNN (k = 5) | 0.569 | 0.799 |
+| XGBoost, log E | 0.647 | 0.880 |
+| XGBoost, log E + area + discharge + dNL | 0.670 | 0.919 (in-sample 0.17: overfit) |
+| constant | 1.137 | 1.372 |
+
+Trees also predict a flat constant outside the training range, which covers 68 % of outfalls (all below
+E = 4.5 t/yr). Conclusion unchanged from v1: with ≤ 25 independent measurements, the line wins.
+
