@@ -1,0 +1,13 @@
+quantity,value,lo,hi
+b_primary,0.8592977127719338,,
+gamma_star_dex_per_decade,0.14070228722806621,-0.07363835728222617,0.42399561926218093
+P(gamma_star>0) = P(b<1),0.907,,
+observed range (decades of E),4.086079308748242,,
+undercount largest vs smallest obs (x),3.7576878844827015,1.0,54.01069016545707
+undercount across interquartile range (x),1.4234221028132041,,
+undercount Meijer top-20 vs median obs (x),1.9769982459822897,1.0,7.798164233220348
+n obs with single outfall + discharge,25.0,,
+n countries in that subset,12.0,,
+"partial Spearman(resid, log Q | log E)",0.041931141379614546,0.8422555181249044,
+resid slope per decade of discharge (dex),-0.0208381644790131,,
+"corr(log Q, log E) in subset",-0.05941324993598852,,

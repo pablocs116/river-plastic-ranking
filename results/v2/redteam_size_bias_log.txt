@@ -1,0 +1,41 @@
+                                  quantity  value     lo     hi
+                                 b_primary  0.859    NaN    NaN
+                 gamma_star_dex_per_decade  0.141 -0.074  0.424
+                  P(gamma_star>0) = P(b<1)  0.907    NaN    NaN
+             observed range (decades of E)  4.086    NaN    NaN
+    undercount largest vs smallest obs (x)  3.758  1.000 54.011
+ undercount across interquartile range (x)  1.423    NaN    NaN
+undercount Meijer top-20 vs median obs (x)  1.977  1.000  7.798
+     n obs with single outfall + discharge 25.000    NaN    NaN
+                n countries in that subset 12.000    NaN    NaN
+    partial Spearman(resid, log Q | log E)  0.042  0.842    NaN
+ resid slope per decade of discharge (dex) -0.021    NaN    NaN
+              corr(log Q, log E) in subset -0.059    NaN    NaN
+
+(lo column holds the p-value for the partial Spearman row)
+           name country  discharge_cms  E_plastic_only  resid
+        Thachin     THA           0.16         1069.17  -0.09
+     Cengkareng     IDN           2.65          218.37   0.44
+    Jones Falls     USA           2.71           17.21   0.59
+       Tullahan     PHL           4.22        11824.97   0.13
+          Besos     ESP           8.76            9.83  -0.87
+      Meycuayan     PHL          26.07        10900.17   0.97
+       Ciliwung     IDN          33.12         4463.05   0.44
+      Llobregat     ESP          34.84            6.09  -0.32
+    Bang Taboon     THA          82.53          153.52  -0.24
+        Kuantan     MYS          86.52         4373.76  -1.63
+           Eems     DEU         175.28            4.51  -0.76
+          Pasig     PHL         182.25        55028.71  -0.13
+          Tiber     ITA         227.86           36.42  -0.33
+        Motagua     GTM         310.74          251.47   0.81
+          Weser     DEU         448.31           13.47  -0.67
+     Bangpakong     THA         477.40         1959.93  -0.65
+          Seine     FRA         553.52            7.30   0.77
+      Mae Klong     THA         589.19          500.93  -0.13
+    Chao Phraya     THA         835.93         5913.46  -0.13
+Chao Phraya Nov     THA         835.93         5913.46   0.14
+           Elbe     DEU         872.63           29.41   0.86
+         Pahang     MYS         897.64         1236.04  -0.69
+         Saigon     VNM        1278.32         3439.53   0.62
+          Rhone     FRA        1726.83           10.50   0.07
+          Rhine     NLD        2451.12           58.53  -0.04

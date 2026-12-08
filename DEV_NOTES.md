@@ -840,3 +840,21 @@ notebooks 10 and 11, README, methods.md. **The 5.1/5.2/5.3 numbers recorded abov
 - City candidates (R = 15 km): Kalyan, George Town, Yangon, Bekasi, Jaipur (inland, whole-basin
   attribution), Kochi, Rio de Janeiro, Davao, Kolkata, Cagayan de Oro.
 
+## Red-team 7 — Size-dependent measurement bias (2026-12-08): cannot be ruled out
+
+Script `scripts/v2_redteam_size_bias.py` → `results/v2/redteam_size_bias{.csv,_log.txt}`. Bias model: measured =
+true − γ·(log10 E − mean), i.e. the undercount grows γ dex per decade of E, so b_measured = b_true − γ.
+
+- **Tipping point:** γ* = 1 − b = **0.14 dex/decade** [−0.07, 0.42]. Over the observed 4.1 decades of E that is
+  an undercount of the largest vs smallest observed river of **×3.8** (CI 1–54); between Meijer's top-20 and
+  the median observation **×2.0** (CI 1–7.8). Plausible for surface-only counts (submerged load, estuarine
+  retention), so the slope < 1 is **not robust to an untested but plausible bias.**
+- **Detectability (weak test):** 25 single-outfall observations, 12 countries. Residuals of the primary fit vs
+  log HydroRIVERS discharge at fixed E: partial Spearman 0.04 (p 0.84), slope −0.02 dex per decade of Q. No sign
+  of an undercount in high-discharge rivers, but power is low (n = 25, Q is a proxy for depth/submerged
+  fraction, some reach matches are dubious, e.g. Thachin Q = 0.16 m³/s).
+- **Consequence:** report regression to the mean conditionally ("unless measured fluxes are undercounted
+  ×2–4 more in large rivers than small ones"). Measurement method per observation, and weighed interceptor
+  catches (which include submerged debris), are the data that would settle it: the core scientific argument
+  for the The Ocean Cleanup data request.
+
