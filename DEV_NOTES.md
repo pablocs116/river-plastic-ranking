@@ -429,10 +429,27 @@ reordering — rests on 2012 data: treat that headline with caution. 43 countrie
 no reported plastic % (filled 12 %), only 2.1 % of emission. All emitting countries
 are present in WaW.
 
-### 3.2 status
+### 3.2 Country assignment — NE 10m wired in (2026-12-08)
 
 NE-10m assignment (`src/v2/geo.py`) leaves 2/31,819 outfalls unassigned (v1: 1,944).
-It will be wired in when the v2 ranking is built (5.1).
+`build_outfall_predictors()` now defaults to `countries='ne10m'`: country from geo.py,
+WaW 3.0 plastic % re-derived per ISO3 (12 % = no correction when WaW has none), and
+nl_deviation computed within the NE-10m country. `countries='v1'` reproduces notebook 08;
+the old country is kept as `country_iso_v1`. Script: `scripts/v2_phase3_countries.py` →
+`results/v2/phase3_countries_{cv,totals}.csv`.
+
+- 2,423 outfalls change country (1.3 % of Meijer emission). Most had none in v1 (IDN 670,
+  PHL 461, PNG 138, IND 133, small island states). **v1 errors fixed:** France was coded `-99`
+  by the 110m file (FRA 37 → 317 t/yr); Singapore and Hong Kong did not exist (outfalls went
+  to MYS/CHN); Borneo border outfalls MYS→IDN, BRN→MYS (Brunei −79 %); Cabinda/Congo mouth
+  AGO→COD.
+- **Calibration unchanged:** baseline LOCO RMSE 0.521 under both (Spearman 0.684 → 0.682).
+  Only 6/64 observations get a different E (Seine, Rhone, Okinawa, Nagasaki, Niigata,
+  Shimane); dNL shifts slightly everywhere.
+- **Ranking:** v1's "(none)" bucket (9.6 kt/yr, would rank 12th) disappears, so countries
+  12–20 move up one place. Global total +0.07 %.
+- Phase 4 results (seasonality, runoff) re-run under the new default: every decision is
+  unchanged (runoff upstream LOCO 0.543 vs baseline 0.521).
 
 ## V2 Phase 4 — Covariates (in progress, 2026-12-04)
 
@@ -514,7 +531,7 @@ every outfall (`hydrorivers_at_outfalls.csv`). MERIT stays useful for elevation 
   108 upstream, 103 HydroRIVERS). Across all outfalls, pixel and upstream are nearly the same
   because most catchments are tiny.
 - **As a Phase 4 covariate** (`v2_phase4_covariates.py runoff`, E-weighted mean, log10):
-  **rejected**. LOCO RMSE 0.521 → 0.546 (upstream) / 0.563 (pixel) / 0.561 (inter-annual CV).
+  **rejected**. LOCO RMSE 0.521 → 0.546 (upstream; 0.543 with NE-10m countries, 3.2) / 0.563 (pixel) / 0.561 (inter-annual CV).
   Spearman drops; upstream adds an Elbe outlier. Meijer's E already contains precipitation,
   so runoff is redundant at n = 64. It stays available as corrected forcing (e.g. for 4.2/5.x),
   not as a calibration term.

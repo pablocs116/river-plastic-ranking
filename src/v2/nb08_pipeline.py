@@ -6,6 +6,11 @@ calibration on corrected observation matches without touching v1 outputs.
 
 The only deviation from the notebook: the 110m Natural Earth countries are
 read from the local copy in data/raw instead of the naciscdn URL.
+
+countries='ne10m' (V2 3.2) replaces the v1 country (feature matrix + 110m nearest fill)
+with the Natural Earth 10m assignment of src/v2/geo.py (2 of 31,819 outfalls unassigned)
+and re-derives plastic_pct from WaW 3.0 by that ISO3 (12 % when WaW has no plastic %
+or no row: no correction). nl_deviation is then computed within the NE-10m country.
 """
 from pathlib import Path
 
@@ -23,10 +28,13 @@ HIGH_INCOME_V1 = ['USA', 'GBR', 'ITA', 'CAN', 'AUS', 'FRA', 'DEU', 'ESP',
                   'TWN', 'ISR', 'SAU', 'UAE', 'QAT', 'KWT', 'BHR', 'OMN']
 
 
-def build_outfall_predictors() -> pd.DataFrame:
+def build_outfall_predictors(countries: str = 'ne10m') -> pd.DataFrame:
     """One row per outfall (index = outfall_idx): meijer_ton_yr (after fixes),
     plastic_ratio, E_corrected, nl_deviation, country_iso, plus ablation
-    predictors E_raw (untouched Meijer) and E_plastic_only, and hi_fix_applied."""
+    predictors E_raw (untouched Meijer) and E_plastic_only, and hi_fix_applied.
+    countries: 'ne10m' (default since V2 3.2, see module docstring) or 'v1' (notebook 08 exactly)."""
+    if countries not in ('v1', 'ne10m'):
+        raise ValueError(countries)
     df = pd.read_csv(PROC / 'feature_matrix_v1.csv')
     cal = pd.read_csv(PROC / 'recalibrated_emissions_v1.csv')
     waw = pd.read_csv(RAW / 'worldbank_waste/what_a_waste_3.0_processed.csv')
@@ -53,6 +61,14 @@ def build_outfall_predictors() -> pd.DataFrame:
             df.loc[i, 'country_iso'] = iso
             if iso in waw_d:
                 df.loc[i, 'plastic_pct'] = waw_d[iso]
+
+    df['country_iso_v1'] = df['country_iso']
+    if countries == 'ne10m':
+        from src.v2.geo import outfall_admin
+        adm = outfall_admin()
+        assert len(adm) == len(df) and np.allclose(adm['lon'], df['lon']) and np.allclose(adm['lat'], df['lat'])
+        df['country_iso'] = adm['iso3'].values
+        df['plastic_pct'] = df['country_iso'].map(waw_d).fillna(12.0)
 
     df['plastic_ratio'] = df['plastic_pct'] / 12.0
     df['E_corrected'] = df['meijer_ton_yr'] * df['plastic_ratio']
