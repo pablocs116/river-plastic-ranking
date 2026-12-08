@@ -1,13 +1,13 @@
 model,term,estimate,ci_lo,ci_hi,n_units,n_censored,scatter_dex,nll
-V2 S3 (64),intercept,0.4652,0.1598,0.7828,64,0,0.3994,46.39
-V2 S3 (64),slope,0.638,0.4559,0.8148,64,0,0.3994,46.39
-V2 S3 without Japan,intercept,0.2488,-0.4515,0.9438,25,0,0.663,27.53
-V2 S3 without Japan,slope,0.7232,0.4816,1.012,25,0,0.663,27.53
-V3 (no Meijer overlap),intercept,-0.6613,-1.09,-0.3342,44,9,0.8532,55.04
-V3 (no Meijer overlap),slope,0.9805,0.8251,1.227,44,9,0.8532,55.04
-"V2 S3 + V3, source offsets",offset[V2_S3],0.2057,-0.06965,0.4313,64,0,0.5849,111.7
-"V2 S3 + V3, source offsets",offset[V3],-0.352,-0.6764,0.01029,44,9,0.5849,111.7
-"V2 S3 + V3, source offsets",slope,0.7799,0.6576,0.9195,108,9,0.5849,111.7
-"V2 S3 without Japan + V3, source offsets",offset[V2_S3],-0.09823,-0.5828,0.4451,25,0,0.7784,84.08
-"V2 S3 without Japan + V3, source offsets",offset[V3],-0.5054,-0.8633,-0.1455,44,9,0.7784,84.08
-"V2 S3 without Japan + V3, source offsets",slope,0.8666,0.6925,1.04,69,9,0.7784,84.08
+V2 S3 (64),intercept,0.4652,0.1482,0.7536,64,0,0.3994,46.39
+V2 S3 (64),slope,0.638,0.477,0.8118,64,0,0.3994,46.39
+V2 S3 without Japan,intercept,0.2488,-0.4256,0.9917,25,0,0.663,27.53
+V2 S3 without Japan,slope,0.7232,0.4837,0.9944,25,0,0.663,27.53
+V3 (no Meijer overlap),intercept,-0.6358,-1.089,-0.3214,45,9,0.8681,56.78
+V3 (no Meijer overlap),slope,0.9318,0.7398,1.177,45,9,0.8681,56.78
+"V2 S3 + V3, source offsets",offset[V2_S3],0.239,-0.03994,0.4848,64,0,0.5933,113.3
+"V2 S3 + V3, source offsets",offset[V3],-0.366,-0.6715,0.008465,45,9,0.5933,113.3
+"V2 S3 + V3, source offsets",slope,0.7617,0.6354,0.8816,109,9,0.5933,113.3
+"V2 S3 without Japan + V3, source offsets",offset[V2_S3],-0.03893,-0.4663,0.4403,25,0,0.7848,85.6
+"V2 S3 without Japan + V3, source offsets",offset[V3],-0.5084,-0.8749,-0.1636,45,9,0.7848,85.6
+"V2 S3 without Japan + V3, source offsets",slope,0.8421,0.6892,1.015,70,9,0.7848,85.6

@@ -1,10 +1,10 @@
 covariate,n_units,n_censored,coef,ci_lo,ci_hi,slope_with_cov,slope_ci_lo,slope_ci_hi,scatter_dex
-converted mass (vs weighed),56,9,-1.622,-2.368,-0.936,0.6676,0.3964,0.8488,0.4455
-Europe (vs elsewhere),56,9,-2.162,-2.978,-1.276,0.3196,0.01936,0.616,0.4962
-surface_visual (vs other),56,9,-1.198,-1.996,-0.6505,0.7129,0.4535,0.9508,0.5718
-log10 upstream area fraction,56,9,-0.6461,-3.454,0.175,0.9588,0.7855,1.152,0.7089
-distance to mouth (100 km),56,9,0.1941,-0.00387,1.027,0.9741,0.7912,1.153,0.6828
-"full-year coverage (vs partial, snapshot, compiler-annualised)",56,9,1.525,0.846,2.283,0.6335,0.3609,0.9091,0.5148
-size cut-off (cm),14,1,0.1111,-0.07031,0.3509,0.6734,0.181,1.128,0.3392
-log10 upland area (at fixed E),56,9,-0.05666,-0.256,0.1856,0.9953,0.8558,1.192,0.7499
-snap distance (km),47,1,0.08112,-0.11,0.2429,0.8972,0.6912,1.084,0.6048
+converted mass (vs weighed),59,9,-1.46,-2.116,-0.9237,0.6822,0.4534,0.8758,0.5777
+Europe (vs elsewhere),59,9,-1.904,-2.724,-0.9263,0.3992,0.1221,0.7298,0.6297
+surface_visual (vs other),59,9,-1.119,-1.895,-0.6092,0.726,0.4375,0.9643,0.6458
+log10 upstream area fraction,59,9,-0.7482,-2.763,-0.002935,0.9441,0.7235,1.103,0.7185
+distance to mouth (100 km),59,9,0.1984,-0.0009414,1.438,0.9807,0.8488,1.146,0.7139
+"full-year coverage (vs partial, snapshot, compiler-annualised)",59,9,1.19,0.4145,2.001,0.7774,0.4389,1.044,0.6487
+size cut-off (cm),17,1,-0.01359,-0.3779,0.1751,0.8365,0.3101,1.704,0.6334
+log10 upland area (at fixed E),59,9,0.02257,-0.2084,0.2687,0.988,0.8222,1.182,0.7711
+snap distance (km),49,1,0.05437,-0.1173,0.2269,0.9717,0.7834,1.188,0.6332

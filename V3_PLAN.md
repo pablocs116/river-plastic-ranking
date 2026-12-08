@@ -97,6 +97,8 @@ Multi-site observations (one value for several outlets/devices) take sub-site co
       Open: ~-0.3 dex residual offset; data to break the method/region aliasing (see DEV_NOTES).
       **Tropical round** (Mani 2026, Schreyers 2024 Saigon): surface counting -0.72 dex [-1.33, -0.23] in
       the tropics as well; Europe -0.48 [-1.12, 0.13]; tropical capture methods at Meijer level.
+      **User-download round:** Saigon 2018 nets + Rhine 2018 nets + Jakarta 2020; three same-river pairs
+      (Saigon -1.12, Danube -0.73, Rhine -0.62 dex); surface counting -0.68 [-1.09, -0.27], Europe -0.35 [-0.81, 0.05].
 - [ ] Add other global models as competitors (needs their per-river outputs).
 - [ ] Decide what the database supports: recalibrated ranking, or validation/evidence map only.
 

@@ -1134,3 +1134,21 @@ Europe +0.03 [-0.44, 0.60]. Reading:
    non-surface cell is small (Rhine trap, Danube nets, Ems/Weser, two 'unknown' Stibora rows).
 Caveat: with a free slope the method/region terms still alias with log E (slope collapses to 0.24); the slope-1
 reading is preferred because within-group slopes are fully explained by attenuation (section 5).
+
+## V3 user-download round (2026-12-08, late)
+
+Five of seven blocked papers came via the user's downloads (`data/raw/v3/manual/round4/`); Pulauan and the MRC
+report could not be found. Added:
+- **van Emmerik et al. 2026** (MPB 232:120055): Saigon, Thu Thiem, 2018 nets (151 samples, 88 days, 0-1.3 m):
+  net transport 7458 +/- 2255 t/yr (same 2018 data as the Meijer SI Saigon value, re-analysed). Rhine, Nieuwe
+  Maas, 2018 nets at 0/2.5/5 m (17 days, Feb-Jun): 58 +/- 22 t/yr. Both assume constant concentration over depth.
+- **Cordova et al. 2021** (Chemosphere 268:129360): Cilincing + Marunda outlets, Mar-Apr 2020 nets, 0.13 t/day
+  debris (57 % plastic), read as the combined daily release (abstract wording; per-outlet split unchecked).
+- Rejected: Kenya Sabaki/Tana thesis (flux through the net opening only), Ganges ES&T 2022 (land transects).
+
+**Same-river method pairs are now three, one tropical:** Saigon visual (Schreyers 2024) vs nets: -1.12 dex;
+Danube -0.73; Rhine -0.62. Mean -0.82 dex. Joint offsets at slope 1: surface counting -0.68 [-1.09, -0.27],
+Europe -0.35 [-0.81, +0.05], capture methods outside Europe -0.12 [-0.61, 0.41]. Adding the paired contrast
+back to the visual units: slope 0.80, offset -0.29 dex. Model test: 59 units, 54 rivers, 24 countries.
+Caveat: the Saigon pair is not simultaneous (nets 2018 full year, visual 3 days May 2022) and the net estimate
+extrapolates near-surface concentration over the whole depth, so -1.12 is an upper bound on the method gap there.
