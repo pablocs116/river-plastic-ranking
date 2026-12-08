@@ -696,3 +696,30 @@ seasons, annualised observations are not comparable. Script `scripts/v2_seasonal
   depending on how the 13 short campaigns are treated. Report k = 1 (Meijer factor) as primary with
   "as used" and "drop partial-year" as bounds. Not yet adopted downstream.
 
+## Red-team 2 — Attenuation / regression to the mean (2026-12-08): objection HOLDS for the interpretation
+
+Objection: if Meijer's estimates are unbiased but noisy (log E = log T + u), OLS of obs on E has
+slope λ = var(log T)/var(log E) < 1 with no structural bias at all. Script
+`scripts/v2_redteam_attenuation.py` → `results/v2/redteam_attenuation{.csv,_log.txt}`.
+
+- Meijer's own S3 68 % model band is ±0.57–0.62 dex (all 136 rows). It is derived from obs/model
+  scatter, so it includes observation error: an upper bound on model noise. var(log E) over our 64
+  observations = 0.91 dex².
+
+| noise su (dex) | slope expected if Meijer unbiased | corrected b (uncorrected obs) | corrected b (seasonal k=1) |
+|---|---|---|---|
+| 0 | 1.00 | 0.64 [0.42, 0.91], P(b<1) 0.99 | 0.79 [0.52, 1.04], 0.95 |
+| 0.2 | 0.96 | 0.66 [0.44, 0.95], 0.99 | 0.83 [0.54, 1.09], 0.90 |
+| 0.4 | 0.83 | 0.77 [0.51, 1.10], 0.93 | **0.96 [0.63, 1.26], 0.58** |
+| 0.6 | 0.61 | 1.05 [0.70, 1.50], 0.40 | 1.31 [0.86, 1.71], 0.08 |
+
+- With the seasonal correction and a moderate noise level (0.4 dex, below Meijer's own band), the
+  slope is consistent with 1: **the data cannot distinguish "Meijer is structurally biased at the top"
+  from "Meijer is noisy and the top ranks contain the lucky draws".**
+- What still holds: the calibrated prediction E[obs | E] is the right estimate for decisions
+  (regression to the mean is real whatever its cause), so "rivers Meijer ranks highest emit, on
+  average, several times less than Meijer's number" stands, and so does the flatter ranking.
+- What must change: drop "structural overestimation" / "the model overestimates large rivers" as a
+  diagnosis. Say: "Meijer's top-ranked values regress toward the mean; consistent with model noise of
+  ~0.4 dex; a structural bias cannot be shown with 64 observations."
+
