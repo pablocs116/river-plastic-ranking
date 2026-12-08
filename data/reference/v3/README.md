@@ -1,0 +1,106 @@
+# Harmonised river macroplastic flux observations (V3 database)
+
+A database of **measured** river plastic fluxes (mass or items per time at a known site), compiled from the
+literature and open datasets, harmonised to plastic tonnes per year, matched to the river network and to the
+Meijer et al. (2021) river outfalls, and quality-controlled for model validation.
+
+- 166 observations from 22 sources (measurements 2015–2025), 76 rivers in 30 countries
+  (tiers: A 65, B 52, C 49; 141 mass, 25 items-only).
+- 80 observations (59 independent analysis units, 54 rivers, 24 countries) are flagged for comparison with the
+  Meijer et al. (2021) model (`model_test == "y"`).
+- Every value is traceable to a page, table or dataset of its source (`page_table`, `source_doi`) and was
+  re-located automatically in the source text (`audit_extractions.csv`).
+
+Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3_PLAN.md`, `DEV_NOTES.md`).
+
+## Files
+
+| file | content |
+|---|---|
+| `observations_qc.csv` | **Main table.** One row per observation, with harmonised flux, network match, seasonal annualisation, quality tier, uncertainty and model-test flags. |
+| `extractions.csv` | Values **as reported** by each source (unit, bounds, method, page/table). Hand-entered; everything downstream is computed. |
+| `observations.csv` | `extractions.csv` plus rows generated from open datasets (Clean Currents, Baltimore Trash Wheels), converted to t/yr. |
+| `site_matches.csv` | HydroRIVERS snap of each site, route to the outlet, matched Meijer outfall(s) and their emission. |
+| `multi_sites.csv` | Sub-site coordinates for observations that cover several outlets or devices. |
+| `site_match_overrides.csv` | Manual match decisions (exclusions, confirmed snaps) with reasons. |
+| `sources.csv` | Full citation, DOI, number of observations and terms of use per source. |
+| `lit_candidates.csv` | Literature screening: every candidate study with status (extracted / to_extract / rejected) and reason. |
+| `audit_extractions.csv` | Where each reported number was found in its source text (body / converted / checked by hand). |
+| `manual_findings.csv` | Record of steps that needed a human (paywalled papers, figure reading, coordinates). |
+
+## Key columns of `observations_qc.csv`
+
+**As reported** (from `extractions.csv`)
+
+| column | meaning |
+|---|---|
+| `obs_id`, `source_key`, `campaign_id` | observation, source (see `sources.csv`) and field campaign |
+| `river`, `country`, `site_name`, `site_lat`, `site_lon`, `coord_quality` | site; WGS84; how the coordinates were obtained |
+| `site_type` | as described by the source: mouth / estuary / inland (`?` = unclear) |
+| `period_start`, `period_end`, `n_sampling_days` | measurement period |
+| `method_class` | `surface_visual` (visual counts from bridges), `camera`, `surface_net`, `full_width_net`, `multi_depth` (nets at several depths), `collection_surface` (booms, barges, trash wheels, interceptors), `unknown` |
+| `depth_covered_m`, `width_covered_frac`, `size_cutoff_cm` | sampled part of the cross-section, smallest item size |
+| `quantity`, `value`, `value_lo`, `value_hi`, `unit`, `material` | reported number(s); `material` = plastic or all_litter |
+| `plastic_mass_frac`, `mass_estimator` | plastic share applied to all-litter values; how mass was obtained (weighed, or counts x item mass) |
+| `capture_device_lower_bound` | `y` = device catch or partial-width net: a lower bound on the river flux |
+| `extrapolation`, `comparable_to_visual`, `paired_method_group` | how the source scaled up; groups of observations of the same river by different methods |
+| `in_meijer_si` | `y` = same data as a Meijer et al. (2021) validation value; `river` = same river, other campaign |
+| `source_doi`, `page_table`, `verification`, `notes` | provenance |
+
+**Harmonised and quality-controlled**
+
+| column | meaning |
+|---|---|
+| `plastic_t_yr`, `plastic_t_yr_lo`, `plastic_t_yr_hi`, `conversion` | reported value converted to plastic tonnes per year for the measured period |
+| `months_sampled`, `coverage` | calendar months covered; `full_year` / `partial` / `snapshot` / `compiler_annualised` |
+| `season_factor_era5`, `plastic_t_yr_ann(_lo/_hi)` | annualised flux: partial-year values divided by the basin's ERA5-Land runoff share of the sampled months |
+| `mass_basis` | `weighed`, `converted` (counts x item mass) or `items_only` |
+| `tier` | **A** full year and weighed mass; **B** full year with converted mass, or partial year (>= 3 months), or compiler-annualised; **C** snapshot or items only |
+| `sigma_obs_dex`, `sigma_source` | observation uncertainty (log10 units): from reported bounds, else interannual SD of a series, else the tier median; floor 0.1 |
+| `match_status`, `match_rule`, `match_note` | `ok`, `ok_multi`, `excluded` (with reason), `no_coordinates`, `larger_river_nearby` |
+| `site_HYRIV_ID`, `site_upland_km2`, `site_dist_to_mouth_km`, `snap_km` | HydroRIVERS reach of the site |
+| `outlet_HYRIV_ID`, `outlet_upland_km2`, `upstream_area_frac` | outlet reached by following `NEXT_DOWN`; share of the outlet's upland area above the site |
+| `outfall_idx`, `n_outfalls`, `meijer_ton_yr` | Meijer et al. (2021) outfall(s) matched to the outlet and their summed emission (t/yr) |
+| `site_type_checked` | mouth if <= 15 km from the outlet along the network, else inland |
+| `meijer_overlap` | `same_campaign`, `same_river` or `none` |
+| `variant_role`, `variant_note` | `primary`; `variant` (same data, other extrapolation or re-harmonisation); `upstream_site` (other site of the same campaign on the same outfall) |
+| `analysis_unit` | campaign x outfall set: observations of one unit are not independent |
+| `model_test` | `y` = usable for a comparison with Meijer et al. (2021): mass, matched, primary |
+
+## Methods in brief
+
+1. **Search and screening** (`lit_candidates.csv`): studies 2014–2026 reporting a river plastic flux at a known
+   site, any method; model-only estimates excluded or tagged.
+2. **Extraction** (`extractions.csv`): values as printed, with bounds, method, size cut-off, sampled fraction of
+   the cross-section, mass estimator and page/table. Unit and plastic-share conversion is code, not hand-edited.
+3. **Matching** (`site_matches.csv`): site -> nearest HydroRIVERS reach -> outlet -> Meijer outfall(s) within the
+   outlet's delta; multi-outlet observations sum their outfalls. Sites above large multi-mouth deltas (Mekong at
+   Phnom Penh, Red River at Hanoi) and basins below HydroRIVERS resolution are excluded from the model test.
+4. **QC** (`observations_qc.csv`): seasonal annualisation, tiers, uncertainty, overlap with Meijer's own
+   validation data, variants and upstream sites.
+5. **Audit** (`audit_extractions.csv`): every reported number re-located in the source text; no value is taken
+   from an abstract alone.
+
+## Known limitations
+
+- Methods differ strongly: on the same river, surface visual counts are ~4-13x lower than net or trap estimates
+  (Rhine, Danube, Saigon). Use `method_class` and `mass_basis`; do not pool methods without a method term.
+- Device catches (`capture_device_lower_bound == "y"`) are lower bounds; treat them as censored.
+- Most tropical "mass" values are counts converted with item masses; weighed tropical fluxes are few.
+- European observations are dominated by one visual-counting programme (RIMMEL, via Stibora et al. 2026).
+- Baltimore Trash Wheel rows are all-litter without a plastic share and are not in the model test.
+- Some coordinates are approximate (`coord_quality`); multi-site observations use `multi_sites.csv`.
+
+## Reproducing
+
+The CSVs are produced by scripts in the project repository (run with Python 3.10 and `requirements.txt`):
+`v3_build_observations.py` -> `v3_match_sites.py` -> `v3_qc.py` -> `v3_audit_extractions.py`.
+Matching needs HydroRIVERS and the Meijer et al. (2021) outfall data (Zenodo 10.5281/zenodo.20793131);
+the source PDFs are not redistributed.
+
+## Licence and citation
+
+Database: **CC BY 4.0**. The values are factual data from the cited sources; please also cite the original
+studies (`sources.csv`), in particular when using single rivers. Data reused under their own terms: Clean Currents
+Coalition (CC BY 4.0), van Thi et al. 4TU dataset (CC0), Meijer et al. (2021) outfall emissions, HydroRIVERS
+(Lehner & Grill 2013), ERA5-Land (Copernicus).

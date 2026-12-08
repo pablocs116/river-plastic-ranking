@@ -2,6 +2,7 @@
 data/raw/*
 data/processed/*
 data/zenodo_v2/
+data/zenodo_v3/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 

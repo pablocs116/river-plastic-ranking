@@ -1167,3 +1167,13 @@ Semantics checked: plastic vs all-litter labels match the sources. Raw-data rows
 Citarum 2023 recomputes exactly). Note: Cordova & Nurhati 2019 swap the Dadap/Jakarta item counts between two
 sentences (tonnages consistent). Known gap: trash wheel rows are all-litter without a plastic share, so they are
 not in the model test.
+
+## V3 database release package (2026-12-08)
+
+Decision (user): option C — publish the database first (Zenodo dataset, CC BY 4.0), keep a method-corrected
+ranking as a later, explicitly provisional product. `data/reference/v3/README.md` (data description: files,
+columns, tiers, methods, limitations), `sources.csv` (citation, DOI, n, terms per source; Clean Currents CC BY 4.0,
+4TU van Thi CC0, article values = cited factual data), `scripts/v3_release.py` (consistency checks, builds
+`data/zenodo_v3/river-plastic-flux-observations-v<ver>.zip` + `zenodo_metadata.json`; gitignored). Package =
+database CSVs + README + sources + licence + CITATION.cff + MD5SUMS + pipeline scripts; no PDFs, no analysis
+outputs. Separate Zenodo record from the V2 raw-input record 10.5281/zenodo.20793131.
