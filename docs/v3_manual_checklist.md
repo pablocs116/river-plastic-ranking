@@ -79,8 +79,25 @@ This list is only what is **blocked** (login, bot protection, paywall) or needs 
 - [x] **M9 — Odaw (Ghana) authors**: not needed. Claude resolved it: Table 2 gives period means
   (incl. a rain event), the text gives typical values; Table 2 is internally consistent.
 
+## D. Round 2: paywalled papers for the remaining candidates (≈ 15 min, added 2026-12-08)
+
+Save each PDF (and any supplementary file) in Downloads and tell Claude the file names. If ScienceDirect
+gives a whole-issue zip again, that is fine: Claude picks out the article.
+
+- [ ] **M11 — Cimandiri (Java), ~300 kg/day of plastic at the mouth** (5 min)
+  https://doi.org/10.1007/s10661-023-11831-4 (Environ. Monit. Assess. 2023) → PDF + supplementary material.
+- [ ] **M12 — Belém (Brazil), Tamandaré + Tucunduba net export** (5 min)
+  https://www.sciencedirect.com/science/article/abs/pii/S0269749124019961 (Environ. Pollut. 2024) → PDF + SI.
+  If there is no access, skip: Claude uses the SSRN preprint.
+- [ ] **M13 — Danube, Romania (93–100 t/yr total plastics)** (2 min, open access; only if Claude reports the
+  download failed) https://link.springer.com/article/10.1186/s12302-024-00969-8
+
 ---
 
 ### What Claude does meanwhile (no action needed)
 Done 2026-12-08: Mekong, Odaw, Rhine–Meuse year-long series (Earth's Future), matching of all sites to
-HydroRIVERS / Meijer outfalls. Still to do by Claude: Kuizenga Rhine (items only), Belém, Cimandiri.
+HydroRIVERS / Meijer outfalls. Round 2 (open access, Claude): Red River 4TU year-long counts, Haberstroh 2021 Mekong depth profile, van Calcar &
+van Emmerik 2019 site table, Kuizenga 2023 Rhine bridges, Danube (Liedermann 2018; Romania 2024), Saigon (Schreyers
+2021), Tullahan (Talavera 2024), Klang (van Emmerik 2020), Bago 2025, ISPRA 2024 Italian rivers, Black Sea (Aytan),
+Kataoka & Nihei 2020 Edo, Tramoy 2021 Seine estuary, Strokal 2023 MARINA-Plastics observation table; then
+`data/reference/lit_candidates.csv` (L1 output: every candidate with status extracted / to_extract / rejected).
