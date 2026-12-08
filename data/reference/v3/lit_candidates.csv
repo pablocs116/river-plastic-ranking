@@ -70,3 +70,20 @@ L12,Chilean rivers (N–S gradient),Chile,to_extract,,rates not extracted,Medium
 M1,"8 rivers (MX, JM, PA, EC, KE, VN, TH, ID)",multi,extracted,cleancurrents,,High
 M2,24 locations (Europe + Asia),7 countries,to_extract,,site table not extracted,High (site table)
 M3,42 European rivers,11 countries,extracted,stibora2026,,High
+N1,"Ozama, Umgeni, Chao Phraya",DOM/ZAF/THA,extracted,mani2026,"Mani et al. 2026 Environ. Pollut. 404:128428; camera x median item mass, model-assisted annual flux",search 2026-12-08
+N2,Saigon (Thu Thiem),VNM,extracted,schreyers2024,"Schreyers et al. 2024 HESS 28:589; net tidal transport, visual x weighed item mass",search 2026-12-08
+N3,Saigon + Rhine net transport,VNM/NLD,to_extract,,10.1016/j.marpolbul.2026.120055; open access but publisher blocks scripts: user download,search 2026-12-08
+N4,"Sabaki, Tana",KEN,to_extract,,thesis 10.48693/937 (Osnabrueck repository blocks scripts): user download,search 2026-12-08
+N5,"Jakarta Bay outlets (PPE, 2020)",IDN,to_extract,,Cordova et al. 2021 Chemosphere 10.1016/j.chemosphere.2020.129360: user download,search 2026-12-08
+N6,Pulauan,PHL,to_extract,,10.56899/151.03.33 (Philipp. J. Sci. blocks scripts): user download,search 2026-12-08
+N7,Ganges basin,IND,to_extract,,10.1021/acs.est.1c04781 (download failed): user download,search 2026-12-08
+N8,Lower Mekong monitoring,KHM/LAO/THA/VNM,to_extract,,MRC 2022 report 10.52107/mrc.aqrsb2 (download failed),search 2026-12-08
+N9,yearly river loads method,-,to_extract,,10.1007/s11270-026-09816-3 (download failed); check for field data,search 2026-12-08
+N10,Pulot,PHL,rejected,,"items/h only (2.5 items/h), authors state no mass possible",search 2026-12-08
+N11,Hau (Mekong delta),VNM,rejected,,"one net 12 m from the bank, one day, catch not scaled to width",search 2026-12-08
+N12,Martapura,IDN,rejected,,"design collection loads for boats, not a river flux",search 2026-12-08
+N13,Sungai Pinang (Penang),MYS,rejected,,log-boom daily weights internally inconsistent (organic > total),search 2026-12-08
+N14,"Pasig, Tullahan, Meycauayan mouths",PHL,rejected,,items/h only; Manila rivers in Meijer SI,search 2026-12-08
+N15,"Rhine, Mekong, Odaw (UNEP workflow)",-,rejected,,re-analysis of data already in the database,search 2026-12-08
+N16,Jakarta Bay estuaries,IDN,rejected,,secondary (cites Cordova 2019) + interviews,search 2026-12-08
+N17,Ganga,IND,rejected,,"riverbank transects, not a flux",search 2026-12-08

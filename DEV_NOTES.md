@@ -1100,3 +1100,37 @@ Data fix first: the 36 Stibora 2026 rows had no country; `v3_qc.py` now fills it
 6. **Data that would break the aliasing:** (a) visual counts with mass in the tropics (Red River 4TU and
    Odaw exist but are excluded or unpaired); (b) nets or traps on European rivers (Danube nets, Rhine trap
    are the only ones); (c) more same-river pairs (Kuizenga items + Rhine trap; Saigon visual + nets).
+
+## V3 tropical search round + method-by-region test (2026-12-08, night)
+
+OpenAlex search (~35 queries) for tropical rivers with mass fluxes; 17 new candidates in `lit_candidates.csv`
+(N1-N17). Weighed-mass tropical studies are rare; what exists is mostly surface counts converted to mass.
+- Added **Mani et al. 2026** (The Ocean Cleanup / DHI): Ozama 88 t/yr (Meijer 2180), Umgeni 9.1 (380),
+  Chao Phraya 708 (4027). Bridge cameras (>= 5 cm, ~50 % of width) x median item mass, model-assisted annual flux.
+  Chao Phraya re-snapped to the main-stem outlet (13.6194, 100.5515).
+- Added **Schreyers et al. 2024** Saigon, Thu Thiem: net seaward 350-470 kg/day over six tidal cycles (visual x
+  item masses weighed at the same site). Outlet shared with the Dong Nai (Saigon = 17 % of upland area); kept via
+  override (tidal, 70 km inland).
+- Blocked (user downloads): N3 Saigon + Rhine 2026 (MPB), N4 Sabaki/Tana thesis, N5 Jakarta PPE 2021,
+  N6 Pulauan, N7 Ganges ES&T 2022, N8 MRC report, N9 yearly-loads 2026.
+- Model test now 56 units, 53 rivers, 24 countries. Pooled slope 0.99 [0.84, 1.17].
+
+**Method x region (redteam section 6, slope fixed at 1):** tropical surface counts now exist, so the aliasing is
+partly broken. Median residual (uncensored units):
+| | capture / weighed | surface count (visual, camera) |
+|---|---|---|
+| outside Europe | -0.28 (4) | -1.39 (5: Saigon, Odaw, Ozama, Umgeni, Chao Phraya) |
+| Europe | -1.05 (6) | -1.07 (32) |
+Joint offsets: surface counting -0.72 [-1.33, -0.23]; Europe -0.48 [-1.12, +0.13]; capture methods outside
+Europe +0.03 [-0.44, 0.60]. Reading:
+1. Surface counting sits ~5x below capture methods in the tropics as well, consistent with the Rhine/Danube
+   same-river pairs (-0.55, -0.73). Three independent lines now agree on a method effect of ~0.6-0.7 dex.
+   Mechanism: only visible floating items above a size cut-off are counted, and mass is assigned from mean or
+   (Mani) median item masses; submerged, small and trapped-in-vegetation plastic is missed.
+2. Where tropical rivers are measured with capture methods (Jakarta, Citarum, Cimandiri nets; booms as lower
+   bounds) Meijer's level is about right (offset ~0).
+3. Europe may carry an additional ~-0.5 dex (CI includes 0). Plausible causes: Meijer's European emissions
+   (mismanaged-waste and probability inputs) and retention at weirs/locks; not separable yet. The European
+   non-surface cell is small (Rhine trap, Danube nets, Ems/Weser, two 'unknown' Stibora rows).
+Caveat: with a free slope the method/region terms still alias with log E (slope collapses to 0.24); the slope-1
+reading is preferred because within-group slopes are fully explained by attenuation (section 5).

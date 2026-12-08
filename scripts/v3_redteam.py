@@ -9,6 +9,7 @@ Tests (all on the V3 analysis units of scripts/v3_revalidate.py, Tobit likelihoo
                    mass basis, region, site position (upstream fraction, distance to mouth), seasonal coverage,
                    size cut-off, upland area at fixed E (size-dependent undercount, V2 red-team 7), match snap.
   5. within groups  slopes inside region/method-homogeneous groups vs the attenuation their log-E spread implies
+  6. method x region  surface counting and Europe as joint offsets at slope 1
   4. counterfactual  if the paired visual-vs-net contrast is a general visual undercount, add it back to the
                    visual units and refit: does the method offset vanish, and what happens to the slope?
 Outputs data/reference/v3/redteam_{attenuation,paired,covariates,counterfactual}.csv
@@ -177,6 +178,36 @@ def within_groups():
         print('\n5. WITHIN-GROUP SLOPES vs ATTENUATION\n', out.round(3).to_string(index=False))
 
 
+def method_by_region():
+    """6. surface counting vs region at slope 1 (the attenuation-consistent reading), now that tropical surface
+    counts (Saigon, Odaw, camera rivers) exist: offset = a + c_surface * surface + c_eu * Europe."""
+    q = pd.read_csv(REF / 'observations_qc.csv')
+    d = unit_covariates(q, units(q))
+    surf = d.method_class.isin(['surface_visual', 'camera']).astype(float).values
+    eu = d.europe.astype(float).values
+    x, y = np.log10(d.meijer_t_yr.values), np.log10(d.obs_t_yr.values)
+    s, c = d.sigma_dex.values, d.censored.values
+    X = np.column_stack([np.ones(len(d)), surf, eu])
+    p, _ = tobit(X, y - x, s, c)
+    B = []
+    for _ in range(N_BOOT):
+        i = rng.integers(0, len(d), len(d))
+        if np.linalg.matrix_rank(X[i]) < 3 or (~c[i]).sum() < 4:
+            continue
+        B.append(tobit(X[i], (y - x)[i], s[i], c[i], start=p)[0][:3])
+    B = np.array(B)
+    names = ['offset: capture methods outside Europe', 'surface counting (visual, camera)', 'Europe']
+    out = pd.DataFrame(dict(term=names, estimate=p[:3], ci_lo=np.percentile(B, 2.5, axis=0), ci_hi=np.percentile(B, 97.5, axis=0)))
+    d['resid_slope1'] = y - x
+    cells = d[~d.censored].groupby([d.europe.map({True: 'Europe', False: 'outside Europe'}),
+                                    np.where(surf[~c] == 1, 'surface count', 'capture / other')]).resid_slope1.agg(['size', 'median', 'mean'])
+    out.to_csv(REF / 'redteam_method_by_region.csv', index=False, float_format='%.4g')
+    with pd.option_context('display.width', 200):
+        print('\n6. METHOD x REGION at slope 1 (scatter %.3f)\n' % np.exp(p[-1]), out.round(3).to_string(index=False))
+        print(cells.round(2))
+
+
 if __name__ == '__main__':
     main()
     within_groups()
+    method_by_region()

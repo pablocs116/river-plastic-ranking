@@ -95,6 +95,8 @@ Multi-site observations (one value for several outlets/devices) take sub-site co
       same-river pairs give a visual undercount of -0.64 dex; slopes within homogeneous groups (0.51-0.72) all
       imply ~0.6 dex Meijer noise (regression dilution); pooled V3 slope ~1 comes from joining two offset clusters.
       Open: ~-0.3 dex residual offset; data to break the method/region aliasing (see DEV_NOTES).
+      **Tropical round** (Mani 2026, Schreyers 2024 Saigon): surface counting -0.72 dex [-1.33, -0.23] in
+      the tropics as well; Europe -0.48 [-1.12, 0.13]; tropical capture methods at Meijer level.
 - [ ] Add other global models as competitors (needs their per-river outputs).
 - [ ] Decide what the database supports: recalibrated ranking, or validation/evidence map only.
 
