@@ -2,11 +2,15 @@
 
 > An independent recalibration of the Meijer et al. (2021) global river plastic emission model against 64 location-matched observed fluxes, with updated waste statistics (World Bank What a Waste 3.0).
 >
+> **v3 (Dec 2026)** publishes an open, harmonised database of 166 measured river plastic fluxes
+> ([10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)) and uses it to re-test Meijer 2021.
+>
 > **v2 (branch `v2`, Dec 2026)** fixes the v1 observation matching and supersedes the v1 numbers. See *v2 results* below, `methods.md` and `DEV_NOTES.md`.
 
 [License: MIT](LICENSE)
 [Python 3.10](https://www.python.org/)
 [Raw data DOI: 10.5281/zenodo.20793131](https://doi.org/10.5281/zenodo.20793131)
+[V3 database DOI: 10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)
 [Status: In Progress](#)
 
 ---
@@ -18,6 +22,10 @@ What a Waste 3.0, VIIRS nightlights, ERA5-Land runoff) are archived on Zenodo:
 **[10.5281/zenodo.20793131](https://doi.org/10.5281/zenodo.20793131)** (CC BY 4.0,
 `river-plastic-ranking-raw-data.zip`, ~2.86 GB). Download and unpack into `data/raw/`
 to reproduce the processed feature matrix via `notebooks/02_feature_engineering.ipynb`.
+
+The **V3 flux observation database** is archived separately:
+**[10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)** (CC BY 4.0, v3.0.0). The same
+files live in `data/reference/v3/`; see `data/reference/v3/README.md` for columns, methods and limitations.
 
 ---
 
@@ -34,11 +42,32 @@ This project starts from the Meijer 2021 outfall emissions and calibrates them a
 
 ---
 
-## Current direction (Dec 2026): v3
+## v3: flux observation database and re-validation (Dec 2026)
 
 V2 found that only 25 of Meijer's 64 calibration values are measurements (12 countries, large rivers
-surface-only). The project is now building an **open, harmonised database of measured river plastic
-fluxes** to re-test Meijer 2021 and other global models. See `V3_PLAN.md`.
+surface-only). V3 builds an **open, harmonised database of measured river plastic fluxes** and re-tests
+Meijer 2021 against it (`V3_PLAN.md`, `DEV_NOTES.md`).
+
+**Database (v3.0.0, [10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)):** 166 observations
+from 22 sources (76 rivers, 30 countries, 2015–2025), each traceable to a page or table of its source and
+re-located in the source text by an automated audit. Observations are harmonised to plastic t/yr, matched
+to HydroRIVERS and the Meijer outfalls, seasonally annualised, tiered (A/B/C) and given an uncertainty;
+80 observations in 59 independent units (54 rivers, 24 countries) are usable for model comparison.
+
+**What the re-validation shows so far** (Tobit fit with lower-bound censoring, unit bootstrap):
+
+- **Meijer's per-river values are noisy.** Within groups of comparable data the calibration slope is
+  0.51–0.72, consistent with ~0.6 dex (~factor 4) of scatter in Meijer's estimates. The top of a ranking
+  built from noisy estimates is inflated (regression dilution), which matches the v2 finding.
+- **Measurement method matters as much as the model.** On the same river, surface visual counts are
+  ~4–13× lower than net or trap estimates (Saigon, Danube, Rhine; mean −0.82 dex). Across all units,
+  surface counting sits −0.74 dex [−1.15, −0.34] below Meijer at slope 1; capture methods outside Europe
+  sit at Meijer's level (−0.03 [−0.47, 0.43]).
+- The pooled slope of ~1.0 is not evidence that Meijer is unbiased: it comes from joining groups with
+  different method offsets.
+
+A method-corrected, recalibrated ranking is planned as a later, explicitly provisional product once more
+weighed tropical flux data are available.
 
 ## v2 results (Dec 2026)
 
@@ -113,7 +142,8 @@ river-plastic-ranking/
 │
 ├── data/
 │   ├── raw/                  # Source datasets — not committed; archived on Zenodo (see Data availability)
-│   └── processed/            # Feature matrix, recalibrated emissions, reordering outputs
+│   ├── processed/            # Feature matrix, recalibrated emissions, reordering outputs
+│   └── reference/v3/         # V3 flux observation database (README.md, sources.csv, *.csv)
 │
 ├── notebooks/
 │   ├── 01_baseline_reproduction.ipynb   # Reproduce the Meijer 2021 baseline
@@ -132,6 +162,9 @@ river-plastic-ranking/
 ├── scripts/
 │   ├── plastic_fraction_reorder.py      # Lightweight repro of the top-20 reordering (v1)
 │   ├── match_observations_by_location.py, v2_phase*.py   # v2 pipeline (see Quickstart)
+│   ├── v3_build_observations.py, v3_match_sites.py, v3_qc.py   # v3 database pipeline
+│   ├── v3_audit_extractions.py, v3_release.py                  # v3 source audit, Zenodo package
+│   ├── v3_revalidate*.py, v3_redteam.py                        # v3 re-validation and red-team tests
 │   ├── era5_upstream_runoff.py, build_landfill_pressure.py  # v2 covariate builders
 │   ├── extract_merit.py, merit_*.py     # MERIT Hydro extraction pipeline
 │   └── download_*.py                    # Auxiliary dataset download helpers
@@ -141,7 +174,7 @@ river-plastic-ranking/
 │
 ├── docs/                                # paper_outline.md, literature reviews
 ├── methods.md, data_access.md           # Methods supplement, data download guide
-├── DEV_NOTES.md, V2_PLAN.md             # Development log and v2 plan
+├── DEV_NOTES.md, V2_PLAN.md, V3_PLAN.md # Development log and plans
 ├── environment.yml / requirements.txt   # Reproducible environment (Python 3.10)
 ├── CITATION.cff
 └── LICENSE
@@ -212,6 +245,11 @@ If you use this work, please cite:
   note      = {Preprint. github.com/pablocs116/river-plastic-ranking}
 }
 ```
+
+If you use the flux observation database, cite it and the original studies in `data/reference/v3/sources.csv`:
+
+> Cabriada Sierra, P. (2026). *Harmonised river macroplastic flux observations (V3 database)* (v3.0.0)
+> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24983625
 
 Also cite the original model this work extends:
 
