@@ -1032,3 +1032,32 @@ tiny fluxes). The offset is method-dependent (visual -1.1 dex vs non-visual -0.1
 Gnann 2026 Rhine finding that visual counts can be >100x below trap-based totals. Do not over-read yet:
 tier A has only 14 units, and surface-visual mass conversions carry large systematic uncertainty.
 Next: method-class offsets as nuisance terms, V2 red-teams on V3, and combining with Meijer's 64 S3 rivers.
+
+## V3 L4 second pass: method offsets, campaign influence, V2 + V3 (2026-12-08, night)
+
+`scripts/v3_revalidate2.py` -> `revalidation_{methods,loco,combined}.csv` (Tobit, unit bootstrap 300).
+
+- **Method and river size are confounded.** Median Meijer flux per method class: surface visual 3.8 t/yr (33
+  units, mostly RIMMEL European rivers), collection devices 353 t/yr (9, 8 censored), full-width nets 883 t/yr
+  (5). With one offset per method and a common slope, the slope falls to 0.49 [0.14, 0.78]; this database cannot
+  separate a slope < 1 from method offsets. At slope 1 the offsets are: visual -1.09 [-1.39, -0.84], multi-depth
+  -1.03, full-width nets -0.08 [-0.60, 0.76] (Jakarta, Citarum, Cimandiri: about at Meijer level), collection
+  devices +0.7 (unconstrained: almost all lower bounds).
+- **Leave-one-campaign-out:** slope stable (0.95-1.07). The offset is driven by RIMMEL (28 of 52 units):
+  without it the offset at slope 1 is -0.27 dex (~1.9x below Meijer) instead of -0.70.
+- **V2 S3 vs V3 with the same Tobit machinery** (V2 sigma assumed 0.3 dex):
+  | set | n | slope [95 %] | intercept / offsets |
+  |---|---|---|---|
+  | V2 S3 | 64 | 0.64 [0.46, 0.82] | +0.47 |
+  | V2 S3 without Japan | 25 | 0.72 [0.47, 1.03] | +0.25 |
+  | V3 (no Meijer overlap) | 42 (9 cens.) | 1.03 [0.83, 1.28] | -0.68 |
+  | V2 S3 + V3 | 106 | 0.79 [0.64, 0.94] | V2 +0.19, V3 -0.34 |
+  | V2 S3 without Japan + V3 | 67 | 0.88 [0.73, 1.05] | V2 -0.14, V3 -0.50 |
+  The earlier note "without Japan the slope is 0.977" (V2 red-team, different estimator/subset) is **not**
+  reproduced here: 0.72 with a CI that reaches 1.
+- **Reading so far:** the V2 headline (slope ~0.7, top emitters overestimated) holds on Meijer's own S3 rivers
+  but is not confirmed by the independent V3 data, whose signal is a method-dependent level offset. The pooled
+  slope (0.79-0.88) is between. Large-river observations (nets, booms) sit near Meijer; small European rivers
+  measured visually sit ~10x below it. Points towards "validation / evidence map" rather than a recalibrated
+  ranking (L4 decision, open).
+- Not yet re-run on V3: attenuation, size-cutoff and comparability red-teams.

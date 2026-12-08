@@ -1,0 +1,15 @@
+model,term,estimate,ci_lo,ci_hi,n_units,n_censored,scatter_dex,nll
+"method offsets, common slope",offset[collection_surface],1.5,0.2296,7.947,9,8,0.3931,41.6
+"method offsets, common slope",offset[full_width_net],1.412,0.2674,2.524,5,1,0.3931,41.6
+"method offsets, common slope",offset[multi_depth],-0.3028,-0.9077,0.3967,3,0,0.3931,41.6
+"method offsets, common slope",offset[surface_visual],-0.6414,-0.969,-0.3977,33,0,0.3931,41.6
+"method offsets, common slope",offset[unknown],-0.5275,-1.279,-0.0573,2,0,0.3931,41.6
+"method offsets, common slope",slope,0.4895,0.139,0.7774,52,9,0.3931,41.6
+"method offsets, slope 1",offset[collection_surface],0.7061,-0.2541,4.403,9,8,0.529,50.65
+"method offsets, slope 1",offset[full_width_net],-0.07585,-0.597,0.7588,5,1,0.529,50.65
+"method offsets, slope 1",offset[multi_depth],-1.031,-1.236,-0.8599,3,0,0.529,50.65
+"method offsets, slope 1",offset[surface_visual],-1.088,-1.39,-0.8418,33,0,0.529,50.65
+"method offsets, slope 1",offset[unknown],-1.214,-1.712,-0.9692,2,0,0.529,50.65
+"tier offsets, common slope",offset[A],1.099,0.07729,2.336,14,8,0.4907,48.81
+"tier offsets, common slope",offset[B],-0.6569,-0.9666,-0.3943,38,1,0.4907,48.81
+"tier offsets, common slope",slope,0.5846,0.2076,0.8694,52,9,0.4907,48.81

@@ -88,7 +88,10 @@ Multi-site observations (one value for several outlets/devices) take sub-site co
 - [ ] Re-run the V2 calibration and all red-teams on the new database, by method class and tier.
       **First pass 2026-12-08** (`scripts/v3_revalidate.py`, Tobit with lower bounds censored): 52 units, slope
       1.03 [0.84, 1.26], offset -0.70 dex (obs ~5x below Meijer); surface-visual only: slope 0.57 [0.12, 0.83].
-      Red-teams not yet re-run.
+      **Second pass** (`scripts/v3_revalidate2.py`): method class and river size confounded (visual = small
+      rivers); method offsets at slope 1: visual -1.09, full-width nets -0.08 dex; LOCO slope 0.95-1.07, offset
+      driven by RIMMEL; V2 S3 + V3 pooled slope 0.79 [0.64, 0.94]. Attenuation / size / comparability red-teams
+      still to re-run.
 - [ ] Add other global models as competitors (needs their per-river outputs).
 - [ ] Decide what the database supports: recalibrated ranking, or validation/evidence map only.
 
