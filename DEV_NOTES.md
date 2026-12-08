@@ -536,3 +536,32 @@ every outfall (`hydrorivers_at_outfalls.csv`). MERIT stays useful for elevation 
   so runoff is redundant at n = 64. It stays available as corrected forcing (e.g. for 4.2/5.x),
   not as a calibration term.
 
+## V2 Phase 5.1 — v2 ranking with uncertainty (2026-12-08)
+
+`scripts/v2_phase5_ranking.py` (~20 s) → `data/processed/v2/ranking_v2.csv` (all 31,819
+outfalls: estimate, calibration CI, prediction interval, rank + rank interval, ranks and
+ratios vs Meijer and v1) and `results/v2/phase5_ranking_{summary,countries,top50,log}`.
+
+Model = Phase 2 decision: log10 F = 0.424 + 0.635 log10(E_plastic_only), n = 64, NE-10m
+countries. Cluster-bootstrap slope 95 % [0.42, 0.91]: Meijer overestimates top emitters.
+
+| | Meijer | v1 | v2 |
+|---|---|---|---|
+| global total (kt/yr) | 1,006 | 890 | **401** [250–826] (median) / ~824 (mean) |
+| top-1000 share | 72 % | 51 % | 40 % |
+| outfalls for 80 % | 1,659 | 4,407 | 7,080 |
+
+- **Median vs mean total.** The log-log fit predicts the *median* flux. With 0.52 dex
+  out-of-country scatter, the mean is ×2.05 (log-normal smearing), so a mean-unbiased total
+  is ~824 kt/yr. Most of the gap to Meijer's 1,006 kt is this, not the calibration. Meijer
+  and v1 also report medians. **Do not headline "v2 halves global emissions"**; the robust
+  claim is the *redistribution* (flatter concentration, top rivers down 5–20×).
+- **Countries:** PHL 24 %, IDN 11 %, IND 11 %, MYS 8 %, CHN 7 %. IDN rises 5 → 2 (WaW plastic %
+  plus NE-10m assignment), PNG 28 → 12, PAN 21 → 15.
+- **Individual river ranks are poorly determined.** The point ranking equals the ranking of
+  E_plastic_only (b > 0 is monotone). With iid residuals of 0.52 dex the 95 % rank interval
+  of #1 (Pasig/Manila, 2.7 kt/yr, PI 0.2–47 kt) is 1–733. iid is the pessimistic case
+  (real errors are spatially correlated), but rankings of single rivers should be
+  presented with these intervals, and country/regional aggregates preferred.
+- The fit is on observation units (sums of outfalls) and applied per outfall, as in v1.
+
