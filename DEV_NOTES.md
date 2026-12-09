@@ -1579,3 +1579,27 @@ Files are in `data/raw/v3/manual/zenodo/` (gitignored). Candidates are logged as
   items-only extension, but it is not a cross-section flux.
 
 Totals: 215 observations. The model test is unchanged (85 obs / 63 units).
+
+## V3 DataCite search + Motagua (2026-12-09, working copy)
+
+**DataCite as a way around blocked repositories.** DataCite indexes Zenodo, 4TU, figshare, DANS, Dataverse and
+NERC records, and api.datacite.org is not blocked. 38 queries returned 470 dataset records, about a dozen of them
+new and relevant. File downloads from figshare (403), Harvard Dataverse (no file list) and Zenodo are still
+blocked, so the user downloads; the priority list is in the session log.
+
+**Motagua, Guatemala** → `meijer2020motagua`.
+- Source: figshare 10.6084/m9.figshare.13370954, CC BY 4.0. Data for the preprint "Plastics of the Caribbean"
+  (Meijer, van Emmerik, Loozen & Mazariegos-Ortiz 2020).
+- Method: visual counts over the full width at Morales in 2019 (also Las Vacas and Zacapa). Monthly t/month =
+  mean items/h × hours × 5 g/item × 1.5 (water-column factor).
+- **This is the source of the Meijer 2021 SI S3 Motagua calibration value.** The S3 method had been "report not
+  found" since V2. Sum of the 7 monthly totals (Jan + May–Oct) × 12/7 = 1,073.1 t/yr, which reproduces S3
+  (1,072.97). So that calibration point is a visual count converted with a global mean item mass.
+- The January row is inconsistent: 0 items/h is listed with 5.29 million items/month and 39.7 t.
+- Rows:
+  - Primary: the May–Oct mean, 3.186 t/day. ERA5-annualised (factor 1.25) to 934 t/yr.
+  - Variant: Meijer's annualisation, 1,073 t/yr.
+- Site: approximate Morales bridge coordinates. Matched to the Motagua main stem: 14,803 km², 91 % of the outlet
+  area, 88 km inland.
+- Model comparison: Meijer outfall 232 t/yr, so observed / Meijer ≈ 4. `meijer_overlap = same_campaign`.
+- Totals: 217 observations; model test 86 obs / 64 units.

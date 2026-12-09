@@ -53,6 +53,7 @@ VARIANTS = {
     'haberstroh2021_bassac': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
     'haberstroh2021_tonlesap': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
     'vanthi2024_longbien': 'Hong branch downstream of the Hong-Duong bifurcation; primary = vanthi2024_nhattan (total upstream of the split)',
+    'meijer2020_motagua_meijer_si': 'Meijer 2021 SI annualisation (7 months x 12/7, incl. the inconsistent January); primary = meijer2020_motagua_morales (May-Oct mean, ERA5-annualised)',
     'pessenlehner2024_aschach': 'total plastic incl. microplastic (250-500 um nets); primary = pessenlehner2024_aschach_gt5mm (>5 mm)',
     'pessenlehner2024_hainburg': 'total plastic incl. microplastic (250-500 um nets); primary = pessenlehner2024_hainburg_gt5mm (>5 mm, the macro-comparable size class)',
     'vanthi2024_dongtru': 'Duong distributary branch; primary = vanthi2024_nhattan (total upstream of the split)',
