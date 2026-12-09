@@ -29,7 +29,7 @@ A5,Big & Little Lotus,South Africa,rejected,,"gross waste, no period",Low
 A6,Cape Town rivers (aggregate),South Africa,rejected,,"aggregate, no per-river split",Low (no per-river split)
 A7,3 stormwater outlets,South Africa,rejected,,"round 6: stormwater outlets with extrapolated loads (hybrid), not a river flux measurement",Medium (hybrid)
 A8,Umgeni (Durban rivers),South Africa,rejected,,booms overtopped in floods; no period split,Low
-A9,unnamed river,Tanzania,rejected,,"round 6: NGO report available only as an image viewer (issuu), river not named in metadata; no extractable values",Low
+A9,Feza (Dar es Salaam),Tanzania,extracted,eco2024,"round 7 (user screenshots): floating barrier, Aug 2024, 63 kg plastic of 145 kg waste (2.03 kg/day); lower bound, no coordinates",Low
 S1,Mekong upstream,Cambodia,extracted,mekong2023,excluded from the model test (above the delta),High
 S2,Mekong downstream (Tsubasa Br.),Cambodia,extracted,mekong2023,,High
 S3,Tonlé Sap (Prek Pnov),Cambodia,extracted,mekong2023,,High (not net export)

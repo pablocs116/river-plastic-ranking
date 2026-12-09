@@ -1537,5 +1537,11 @@ Files are in `data/raw/v3/manual/round7/` (gitignored).
   University). It has no numbers, and OpenAlex finds no follow-up paper. Status changed to `data_request` (K-water).
   - The user also downloaded Eo et al. 2019 (Nakdong *microplastic* annual load, 53 t/yr, >20 µm) and Kim & Kim
     2023 (estuary geomorphology). Neither is a macroplastic flux; neither was added.
-- **A9 Tanzania** (issuu River Trap report): waiting for the user's screenshots.
-- Totals: 212 observations, 30 sources, 92 rivers, 33 countries. The model test is unchanged (85 obs / 63 units).
+- **A9 Tanzania** → `eco2024_feza`.
+  - Source: Eco / The Recycler River Trap report, August 2024 (issuu). Read from the user's screenshots, saved in
+    `round7/a9/`.
+  - Feza River, Dar es Salaam: a floating barrier caught 145 kg of waste in August 2024.
+  - Plastic = PET 49 + hard plastics 8 + styrofoam 5 + sachets 1 = 63 kg, i.e. 2.03 kg/day (0.74 t/yr).
+    Fabric and shoes are excluded.
+  - Lower bound (capture device). No coordinates, so not in the model test.
+- Totals: 213 observations, 31 sources, 93 rivers, 34 countries. The model test is unchanged (85 obs / 63 units).

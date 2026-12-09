@@ -57,6 +57,7 @@ MANUAL = {
     'hurley2025_bago_downstream': 'Table 2: 3.34 +/- 3.22 items/min x 60',
     'vanemmerik2026_saigon_nets': 'bounds = 7458 +/- 2255 t/yr (+/- SE, Discussion)',
     'mekong2023_tonlesap_dry': 'Sec. 3: 2.1 x 10^1 - 0.4 x 10^3 kg/day (printed with a different exponent)',
+    'eco2024_feza': 'computed: 63 kg plastic (p. 4 bar chart: 32+17+8+5+1 kg) / 31 days; read from user screenshots (issuu viewer, no text layer)',
     'requiron2022_pulauan': 'computed: 1,636 items over 20 observation hours (Results, Macroplastic Litter Flux)',
     'mrc2022_cantho': 'figure: Fig. 5.3 image (p. 54), "2.16 ton / day" for Can Tho; read by Claude from the embedded image',
     'pessenlehner2024_aschach_gt5mm': 'computed: total plastic 9.4 minus microplastic 4.3 t/yr (both means, Sec. 3.3)',
