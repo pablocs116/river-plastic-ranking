@@ -1348,8 +1348,21 @@ Within RIMMEL (28 rivers), Spearman ρ with the measurement:
   - If the reported items/h are scaled to the full river width, part of the baselines' advantage is built into
     the measurement.
   - Either way, **Meijer has no ranking skill among the RIMMEL rivers** (ρ 0.05–0.19).
-  - **Still open:** whether the reported items/h are scaled to the full width. This needs the Methods of the main
-    paper (paywalled; requested from the user as a manual download).
+  - **Resolved (2026-12-09): the reported items/h are full-width fluxes.**
+    - In Supplementary Data 3, each river's yearly load (FML, items/yr) equals the session mean of Supplementary
+      Data 2 × 8,760 h for all 35 regression rivers (ratio 1.000; Dangaster Binnentief 1.024).
+    - That includes rivers observed on a fraction of their width (Vistula width/track 11.3, Guadiana 6.9,
+      Llobregat 6.5).
+    - The protocol (González-Fernández & Hanke 2017, Front. Mar. Sci. 4:86) records the track width "to allow
+      estimation of litter fluxes in relation to the river section total width". Pogojeva 2023 multiplied the Don
+      count by 220/70 = 3.
+    - The author correction (Nat. Sustain. 2022, 10.1038/s41893-022-01009-0) only concerns misplaced CIs in
+      Supplementary Data 3. The copy used here is the updated HTML version.
+    - So the "as reported" run is the proper full-river flux, and the main result stands. The per-track run shows
+      that river size's lead within RIMMEL rests on the protocol's assumption that litter is spread uniformly
+      across the width. That assumption is not an artefact, but it is untested (van Calcar 2019 found transport
+      concentrated in part of the width).
+    - Meijer has no ranking skill within RIMMEL under either reading.
 - **Pooled, every predictor is closer to a coin flip on per-track counts.** Meijer 0.55, Lebreton 0.62,
   basin area 0.48, discharge 0.55; Meijer − discharge = 0.00 [−0.14, 0.14].
 - **van Calcar with firm links only** (6 rivers: Chao Phraya, Rhone, Tiber, Rhine, Kuantan, Pahang): Meijer ρ 0.83,
