@@ -1,0 +1,29 @@
+campaign_id,period,up,down,river,unit,dist_up_km,dist_down_km,obs_up,obs_down,set,dkm,log_obs_ratio,log_pred_none_light,log_pred_meijer_light,log_pred_none_lightmpw,log_pred_meijer_lightmpw,log_pred_best_light,log_pred_best_lightmpw
+hurley2025_bago,all,hurley2025_bago_upstream,hurley2025_bago_city,Bago,items/h,59.9,53.2,31,252,main,6.7,0.91004,0.34421,0.34726,0.34421,0.34726,0.35223,0.35168
+hurley2025_bago,all,hurley2025_bago_city,hurley2025_bago_downstream,Bago,items/h,53.2,30.7,252,200,main,22.5,-0.10037,0.11056,0.025545,0.11056,0.025545,-0.52546,-0.55688
+kuizenga2023_rhine,all,kuizenga2023_rotterdam,kuizenga2023_spijkenisse,Nieuwe Maas,items/h,19.3,11.4,400,988,delta (excluded),7.9,0.3927,0.0077134,0.013353,0.0069677,0.013364,-0.14836,-0.15305
+kuizenga2023_rhine,all,kuizenga2023_gorinchem,kuizenga2023_spijkenisse,Waal/Merwede,items/h,59.7,11.4,801,988,delta (excluded),48.3,0.091124,2.0637,1.238,2.1075,1.2379,0.85345,0.83422
+kuizenga2023_rhine,all,kuizenga2023_nijmegen,kuizenga2023_gorinchem,Waal,items/h,138.8,59.7,184,801,delta (excluded),79.1,0.63881,0.74207,0.61783,0.74215,0.61791,0.20079,0.18211
+kuizenga2023_rhine,all,kuizenga2023_emmerich,kuizenga2023_rotterdam,Rhine,items/h,171.8,19.3,414,400,delta (excluded),152.5,-0.01494,0.061309,0.42395,0.054939,0.42521,1.3867,1.3578
+kuizenga2023_rhine,all,kuizenga2023_wesel,kuizenga2023_emmerich,Rhine,items/h,215.3,171.8,174,414,main,43.5,0.37645,0.00042567,-0.18083,0.00037679,-0.18084,-0.28423,-0.23843
+kuizenga2023_rhine,all,kuizenga2023_duesseldorf,kuizenga2023_wesel,Rhine,items/h,285,215.3,101,174,main,69.7,0.23623,0.042768,0.059349,0.037636,0.058453,-0.45096,-0.47774
+kuizenga2023_rhine,all,kuizenga2023_koeln,kuizenga2023_duesseldorf,Rhine,items/h,344,285,126,101,main,59,-0.096049,0.021018,-0.0042663,0.018328,-0.0055165,-0.33003,-0.33615
+kuizenga2023_rhine,all,kuizenga2023_bonn,kuizenga2023_koeln,Rhine,items/h,380.2,344,346,126,main,36.2,-0.43871,0.021108,0.11577,0.018291,0.1133,0.42648,0.41516
+kuizenga2023_rhine,all,kuizenga2023_koblenzd,kuizenga2023_mosel,Rhine,items/h,443.5,442.2,140,320,main,1.3,0.35902,9.7209e-05,-0.0043921,8.3732e-05,-0.0044249,-0.0054926,-0.0062961
+kuizenga2023_rhine,all,kuizenga2023_mosel,kuizenga2023_bonn,Moselle,items/h,442.2,380.2,320,346,main,62,0.033926,0.0085449,-0.15611,0.0073704,-0.15769,0.35631,0.3671
+kuizenga2023_rhine,all,kuizenga2023_mainz,kuizenga2023_koblenzd,Rhine,items/h,542.9,443.5,451,140,main,99.4,-0.50805,0.15126,-0.15134,0.13394,-0.14769,-0.62595,-0.61148
+kuizenga2023_rhine,all,kuizenga2023_mannheim,kuizenga2023_mainz,Rhine,items/h,614.1,542.9,210,451,main,71.2,0.33196,0.16857,0.15295,0.13445,0.14675,0.033794,0.017971
+kuizenga2023_rhine,all,kuizenga2023_karlsruhe,kuizenga2023_mannheim,Rhine,items/h,679.6,614.1,176,210,main,65.5,0.076707,0.18318,0.15173,0.13271,0.13567,0.30118,0.32131
+kuizenga2023_rhine,all,kuizenga2023_strasbourg,kuizenga2023_karlsruhe,Rhine,items/h,748.8,679.6,307,176,main,69.2,-0.24163,0.070175,-0.01439,0.044205,-0.052312,-0.28951,-0.28312
+kuizenga2023_rhine,all,kuizenga2023_breisach,kuizenga2023_strasbourg,Rhine,items/h,824.3,748.8,105,307,main,75.5,0.46595,0.16293,0.25485,0.091523,0.074911,0.61756,0.58006
+kuizenga2023_rhine,all,kuizenga2023_basel,kuizenga2023_breisach,Rhine,items/h,884.9,824.3,175,105,main,60.6,-0.22185,0.024966,-0.15841,0.018152,-0.18961,-0.53133,-0.79662
+kuizenga2023_rhine,all,kuizenga2023_koblenzch,kuizenga2023_basel,Rhine,items/h,947.5,884.9,50,175,main,62.6,0.54407,0.065209,-0.062006,0.065285,-0.063815,0.43356,0.48287
+kuizenga2023_rhine,all,kuizenga2023_konstanz,kuizenga2023_koblenzch,Seerhein,items/h,1051.2,947.5,22,50,main,103.7,0.35655,0.68584,0.56879,0.75227,0.66973,0.09517,0.30061
+kuizenga2023_rhine,all,kuizenga2023_hard,kuizenga2023_konstanz,Alpine Rhine,items/h,1099.9,1051.2,11,22,Lake Constance,48.7,0.30103,0.26796,0.18671,0.19846,0.091761,0.06164,-0.16761
+kuizenga2023_rhine,all,kuizenga2023_tamins,kuizenga2023_hard,Rhine (Hinterrhein/Vorderrhein),items/h,1189.2,1099.9,3,11,main,89.3,0.56427,0.77906,0.70281,0.76049,0.68074,0.57972,0.54284
+pessenlehner2024_danube_at,all,pessenlehner2024_aschach_gt5mm,pessenlehner2024_hainburg_gt5mm,Danube,t/yr,2297.6,2010.3,5.1,14.7,main,287.3,0.45975,0.14402,0.31544,0.20231,0.46575,0.72201,0.68757
+procop2024_danube_ro,all,procop2024_gruia,procop2024_isaccea,Danube,t/yr,927.2,143.4,22.5,9.5,main,783.8,-0.37446,0.10405,0.18038,0.18487,0.23432,0.052658,0.095817
+procop2024_danube_ro,all,procop2024_moldovaveche,procop2024_gruia,Danube,t/yr,1136.8,927.2,48.5,22.5,main,209.6,-0.33356,0.0030071,-0.63583,0.0051057,-0.61891,-0.27707,-0.24336
+vanemmerik2023_meuseflood,base,vanemmerik2023_maastricht_base,vanemmerik2023_ravenstein_base,Meuse,items/h,241.4,85.4,230,150,main,156,-0.18564,0.1873,-0.084248,0.22019,0.049138,-0.54741,-0.35549
+vanemmerik2023_meuseflood,flood,vanemmerik2023_maastricht_flood,vanemmerik2023_ravenstein_flood,Meuse,items/h,241.4,85.4,33000,860,main,156,-1.584,0.1873,-0.084248,0.22019,0.049138,-0.54741,-0.35549
+vanemmerik2023_meuseflood,flood,vanemmerik2023_ravenstein_flood,vanemmerik2023_moerdijk_flood,Meuse,items/h,85.4,0,860,1600,main,85.4,0.26962,0.086161,0.043023,0.10366,0.079375,0.12025,0.11571

@@ -55,6 +55,7 @@ MANUAL = {
     'hurley2025_bago_downstream': 'Table 2: 3.34 +/- 3.22 items/min x 60',
     'vanemmerik2026_saigon_nets': 'bounds = 7458 +/- 2255 t/yr (+/- SE, Discussion)',
     'mekong2023_tonlesap_dry': 'Sec. 3: 2.1 x 10^1 - 0.4 x 10^3 kg/day (printed with a different exponent)',
+    'pessenlehner2024_aschach_gt5mm': 'computed: total plastic 9.4 minus microplastic 4.3 t/yr (both means, Sec. 3.3)',
     'pessenlehner2024_hainburg_gt5mm': 'computed: total plastic 24.7 minus microplastic 10.0 t/yr (both means, Sec. 3.3)',
     'procop2024_moldovaveche': 'bounds by subtraction: total 93-101 minus MiPs 46-51 t/yr (Results)',
 }

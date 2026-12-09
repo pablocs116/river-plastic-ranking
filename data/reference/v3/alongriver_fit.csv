@@ -1,0 +1,9 @@
+proxy,subset,n_pairs,k_best_per_km,efold_km_best,efold_km_ci_lo,efold_km_ci_hi,share_boot_k0,share_boot_k_ge_meijer,rms_dex_none,rms_dex_meijer,rms_dex_best,mean_resid_none,mean_resid_meijer
+light,all main pairs,23,0.081249,12.308,6.4509,616.28,0.0075,0.7335,0.5003,0.44647,0.43127,-0.11528,-0.02084
+light,without the Meuse flood pairs,21,0.0056952,175.59,9.8625,978.51,0.018,0.361,0.35089,0.32999,0.32454,-0.050651,0.037769
+light,Rhine profile only (snapshot),15,0.0072397,138.13,6.4509,inf,0.1505,0.4565,0.33065,0.31868,0.31598,-0.036419,0.037768
+light,without the Rhine profile,8,0.078305,12.771,4.0646,493.61,0,0.8335,0.71736,0.61861,0.49643,-0.26315,-0.13073
+light x MPW rate,all main pairs,23,0.085875,11.645,5.7746,561.95,0.008,0.6895,0.5106,0.47574,0.45701,-0.11765,-0.035096
+light x MPW rate,without the Meuse flood pairs,21,0.0045637,219.12,9.3313,1053,0.022,0.332,0.35947,0.34531,0.335,-0.050845,0.03025
+light x MPW rate,Rhine profile only (snapshot),15,0.0060195,166.13,7.0746,inf,0.206,0.4325,0.3357,0.333,0.3289,-0.025084,0.050887
+light x MPW rate,without the Rhine profile,8,0.082763,12.083,3.4425,402.91,0,0.849,0.73364,0.66541,0.54329,-0.29122,-0.19631

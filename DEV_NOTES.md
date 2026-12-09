@@ -1370,3 +1370,60 @@ Within RIMMEL (28 rivers), Spearman ρ with the measurement:
 - **Clean Currents (lower bounds):** results without capture devices are unchanged (Meijer 0.59 vs 0.59).
 - **Few campaigns:** unchanged. Only more multi-river campaigns fix this (data requests R1–R6; the 15 extra
   RIMMEL rivers with station coordinates in Supplementary Data 1 could be matched as well).
+
+## V3 alternative test 2: along-river retention (2026-12-09, working copy)
+
+Question: does measured plastic change downstream the way Meijer et al. (2021) assume? Their Eq. 5 gives
+P(O) = p_bar ^ D_River. With the best-calibrated parameters (SI Table S15), p_bar is ~0.99 per km for any river
+below ~20,000 m3/s, so plastic decays with an e-folding length of **~100 km**. Lebreton 2017 has no retention.
+
+**Method** (`scripts/v3_along_river.py`, figure `v3_along_river_figure.py` → `results/figures/v3/fig8_along_river.png`)
+- Pairs: consecutive sites on the same HydroRIVERS flow path, from the same campaign, method and period.
+  There are 23 main pairs:
+  - Rhine, Kuizenga 2023 (15; one-week snapshot, items/h);
+  - Danube, Procop 2024 (2; t/yr);
+  - Danube, Pessenlehner 2024 Aschach → Hainburg (1; >5 mm, t/yr);
+  - Meuse, van Emmerik 2023 (1 normal-flow pair, 2 July-2021 flood pairs);
+  - Bago, Hurley 2025 (2).
+- Expected flux at a site: F(s) = Σ over upstream reaches of S_r·exp(−k·distance to s).
+  - Source proxy: VIIRS 2021 light × reach catchment area.
+  - Sensitivity proxy: light × area × the country's mismanaged-waste rate (RIMMEL S. Data 4).
+  - Units cancel in the down/up ratio, so item counts can be used.
+- Fit: k is fitted by least squares on the log10 ratios. Confidence intervals come from a bootstrap over pairs (2,000 resamples).
+- Excluded:
+  - Rhine delta pairs (HydroRIVERS routes the whole Rhine down one distributary).
+  - Hard → Konstanz (Lake Constance), reported separately.
+  - Odaw: all 4 sites fall on one reach.
+  - Red River: sites not matched.
+- New data: the Aschach site from Pessenlehner 2024 (Sec. 2.1/3.3) was added to `extractions.csv`.
+  - Total 9.4 [6.3–14.3] t/yr, kept as a variant row.
+  - The >5 mm value, 5.1 t/yr (computed), is the `upstream_site` row.
+  - The model test is unchanged: 85 obs / 63 units.
+
+**Results** (light proxy; the light × MPW proxy gives the same picture)
+
+| subset | pairs | best e-fold (km) | 95% CI | RMS none / Meijer / best (dex) |
+|---|---|---|---|---|
+| all main pairs | 23 | 12 | 6 – 616 | 0.50 / 0.45 / 0.43 |
+| without the Meuse flood | 21 | 176 | 10 – 979 | 0.35 / 0.33 / 0.33 |
+| Rhine only | 15 | 138 | 6 – ∞ (15% of bootstraps at k = 0) | 0.33 / 0.32 / 0.32 |
+| without the Rhine | 8 | 13 | 4 – 494 | 0.72 / 0.62 / 0.50 |
+
+**Reading**
+- Meijer's ~100 km retention is compatible with the data. So is no retention: outside the flood, the two differ by
+  0.02 dex in RMS, while neighbouring sites scatter by ~0.3 dex. This test **cannot tell them apart** with the
+  current data. It is not evidence for or against the model's river-transport term.
+- The short best fit on all pairs (12 km) comes entirely from the July 2021 Meuse flood: Maastricht → Ravenstein
+  falls by −1.58 dex (33,000 → 860 items/h). This fits floodplain deposition during an extreme event, which is
+  van Emmerik 2023's own interpretation, and is not a steady-state retention rate.
+- Single rivers:
+  - Danube, Romania: both pairs decline more than no retention predicts.
+    - Moldova Veche → Gruia: −0.33 dex, vs Meijer −0.64 (Iron Gates reservoir).
+    - Gruia → Isaccea: −0.37 dex, vs Meijer +0.18.
+  - Danube, Austria: +0.46 dex, vs Meijer +0.32.
+  - Bago: the city site jumps +0.91 dex, vs +0.35 expected, so the urban source is stronger than night light implies.
+- Caveats:
+  - The source proxy is not Meijer's MPW × P(M) × P(R). This is a test of the retention term only.
+  - The Rhine and Meuse values are snapshots.
+  - Retention and source placement trade off against each other.
+  - More multi-site campaigns with time series (Saigon, Red River with coordinates, Seine) would tighten the CI.

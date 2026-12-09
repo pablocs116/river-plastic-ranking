@@ -1,0 +1,35 @@
+obs_id,campaign_id,river,site_name,site_lat,site_lon,site_HYRIV_ID,site_dist_to_mouth_km,obs,unit,period,method_class,F_none,F_meijer,F_best
+kuizenga2023_rotterdam,kuizenga2023_rhine,Nieuwe Maas,Rotterdam bridge (25 km from mouth),51.9091,4.48656,2.03254e+07,19.3,400,items/h,all,surface_visual,434693,45395.2,7680.64
+kuizenga2023_spijkenisse,kuizenga2023_rhine,Oude Maas,Spijkenisse bridge (25 km from mouth),51.8713,4.33123,2.03253e+07,11.4,988,items/h,all,surface_visual,442482,46812.6,5458.1
+kuizenga2023_gorinchem,kuizenga2023_rhine,Waal/Merwede,Gorinchem bridge (90 km from mouth),51.8275,4.9423,2.03275e+07,59.7,801,items/h,all,surface_visual,3821.35,2706.08,764.886
+kuizenga2023_nijmegen,kuizenga2023_rhine,Waal,Nijmegen bridge (160 km from mouth),51.8526,5.85689,2.03261e+07,138.8,184,items/h,all,surface_visual,692.072,652.392,481.735
+kuizenga2023_emmerich,kuizenga2023_rhine,Rhine,Emmerich bridge (191 km from mouth),51.8292,6.22641,2.03292e+07,171.8,414,items/h,all,surface_visual,377462,17102.6,315.244
+kuizenga2023_wesel,kuizenga2023_rhine,Rhine,Wesel bridge (228 km from mouth),51.6456,6.60486,2.03316e+07,215.3,174,items/h,all,surface_visual,377092,25935.1,606.569
+kuizenga2023_duesseldorf,kuizenga2023_rhine,Rhine,Duesseldorf bridge (291 km from mouth),51.2213,6.76341,2.03421e+07,285,101,items/h,all,surface_visual,341727,22622.4,1713.33
+kuizenga2023_koeln,kuizenga2023_rhine,Rhine,Koeln bridge (347 km from mouth),50.9309,6.96794,2.03503e+07,344,126,items/h,all,surface_visual,325583,22845.7,3663.25
+kuizenga2023_bonn,kuizenga2023_rhine,Rhine,Bonn bridge (382 km from mouth),50.7178,7.1436,2.03562e+07,380.2,346,items/h,all,surface_visual,310137,17499.7,1372.1
+kuizenga2023_koblenzd,kuizenga2023_rhine,Rhine,KoblenzD bridge (441 km from mouth),50.3531,7.60458,2.03643e+07,443.5,140,items/h,all,surface_visual,304026,25323.7,611.738
+kuizenga2023_mosel,kuizenga2023_rhine,Moselle,Mosel bridge (441 km from mouth),50.3591,7.56306,2.03639e+07,442.2,320,items/h,all,surface_visual,304094,25068.9,604.05
+kuizenga2023_mainz,kuizenga2023_rhine,Rhine,Mainz bridge (535 km from mouth),49.9744,8.32149,2.03737e+07,542.9,451,items/h,all,surface_visual,214610,35881.5,2585.31
+kuizenga2023_mannheim,kuizenga2023_rhine,Rhine,Mannheim bridge (605 km from mouth),49.4895,8.44545,2.03853e+07,614.1,210,items/h,all,surface_visual,145574,25230.2,2391.76
+kuizenga2023_karlsruhe,kuizenga2023_rhine,Rhine,Karlsruhe bridge (670 km from mouth),49.037,8.30319,2.03974e+07,679.6,176,items/h,all,surface_visual,95479.1,17790.8,1195.48
+kuizenga2023_strasbourg,kuizenga2023_rhine,Rhine,Strasbourg bridge (735 km from mouth),48.5743,7.80157,2.04087e+07,748.8,307,items/h,all,surface_visual,81233.1,18390.1,2328.38
+kuizenga2023_breisach,kuizenga2023_rhine,Rhine,Breisach bridge (808 km from mouth),48.0226,7.58179,2.04248e+07,824.3,105,items/h,all,surface_visual,55822.3,10226.8,561.685
+kuizenga2023_basel,kuizenga2023_rhine,Rhine,Basel bridge (868 km from mouth),47.5601,7.5897,2.04384e+07,884.9,175,items/h,all,surface_visual,52703.8,14728.1,1909.08
+kuizenga2023_koblenzch,kuizenga2023_rhine,Rhine,KoblenzCH bridge (933 km from mouth),47.6086,8.23319,2.04378e+07,947.5,50,items/h,all,surface_visual,45355.9,16988.4,703.502
+kuizenga2023_konstanz,kuizenga2023_rhine,Seerhein,Konstanz bridge (1035 km from mouth),47.6662,9.17885,2.04359e+07,1051.2,22,items/h,all,surface_visual,9349.66,4585.22,565.06
+kuizenga2023_hard,kuizenga2023_rhine,Alpine Rhine,Hard bridge (1078 km from mouth),47.4778,9.66973,2.04406e+07,1099.9,11,items/h,all,surface_visual,5044.66,2983.01,490.293
+kuizenga2023_tamins,kuizenga2023_rhine,Rhine (Hinterrhein/Vorderrhein),Tamins bridge (1135 km from mouth),46.8238,9.40972,2.04589e+07,1189.2,3,items/h,all,surface_visual,839.016,591.345,129.044
+procop2024_isaccea,procop2024_danube_ro,Danube,Isaccea (21 km above the Danube Delta),45.27,28.46,2.04977e+07,143.4,9.5,t/yr,all,multi_depth,879612,6539.28,153.249
+procop2024_gruia,procop2024_danube_ro,Danube,Gruia,44.27,22.71,2.05199e+07,927.2,22.5,t/yr,all,multi_depth,692210,4316.67,135.75
+procop2024_moldovaveche,procop2024_danube_ro,Danube,Moldova Veche (entry to Romania),44.72,21.63,2.05106e+07,1136.8,48.5,t/yr,all,multi_depth,687434,18663,256.926
+hurley2025_bago_upstream,hurley2025_bago,Bago,Site 1 Shwe Hlay Bridge (upstream of Bago City) (144.6 km upstream),17.383,96.4817,4.12598e+07,59.9,31,items/h,all,surface_visual,311.111,280.771,166.224
+hurley2025_bago_city,hurley2025_bago,Bago,Site 2 Bago City Market / Bago Bridge (133.8 km upstream),17.3357,96.4787,4.12613e+07,53.2,252,items/h,all,surface_visual,687.268,624.62,374.041
+hurley2025_bago_downstream,hurley2025_bago,Bago,Site 3 Kyauk Tan Suspension Bridge (106.3 km upstream),17.1593,96.4847,4.12658e+07,30.7,200,items/h,all,surface_visual,886.506,662.463,111.547
+pessenlehner2024_hainburg_gt5mm,pessenlehner2024_danube_at,Danube,"Hainburg, Danube km 1886.24 (road bridge)",48.1465,16.9082,2.04219e+07,2010.3,14.7,t/yr,all,multi_depth,130165,12911.2,548.157
+vanemmerik2023_maastricht_flood,vanemmerik2023_meuseflood,Meuse,"Maastricht, 291 km from mouth",50.8462,5.6973,2.03518e+07,241.4,33000,items/h,flood,surface_visual,49035.1,15054.4,1565.49
+vanemmerik2023_maastricht_base,vanemmerik2023_meuseflood,Meuse,"Maastricht, 291 km from mouth",50.8462,5.6973,2.03518e+07,241.4,230,items/h,base,surface_visual,49035.1,15054.4,1565.49
+vanemmerik2023_ravenstein_flood,vanemmerik2023_meuseflood,Meuse,"Ravenstein, 131 km from mouth",51.769,5.7358,2.03285e+07,85.4,860,items/h,flood,surface_visual,75475.6,12399.8,443.851
+vanemmerik2023_ravenstein_base,vanemmerik2023_meuseflood,Meuse,"Ravenstein, 131 km from mouth",51.769,5.7358,2.03285e+07,85.4,150,items/h,base,surface_visual,75475.6,12399.8,443.851
+vanemmerik2023_moerdijk_flood,vanemmerik2023_meuseflood,Meuse,"Moerdijk, 49 km from mouth",51.7184,4.6361,2.03299e+07,0,1600,items/h,flood,surface_visual,92038,13691.1,585.445
+pessenlehner2024_aschach_gt5mm,pessenlehner2024_danube_at,Danube,"Aschach, Danube km 2159.96 (road bridge; impounded reach)",48.3626,14.0258,2.04166e+07,2297.6,5.1,t/yr,all,multi_depth,93427.7,6244.91,103.967
