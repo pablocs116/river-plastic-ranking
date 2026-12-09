@@ -3,6 +3,7 @@
 Per analysis unit (the model-test set from v3_other_models.unit_table): Meijer 2021 and Lebreton 2017 as published
 (raw), and after a leave-one-out log-log recalibration (OLS on the other units; censoring ignored). Baselines:
 a constant (leave-one-out geometric mean of the measurements) and a leave-one-out log-log fit on upstream area.
+All fitted predictors are also run leave-one-source-out (all units of the held-out source dropped from the fit).
 Censored units (collection systems = lower bounds) are reported in all units and also excluded ('uncensored').
 Share CIs: bootstrap over units (2,000).
 Output: data/reference/v3/accuracy_metrics.csv
@@ -22,11 +23,12 @@ REF = ROOT / 'data/reference/v3'
 FACTORS = (2, 3, 10)
 
 
-def loo_fit(x, y):
-    """leave-one-out predictions of y from x (OLS on log10); x None = constant"""
+def loo_fit(x, y, groups=None):
+    """leave-one-out (or leave-one-group-out) predictions of y from x (OLS on log10); x None = constant"""
     out = np.empty(len(y))
+    groups = np.arange(len(y)) if groups is None else np.asarray(groups)
     for i in range(len(y)):
-        m = np.arange(len(y)) != i
+        m = groups != groups[i]
         if x is None:
             out[i] = y[m].mean()
         else:
@@ -59,6 +61,13 @@ def main():
         'upstream area fit (LOO)': loo_fit(np.log10(d.upland_km2.values), y),
         'constant: geometric mean (LOO)': loo_fit(None, y),
     }
+    g = d.source_key.values  # leave-one-campaign(source)-out: the held-out campaign's level is not learned
+    preds.update({
+        'Meijer 2021 (recalibrated, leave-source-out)': loo_fit(np.log10(d.meijer_t_yr.values), y, g),
+        'Lebreton 2017 (recalibrated, leave-source-out)': loo_fit(np.log10(d.lebreton_t_yr.values), y, g),
+        'upstream area fit (leave-source-out)': loo_fit(np.log10(d.upland_km2.values), y, g),
+        'constant (leave-source-out)': loo_fit(None, y, g),
+    })
     subsets = {'all units': np.ones(len(d), bool), 'uncensored': ~d.censored.values.astype(bool),
                'Europe': d.europe.values.astype(bool), 'outside Europe': ~d.europe.values.astype(bool)}
     rows = []

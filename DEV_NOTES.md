@@ -1464,3 +1464,22 @@ below ~20,000 m3/s, so plastic decays with an e-folding length of **~100 km**. L
   - In Europe (42 units): area and constant reach 0.55 within 10×, against 0.81 for recalibrated Meijer.
 - **Use in the paper:** this gives a plain-language framing for ESSD and readers, for example "within 10× for X%".
   It complements the slope result.
+
+**Follow-up: leave-one-source-out.** The leave-one-river-out version lets the recalibration learn each campaign's
+level from its sister units. That matters here: RIMMEL/Stibora supplies 36 of the 62 units. Holding out all units of
+a source at once (all 62 units; within 10×; mean error in dex):
+
+| | within 10× | mean err |
+|---|---|---|
+| Meijer, recalibrated | 0.44 [0.32, 0.56] | +0.68 |
+| Lebreton, recalibrated | 0.31 | +0.79 |
+| upstream area | 0.19 | +0.73 |
+| constant | 0.18 | +0.70 |
+
+**Reading**
+- The headline 0.81 falls to 0.44, below raw Meijer (0.55). The recalibration does not transfer to a campaign it
+  has not seen. Most of the gain came from learning each campaign's (method's) level, not the model's.
+- Meijer still beats both baselines by a wide margin, so its ranking signal is genuine.
+- Outside Europe the result survives (0.75 within 10×). There, no single source dominates.
+- To make a recalibration usable for new rivers, the method offset has to be modelled explicitly. This is the case
+  for the hierarchical model (method offsets + campaign random effects).
