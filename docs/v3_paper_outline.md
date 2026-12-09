@@ -25,6 +25,12 @@ Replaces the aspirational `docs/paper_outline.md` (ML framing, v1) for the V3 pa
 3. **Global models spread rivers further apart than observations do.** Within comparable data, calibration slopes
    are 0.5–0.7 for Meijer et al. (2021) and 0.36–0.56 for Lebreton et al. (2017): the top of current river
    rankings is overstated. Read as noise, ~0.6 dex (×4) per river for Meijer and ~1.2–1.3 dex for Lebreton.
+   *The slope describes these data; it does not transfer to unseen campaigns (§4.6). Present it as a diagnosis,
+   not as a correction to apply.*
+4. **What transfers is a level correction with a method term** (working copy, §4.6). Meijer ÷2.6 for weighed
+   catches and ÷11 for counts converted to mass, slope kept at 1. Validated leave-one-source-out: 76% of units
+   within 10× and 47% within 3×, against 55% and 24% as published. The free-slope recalibration drops to 44%
+   within 10×. Meijer beats basin-area and constant baselines throughout (≤26%).
 
 ## Abstract (draft skeleton, ~250 words)
 
@@ -88,11 +94,39 @@ availability (Zenodo 10.5281/zenodo.24983625, CC BY 4.0; code on GitHub).
 4.5 **Second model** — Lebreton 2017 on 58 units: slopes 0.56 (all), 0.36 (Europe), 0.49 (surface counting);
     model–model r = 0.71, SD of log ratio 1.39 dex. **Figure 6** (`fig6_lebreton_vs_meijer.png`).
 
+*Sections 4.6–4.8 are working-copy analyses (DEV_NOTES "alternative tests 1–3"); regenerate at v3.1.0.*
+
+4.6 **Accuracy and transferability** (`v3_accuracy.py`, `accuracy_metrics.csv`).
+    - Measure: the share of units within 2×/3×/10×.
+    - Leave-one-river-out flatters the recalibration (81% within 10×), because it learns each campaign's level.
+    - Leave-one-source-out results:
+      - free slope: 44%;
+      - free slope + method offset: 50%;
+      - slope 1 + level: 74%;
+      - slope 1 + level + method offset: 76% [66, 85], with mean error −0.08 dex.
+    - The free slope is unstable across folds (0.62 with all sources, 0.49 without Stibora).
+    - Lebreton, area and constant, each with a method offset: 23–26%.
+4.7 **Rank tests within campaigns** (`v3_rank_tests.py`, fig7).
+    - Pooled concordance: Meijer 0.59, basin area 0.64, discharge 0.67.
+    - Without RIMMEL: Meijer 0.74, better than area by +0.34 [0.09, 0.60].
+    - Skill comes from contrasts between regions; within RIMMEL ρ ≈ 0.1.
+4.8 **Along-river retention** (`v3_along_river.py`, fig8).
+    - 23 consecutive same-campaign site pairs.
+    - Meijer's ~100 km e-fold (1%/km) and no retention fit equally well: RMS 0.33 vs 0.35 dex without the Meuse
+      flood; best fit 176 km [10, 979].
+    - The data cannot test the river-transport term. The 2021 Meuse flood shows strong deposition (−1.6 dex
+      over 156 km).
+
 ## 5. Discussion
 
 - Two readings of slope < 1 and what each assumes: model-free (between-river contrasts overstated) vs
   measurement-error (per-river noise sigma_u; assumes errors independent of the true flux).
-- Consequence for rankings: winner's curse at the top; shrinkage toward the mean is the correct correction.
+- Consequence for rankings: winner's curse at the top. Shrinkage toward the mean is the right *interpretation*
+  of a single ranking. As a recalibration for new rivers, though, the fitted slope does not transfer
+  (leave-one-source-out). The usable correction is a level plus method offset at slope 1 (§4.6).
+- The level offset mixes model overestimation with what the methods miss (surface only, >5 mm, item→mass).
+  The ÷4 gap between counted and weighed data says that much of it is measurement, so "Meijer is X× too high"
+  is relative to what each method measures.
 - Why surface counts read low (only floating, surface layer, visible size; same-river evidence) and what that
   means for Europe's RIMMEL-based picture.
 - Recommendations: report method, depth/width covered, size cut-off and mass estimator; validate with method
@@ -105,6 +139,8 @@ availability (Zenodo 10.5281/zenodo.24983625, CC BY 4.0; code on GitHub).
 - Noise estimate rests on groups being otherwise comparable; intervals are wide (surface counting 0.17–0.93).
 - Converted masses (counts x item mass) for most tropical visual data.
 - Two models only (Mai et al. 2020 per-basin data not public).
+- 14 sources, one of which (Stibora/RIMMEL) supplies 35 of 62 units. The counted-data offset rests on 5 units
+  outside RIMMEL. Per-source residuals stay large (van der Wal 2015 −1.2 dex, Clean Currents +0.8).
 
 ## 7. Data and code availability
 
@@ -117,6 +153,9 @@ inputs: HydroRIVERS, ERA5-Land, Meijer et al. 2021 (figshare 14515590), Lebreton
 - [ ] Replies to data requests (R1–R5 sent 2026-12-08; R6 4ocean not sent) -> v3.1.0, rerun notebook 12.
 - [x] The 13 remaining to_extract candidates: resolved in round 6 (42 rows, 6 sources incl. van Calcar 2019 from its supplement). See DEV_NOTES.
 - [ ] **Restate key message 3 at v3.1.0:** with round 6 the Europe within-group slope is 0.73 [0.43, 1.10] (was 0.59), while the method offset grew to −1.0 dex. The message shifts towards method (key message 2); surface-counting and Lebreton slopes still support it.
+- [ ] At v3.1.0: rerun `v3_accuracy.py` (leave-one-source-out), `v3_rank_tests.py` and `v3_along_river.py`. Then
+  decide whether 4.6 becomes the main validation result. If so, consider a hierarchical model (source random
+  effects + method offsets + censoring) to give the level correction a predictive interval for new rivers.
 - [ ] Supplement: per-observation table, matching decisions, screening log, audit table.
 - [ ] Author contributions, funding, competing interests; check journal template and figure specs.
 - [ ] Optional: contact Meijer / Lebreton before submission (L5 email on hold).
