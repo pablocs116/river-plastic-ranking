@@ -81,3 +81,13 @@ site coordinates, observed width)? They would be cited to ISPRA and published as
 Kind regards,
 Pablo Cabriada Sierra
 Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+
+## R7 — K-water (Nakdong River), added 2026-12-09
+
+Source: Shin & Park (2020), conference abstract OD6, Korean Society of Environmental Science annual meeting
+(koreascience CFKO202033853726592). The abstract has no numbers, and no follow-up paper was found (OpenAlex).
+The full email text and the sending instructions are in `docs/v3_email_brief_R7_kwater.md`. Ask for:
+- the daily, monthly and annual macroplastic emission (>5 cm, items and mass);
+- the sites and dates;
+- the per-typhoon observations and the extrapolation method;
+- the mass per item and the plastic share.
