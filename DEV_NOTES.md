@@ -1524,7 +1524,11 @@ Files are in `data/raw/v3/manual/round7/` (gitignored).
   - Visual counts at Pulauan Bridge (~300 m from the mouth, 60 m wide), 2 × 1 h per day, 2–11 Jul 2021.
   - 1,636 items in 20 h = 81.8 items/h (computed; morning 128, afternoon 36).
   - Tidal: both flow directions counted.
-  - Items only. The coordinates are the river's approximate ones as printed, so the site is unmatched.
+  - Items only.
+  - Site: Pulauan Bridge at 8.634792, 123.413846, as identified by the user.
+  - Matched to the outlet reach: snap 1.2 km, upland area 408 km² vs the paper's 390 km² area. Meijer gives
+    219 t/yr there.
+  - It stays out of the model test because the values are items only.
 - **N8 MRC 2022** (Lower Mekong riverine plastic report, doi 10.52107/mrc.aqrsb2) → `mrc2022_cantho`.
   - Value: Can Tho (Hau/Bassac) 2.16 t/day of plastic, read from the Fig. 5.3 image (tier C, `figure_read`).
   - Method: a net 8 m wide, 1 dry-season week (Mar–Apr 2020), scaled by an "estimated river width and depth"
