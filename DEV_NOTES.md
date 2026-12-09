@@ -1324,7 +1324,36 @@ the measurement does?
 - **Caveats:**
   - Few campaigns (5), and the small ones have 3–5 outfalls.
   - Clean Currents devices are lower bounds; ranking them mostly reflects device size.
-  - **Open check:** does Stibora's count→mass harmonisation of RIMMEL scale with river width or discharge? If it
-    does, the discharge baseline wins RIMMEL partly by construction. The SI does not say; read the main text of
-    Stibora 2026.
+  - Stibora's count→mass harmonisation: **resolved, not an issue** (see the caveat follow-up below).
 - The van Calcar link is approximate: S3 site coordinates, Ciliwung = BKB-Angke canal.
+
+### Caveat follow-up (2026-12-09)
+
+Raw RIMMEL session data: González-Fernández et al. 2021 (Nat. Sustain., 10.1038/s41893-021-00722-6),
+Supplementary Data 2. That is 710 sessions with items/h, river width and observed-track width, in
+`data/raw/v3/manual/rimmel2021/`. The Stibora 2026 harmonisation is described in a separate Zenodo preprint
+(10.5281/zenodo.21890157, which blocks scripts); it is not needed for the results below.
+
+Within RIMMEL (28 rivers), Spearman ρ with the measurement:
+
+| RIMMEL measurement | Meijer | Lebreton | basin area | discharge |
+|---|---|---|---|---|
+| Stibora mass (main run) | 0.19 | 0.37 | 0.48 | 0.61 |
+| raw items/h as reported | 0.17 | 0.40 | 0.49 | 0.60 |
+| raw items/h x track width / river width | 0.05 | 0.31 | −0.02 | 0.21 |
+
+- **The Stibora conversion is not the cause.** Ranks on the raw counts are the same as on Stibora's masses.
+- **The size baselines' lead within RIMMEL comes from width scaling.** Once the track-to-river-width scaling is
+  removed, river size loses its edge.
+  - If the reported items/h are scaled to the full river width, part of the baselines' advantage is built into
+    the measurement.
+  - Either way, **Meijer has no ranking skill among the RIMMEL rivers** (ρ 0.05–0.19).
+  - **Still open:** whether the reported items/h are scaled to the full width. This needs the Methods of the main
+    paper (paywalled; requested from the user as a manual download).
+- **Pooled, every predictor is closer to a coin flip on per-track counts.** Meijer 0.55, Lebreton 0.62,
+  basin area 0.48, discharge 0.55; Meijer − discharge = 0.00 [−0.14, 0.14].
+- **van Calcar with firm links only** (6 rivers: Chao Phraya, Rhone, Tiber, Rhine, Kuantan, Pahang): Meijer ρ 0.83,
+  Lebreton 1.00, basin area 0.37, discharge 0.03. The between-region skill holds.
+- **Clean Currents (lower bounds):** results without capture devices are unchanged (Meijer 0.59 vs 0.59).
+- **Few campaigns:** unchanged. Only more multi-river campaigns fix this (data requests R1–R6; the 15 extra
+  RIMMEL rivers with station coordinates in Supplementary Data 1 could be matched as well).

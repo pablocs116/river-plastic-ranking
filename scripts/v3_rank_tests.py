@@ -19,6 +19,12 @@ Sets:
 - + van Calcar 2019 (items/h, 24 sites without coordinates): linked at river level to the V2 outfall matches of the
   same rivers (Meijer S3 site list), the site nearest the mouth per river
 - sensitivity: without capture devices (lower bounds), without RIMMEL, all sites regardless of basin share
+- RIMMEL from its raw session counts (Gonzalez-Fernandez et al. 2021, Supplementary Data 2: items/h per session),
+  instead of the Stibora 2026 count->mass harmonisation: (a) items/h as reported, (b) items/h x (observed track width /
+  river width), i.e. with any width scaling removed. If the RIMMEL result holds in (b), it is not an artefact of
+  the harmonisation scaling with river size.
+- van Calcar firm links only: rivers whose site is within 50 km of the mouth and not a canal (drops Ciliwung,
+  Pesanggrahan, Seine at Rouen, Saigon in HCMC)
 
 Outputs: data/reference/v3/ranktest_pooled.csv, ranktest_by_campaign.csv, ranktest_units.csv
 Run: .river-env/bin/python scripts/v3_rank_tests.py
@@ -81,6 +87,30 @@ def vancalcar_rows(q):
     return pd.DataFrame(dict(campaign_id='vancalcar2019', outfall_idx=vc.outfall_idx, river=vc.river, country=vc.country,
                              method_class=vc.method_class, quantity='items', ly=np.log10(pd.to_numeric(vc.value)),
                              n_obs=1, lower_bound=False))
+
+
+RIMMEL_X = ROOT / 'data/raw/v3/manual/rimmel2021/MOESM3_ESM.xlsx'
+VC_UNSURE = {'Ciliwung', 'Pesanggrahan', 'Seine', 'Saigon'}
+
+
+def norm(name):
+    import unicodedata
+    n = unicodedata.normalize('NFKD', str(name)).encode('ascii', 'ignore').decode().lower()
+    n = n.split(' (')[0].replace('drini a', 'drini').replace('drini b', 'drini').replace('valadares', 'valaderes')
+    return n.strip()
+
+
+def rimmel_raw_rows(q, per_track):
+    s = pd.read_excel(RIMMEL_X, sheet_name='S. Data 2_MonitoringSessions')
+    s['flux'] = s['Litter flux (Items h-1)'] * ((s['Observation Track Width'] / s['River Width']) if per_track else 1.0)
+    s['key'] = s['River name'].map(norm)
+    f = s.groupby('key').flux.mean()
+    r = q[(q.campaign_id == 'rimmel2016_17') & (q.variant_role == 'primary')].copy()
+    r['key'] = r.river.map(norm)
+    r = r[r.key.isin(f.index) & (f.reindex(r.key).values > 0)]
+    return pd.DataFrame(dict(campaign_id='rimmel2016_17', outfall_idx=r.outfall_idx, river=r.river, country=r.country,
+                             method_class=r.method_class, quantity='items', ly=np.log10(f.loc[r.key].values), n_obs=1,
+                             lower_bound=False))
 
 
 def pairs(d):
@@ -178,6 +208,11 @@ def main():
     sets['without capture devices'] = sets['main + van Calcar (items)'].query('method_class != "collection_surface"')
     sets['without RIMMEL'] = sets['main + van Calcar (items)'].query('campaign_id != "rimmel2016_17"')
     sets['all sites (any basin share)'] = pd.concat([database_rows(q, 0.0), vc], ignore_index=True)
+    base = sets['main + van Calcar (items)']
+    no_rimmel = base[base.campaign_id != 'rimmel2016_17']
+    sets['RIMMEL as raw counts (reported items/h)'] = pd.concat([no_rimmel, rimmel_raw_rows(q, False)], ignore_index=True)
+    sets['RIMMEL as raw counts per observed track'] = pd.concat([no_rimmel, rimmel_raw_rows(q, True)], ignore_index=True)
+    sets['van Calcar firm links only'] = base[~((base.campaign_id == 'vancalcar2019') & base.river.isin(VC_UNSURE))]
     allp, allc, units = [], [], []
     for label, d in sets.items():
         d = d.reset_index(drop=True)
@@ -194,7 +229,7 @@ def main():
     with pd.option_context('display.width', 250, 'display.max_rows', 200):
         print(p.to_string(index=False))
         print()
-        print(c[c.set == 'main + van Calcar (items)'].to_string(index=False))
+        print(c[c.campaign_id.isin(['rimmel2016_17', 'vancalcar2019'])].to_string(index=False))
 
 
 if __name__ == '__main__':

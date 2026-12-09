@@ -22,3 +22,18 @@ all sites (any basin share),mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.6
 all sites (any basin share),rimmel2016_17,28,surface_visual,mass,0.476,0.193,0.569,0.374,0.61,0.477,0.685,0.606,0.712
 all sites (any basin share),vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
 all sites (any basin share),vanemmerik2022_rhinemeuse,3,surface_visual,mass,0.149,0.5,0.667,1,1,1,1,1,1
+RIMMEL as raw counts (reported items/h),cleancurrents,5,collection_surface,mass,0.697,0.1,0.5,-0.6,0.3,-0.5,0.3,-0.6,0.3
+RIMMEL as raw counts (reported items/h),cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+RIMMEL as raw counts (reported items/h),mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+RIMMEL as raw counts (reported items/h),rimmel2016_17,28,surface_visual,items,0.489,0.169,0.563,0.397,0.632,0.486,0.675,0.603,0.712
+RIMMEL as raw counts (reported items/h),vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
+RIMMEL as raw counts per observed track,cleancurrents,5,collection_surface,mass,0.697,0.1,0.5,-0.6,0.3,-0.5,0.3,-0.6,0.3
+RIMMEL as raw counts per observed track,cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+RIMMEL as raw counts per observed track,mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+RIMMEL as raw counts per observed track,rimmel2016_17,28,surface_visual,items,0.373,0.0465,0.519,0.309,0.61,-0.023,0.492,0.211,0.566
+RIMMEL as raw counts per observed track,vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
+van Calcar firm links only,cleancurrents,5,collection_surface,mass,0.697,0.1,0.5,-0.6,0.3,-0.5,0.3,-0.6,0.3
+van Calcar firm links only,cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+van Calcar firm links only,mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+van Calcar firm links only,rimmel2016_17,28,surface_visual,mass,0.476,0.193,0.569,0.374,0.61,0.477,0.685,0.606,0.712
+van Calcar firm links only,vancalcar2019,6,surface_visual,items,0.726,0.829,0.867,1,1,0.371,0.6,0.0286,0.467
