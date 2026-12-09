@@ -1547,5 +1547,9 @@ Files are in `data/raw/v3/manual/round7/` (gitignored).
   - Feza River, Dar es Salaam: a floating barrier caught 145 kg of waste in August 2024.
   - Plastic = PET 49 + hard plastics 8 + styrofoam 5 + sachets 1 = 63 kg, i.e. 2.03 kg/day (0.74 t/yr).
     Fabric and shoes are excluded.
-  - Lower bound (capture device). No coordinates, so not in the model test.
+  - Lower bound (capture device).
+  - Site -6.859454, 39.299866, as identified by the user (plus code 47RX+8WX).
+  - Excluded from the model test by override. The photos show a narrow concrete channel, below HydroRIVERS
+    resolution. The nearest reach (0.86 km) is the outlet of a ~950 km² system: Meijer 645 t/yr, and ERA5 would
+    have annualised the August catch ×6.9.
 - Totals: 213 observations, 31 sources, 93 rivers, 34 countries. The model test is unchanged (85 obs / 63 units).
