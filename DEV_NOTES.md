@@ -1553,3 +1553,29 @@ Files are in `data/raw/v3/manual/round7/` (gitignored).
     resolution. The nearest reach (0.86 km) is the outlet of a ~950 km² system: Meijer 645 t/yr, and ERA5 would
     have annualised the August catch ×6.9.
 - Totals: 213 observations, 31 sources, 93 rivers, 34 countries. The model test is unchanged (85 obs / 63 units).
+
+## V3 Zenodo round (2026-12-09, user downloads; working copy)
+
+Zenodo blocks scripted access (HTTP 403, including the search API), so the user searches and downloads; Claude reviews.
+Files are in `data/raw/v3/manual/zenodo/` (gitignored). Candidates are logged as Z1–Z12 in `lit_candidates.csv`.
+
+**Added: `jia2025`, Saigon** (Z6).
+- Sources: the dataset is 10.5281/zenodo.17387612 (5 GB of images, not downloaded). The values come from the
+  open-access article (Jia et al. 2026, Water Res. 289:124833, KITopen copy).
+- Method: human counts on time-lapse images, 5 points × 7 m per bridge, scaled to the river width.
+- Values: Thu Thiem 2,885 items/h (9 Sep 2023); Binh Loi 3,340 items/h (12 Sep 2023, value read from Fig. 11).
+- Ebb tide only; litter; items only.
+- Binh Loi has no coordinates. Neither row is in the model test (items).
+- The article's detector results (858 and 826 items/h, 3–4× below the human counts) are kept in the notes.
+
+**Rejected:**
+- Conference abstracts: MICRO 2022/2024 abstracts and the CLAIM policy brief.
+- Image-detection sets: the GoPro labels/images and the Amsterdam Oostpoort camera set.
+- Marine surveys: DOORS Black Sea cruise, Savva Levantine, HCMR Aegean micro-litter, and the PLP2021 remote-sensing set.
+
+**Leads:**
+- CLAIM Kifissos boom catch logs.
+- Kiessling 2021 Plastic Pirates: items per metre of width per hour at ~164 German rivers. It could become an
+  items-only extension, but it is not a cross-section flux.
+
+Totals: 215 observations. The model test is unchanged (85 obs / 63 units).

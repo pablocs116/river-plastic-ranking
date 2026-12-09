@@ -159,3 +159,5 @@ pessenlehner2024_aschach_gt5mm,pessenlehner2024,t/yr,5.1,,,body,1,"oads, and (ii
 requiron2022_pulauan,requiron2022,items/h,81.8,,,,,,n/a,,n/a,,ok_manual,,"computed: 1,636 items over 20 observation hours (Results, Macroplastic Litter Flux)"
 mrc2022_cantho,mrc2022,t/day,2.16,,,body,2,"stem. 24 Figure 2.15. Plastic waste flow in Phnom Penh (Cambodia) (UNEP, 2020c) 25 Figure 2.16. Plastic waste flow in Vientiane Source: JICA (2021) 26",n/a,,n/a,,ok_manual,,"figure: Fig. 5.3 image (p. 54), ""2.16 ton / day"" for Can Tho; read by Claude from the embedded image"
 eco2024_feza,eco2024,,,,,,,,,,,,ok_manual,,"computed: 63 kg plastic (p. 4 bar chart: 32+17+8+5+1 kg) / 31 days; read from user screenshots (issuu viewer, no text layer)"
+jia2025_thuthiem,jia2025,items/h,2885,,,body,1,"es for these 5 days in September ranged from 1409 to 31,195 items/h. Our measured fluxes (2885 items/h) in this study falls within this range. 3.4. Li",n/a,,n/a,,ok,,
+jia2025_binhloi,jia2025,items/h,3340,,,,,,n/a,,n/a,,ok_manual,,figure: Fig. 11 bar label 3340 items/h (human counting); read by Claude from the embedded image
