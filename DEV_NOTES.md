@@ -1427,3 +1427,40 @@ below ~20,000 m3/s, so plastic decays with an e-folding length of **~100 km**. L
   - The Rhine and Meuse values are snapshots.
   - Retention and source placement trade off against each other.
   - More multi-site campaigns with time series (Saigon, Red River with coordinates, Seine) would tighten the CI.
+
+## V3 alternative test 3: simple accuracy metrics (2026-12-09, working copy)
+
+`scripts/v3_accuracy.py` → `data/reference/v3/accuracy_metrics.csv`.
+
+**What is computed**
+- The share of analysis units where the prediction is within 2×, 3× or 10× of the measured flux.
+- The median absolute error and the mean signed error, both in dex. Error = prediction − measurement.
+- Scope: 62 of the 63 model-test units. The Douro (RIMMEL) is dropped because it has Lebreton = 0.
+- Confidence intervals: bootstrap over units.
+- Predictors compared:
+  - Meijer and Lebreton as published;
+  - each model after a leave-one-out log-log recalibration (OLS, censoring ignored);
+  - two leave-one-out baselines: a fit on upstream area, and a constant (the geometric mean).
+
+| all 62 units | within 2× | within 3× | within 10× [95% CI] | median abs err (dex) | mean err (dex) |
+|---|---|---|---|---|---|
+| Meijer, raw | 0.16 | 0.24 | 0.55 [0.42, 0.66] | 0.90 | +0.82 |
+| Lebreton, raw | 0.19 | 0.26 | 0.50 [0.39, 0.63] | 1.02 | +0.21 |
+| Meijer, recalibrated (LOO) | 0.21 | 0.45 | **0.81** [0.71, 0.90] | 0.57 | 0 |
+| Lebreton, recalibrated (LOO) | 0.29 | 0.44 | 0.66 [0.55, 0.77] | 0.66 | 0 |
+| upstream area (LOO) | 0.11 | 0.18 | 0.45 [0.34, 0.56] | 1.12 | 0 |
+| constant (LOO) | 0.11 | 0.15 | 0.47 [0.35, 0.58] | 1.03 | 0 |
+
+**Reading**
+- **Raw Meijer** gets about half the rivers within an order of magnitude. On average it overestimates by +0.82 dex,
+  a factor of 6.6. Raw it does no better than a constant guess, because the bias swamps the ranking skill.
+- **Raw Lebreton** has little bias, +0.21 dex, but more scatter.
+- **After recalibration**, Meijer is within 10× for 81% of units and within 3× for 45%. That is clearly better
+  than the basin-area and constant baselines. So the information in Meijer is real, but its absolute level is off.
+- **Robustness:** the results hold for the 52 uncensored units.
+- **By region:**
+  - Outside Europe (20 units): the recalibrated Meijer stays at 0.80 within 10×. The area and constant baselines
+    fall to 0.25–0.30, so the model's skill is in the contrasts between regions (as in the rank tests).
+  - In Europe (42 units): area and constant reach 0.55 within 10×, against 0.81 for recalibrated Meijer.
+- **Use in the paper:** this gives a plain-language framing for ESSD and readers, for example "within 10× for X%".
+  It complements the slope result.
