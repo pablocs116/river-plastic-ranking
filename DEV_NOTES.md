@@ -1483,3 +1483,35 @@ a source at once (all 62 units; within 10×; mean error in dex):
 - Outside Europe the result survives (0.75 within 10×). There, no single source dominates.
 - To make a recalibration usable for new rivers, the method offset has to be modelled explicitly. This is the case
   for the hierarchical model (method offsets + campaign random effects).
+
+**Follow-up 2: corrections that transfer to unseen sources.** All rows are leave-one-source-out over all 62 units.
+The method offset separates mass converted from item counts (visual counting and cameras: Stibora, Mani, Odaw,
+Schreyers) from weighed catches.
+
+| correction | within 3× | within 10× [95% CI] | mean err (dex) |
+|---|---|---|---|
+| Meijer, free slope | 0.19 | 0.44 [0.32, 0.56] | +0.68 |
+| Meijer, free slope + method offset | 0.31 | 0.50 | +0.56 |
+| Meijer, free slope + method + Europe offsets | 0.29 | 0.48 | +0.61 |
+| **Meijer, slope fixed at 1, level only** | 0.39 | **0.74** | — |
+| **Meijer, slope fixed at 1 + method offset** | 0.47 | **0.76 [0.66, 0.85]** | −0.08 |
+| Lebreton, area or constant, + method offset | 0.10–0.15 | 0.23–0.26 | +1.0 – +1.2 |
+
+**Reading**
+- **The free slope is what overfits.** Fitted on all units it is 0.62. Without Stibora it is 0.49, with an
+  intercept of +0.79. These coefficients do not carry to a held-out source.
+- **What does transfer is a constant level correction** with Meijer's slope kept at 1.
+  - Full-data fit: log10(obs) = log10(Meijer) − 0.42 − 0.63·[counts converted to mass].
+  - That is Meijer ÷2.6 for weighed catches, and ÷11 for surface counts converted to mass.
+  - Held out by source, it gets 74–76% of units within 10× and 47% within 3×, against 55% / 24% raw.
+  - It holds in Europe (0.76), outside Europe (0.75) and for uncensored units (0.79).
+- **The method offset adds little to the hit rates** (0.74 → 0.76). It removes the remaining bias (mean err −0.08
+  vs +0.56) and is needed to interpret the level, but it barely moves the shares.
+- **For the paper:** the transferable upgrade is a level (bias) correction, not the slope. The slope below 1 is a
+  within-dataset result that does not generalise across campaigns: report it as compression in these data, not as a
+  correction to apply to new rivers.
+- **Caveats:**
+  - The level offset mixes model overestimation with what the observations miss: surface-only sampling, >5 mm, and
+    item-to-mass conversion. The −0.63 for converted counts shows the method part is large.
+  - Per-source residuals are still large: van der Wal 2015 −1.21, Clean Currents +0.83.
+  - Only 14 sources, and Stibora is 35 of the 62 units.
