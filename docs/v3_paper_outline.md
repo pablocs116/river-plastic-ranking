@@ -46,6 +46,15 @@ availability (Zenodo 10.5281/zenodo.24983625, CC BY 4.0; code on GitHub).
 - How they are validated today: Meijer's calibration set (V2 finding: only 25 of 64 values are measurements;
   39 are Japanese model estimates) and scattered case studies; no open compilation of measured fluxes.
 - Known methodological heterogeneity (visual counts, nets, booms, cameras; size cut-offs; partial width/depth).
+- Closest related work: Stibora et al. 2026 (ES&T; harmonisation code and inputs on Zenodo,
+  10.5281/zenodo.24723905). They harmonise micro- and macroplastic transport for ~37 European rivers into
+  kg/yr *ranges*, using item-mass bounds (0.53–6.3 g) and a surface-to-full-depth factor. Our contrast:
+  - global coverage, not Europe only;
+  - one row per observation, with provenance and an audit against the source text;
+  - method classes and quality tiers;
+  - matching to model outfalls and upstream sites;
+  - a method term estimated from the data (converted vs weighed) instead of fixed bounds.
+  We reuse their river set via `stibora2026` and cite both the paper and the code deposit.
 - Aim: (1) build an open, harmonised, auditable database; (2) use it to test two global models while
   accounting for method.
 
@@ -157,7 +166,7 @@ inputs: HydroRIVERS, ERA5-Land, Meijer et al. 2021 (figshare 14515590), Lebreton
   decide whether 4.6 becomes the main validation result. If so, consider a hierarchical model (source random
   effects + method offsets + censoring) to give the level correction a predictive interval for new rivers.
 - [x] Portoviejo, Ecuador (D6): added as `pinheiro2025` (EIDC data; the paper's 6.2 t of plastic is not reproducible from it). Louhajang (D7): no data, rejected.
-- [ ] Cite and contrast Stibora et al. 2026, "Harmonizing riverine micro- and macroplastic transport measurements"
+- [x] Cite and contrast Stibora et al. 2026, "Harmonizing riverine micro- and macroplastic transport measurements"
   (Zenodo 10.5281/zenodo.24723905; same European rivers, kg/yr ranges) in the introduction and discussion.
 - [ ] Supplement: per-observation table, matching decisions, screening log, audit table.
 - [ ] Author contributions, funding, competing interests; check journal template and figure specs.
