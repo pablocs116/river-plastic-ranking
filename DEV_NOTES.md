@@ -1603,3 +1603,25 @@ blocked, so the user downloads; the priority list is in the session log.
   area, 88 km inland.
 - Model comparison: Meijer outfall 232 t/yr, so observed / Meijer ≈ 4. `meijer_overlap = same_campaign`.
 - Totals: 217 observations; model test 86 obs / 64 units.
+
+**DataCite follow-up: user downloads (items 3, 4, 6, 7)**
+
+None of these adds a new observation. They are logged as D2–D5 in `lit_candidates.csv`.
+
+- **D2 Stibora et al. 2026, "Harmonizing riverine micro- and macroplastic transport measurements"** (Zenodo).
+  - This is **not a competing database.** It is the same 36 European rivers as `stibora2026`, harmonised to
+    kg/yr *ranges* using item-mass bounds (0.53–6.3 g) and a surface-to-full-depth factor.
+  - Only new value: the Po mouth, 33.2 items/h (ISPRA Quaderno 19/2024). This is a lead for E17.
+  - **Must be cited and contrasted in the paper.** Their approach gives ranges per river; ours gives
+    observation-level QC, tiers and model matching.
+- **D3 "Three Rivers to the Test"** (figshare): daily camera series from the same campaign as `mani2026`.
+  - Ozama ~121 t/yr (vs 88 in `mani2026`); Umgeni 9.5 (vs 9.1).
+  - Chao Phraya: net upstream at km 55 over 175 tidal days.
+  - Useful as a cross-check of `mani2026`; no new rows.
+- **D4 KRAKE trap, Cologne**: the raw data behind `gnann2026`. Consistent with it.
+- **D5 Tuul, Mongolia**: single 5-min bridge videos with 1–8 items each. The Tuul drains to Lake Baikal, so there
+  is no ocean outlet. Rejected.
+
+**PENDING (major): D6 Portoviejo, Ecuador.** Weighed barrier catches, 2021–22. Harvard Dataverse and NERC EIDC both
+fail, for scripts and so far for the user. Retry by hand or contact the authors (Exeter). D7 Louhajang (Bangladesh)
+is pending for the same reason.
