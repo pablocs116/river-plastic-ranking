@@ -1293,3 +1293,38 @@ How to read it:
 - The group label 'V3 Europe (32/36 visual)' is hard-coded in `v3_redteam.py:159` and is now stale.
 - Notebook 12 asserts that the tables match v3.0.0, so on `main` it will now stop at section 1. To reproduce v3.0.0,
   check out tag `v3.0.0`; at the release, bump the notebook to the v3.1.0 package.
+
+## V3 alternative test 1: within-campaign rank tests (2026-12-09, working copy)
+
+`scripts/v3_rank_tests.py` → `ranktest_pooled.csv`, `ranktest_by_campaign.csv`, `ranktest_units.csv`.
+Figure: `results/figures/v3/fig7_rank_tests.png` (`v3_rank_tests_figure.py`).
+
+**Question:** within one campaign (same method, so the method offset cancels), does a model order rivers like
+the measurement does?
+- Units: distinct model outfalls. Primary observations only, at sites draining at least 50% of the outlet basin.
+- van Calcar 2019 (items/h) is linked at river level via the V2 S3 outfall matches (10 rivers, the site nearest
+  the mouth).
+- Predictors: Meijer, Lebreton, and two naive baselines from HydroRIVERS (basin area and discharge at the outlet).
+- Statistics: pair concordance with a bootstrap over outfalls within campaigns, plus a permutation within campaigns.
+
+| set | pairs | Meijer | Lebreton | basin area | discharge |
+|---|---|---|---|---|---|
+| all 5 campaigns | 439 | 0.59 [0.47, 0.71], p 0.06 | 0.62 | 0.64 | 0.67 |
+| without RIMMEL (4 campaigns) | 61 | **0.74 [0.55, 0.91], p 0.01** | 0.69 | 0.39 | 0.44 |
+
+- **Pooled, Meijer does not beat "bigger river, more plastic".** The Meijer − discharge difference is −0.08
+  [−0.21, 0.04]. RIMMEL supplies 378 of the 439 pairs. Within its 28 European rivers, Meijer's ρ is 0.19 while
+  discharge ρ is 0.61.
+- **Without RIMMEL, Meijer beats both baselines.** Meijer − basin area is +0.34 [0.09, 0.60]. The skill sits in
+  van Calcar (ρ 0.68 against −0.33 for area): it puts small Asian rivers above large European ones, which basin
+  size cannot do.
+- **Reading:** Meijer's ranking skill comes from the contrast between regions, driven by the waste data. Within a
+  region (the RIMMEL rivers), river size ranks better than the model. This is consistent with the within-group
+  slopes being below 1.
+- **Caveats:**
+  - Few campaigns (5), and the small ones have 3–5 outfalls.
+  - Clean Currents devices are lower bounds; ranking them mostly reflects device size.
+  - **Open check:** does Stibora's count→mass harmonisation of RIMMEL scale with river width or discharge? If it
+    does, the discharge baseline wins RIMMEL partly by construction. The SI does not say; read the main text of
+    Stibora 2026.
+- The van Calcar link is approximate: S3 site coordinates, Ciliwung = BKB-Angke canal.

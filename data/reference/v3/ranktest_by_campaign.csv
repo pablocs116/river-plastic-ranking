@@ -1,0 +1,24 @@
+set,campaign_id,n_outfalls,method_class,quantity,sd_obs_dex,rho_meijer,C_meijer,rho_lebreton,C_lebreton,rho_upland_km2,C_upland_km2,rho_discharge_cms,C_discharge_cms
+main (mass campaigns),cleancurrents,5,collection_surface,mass,0.697,0.1,0.5,-0.6,0.3,-0.5,0.3,-0.6,0.3
+main (mass campaigns),cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+main (mass campaigns),mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+main (mass campaigns),rimmel2016_17,28,surface_visual,mass,0.476,0.193,0.569,0.374,0.61,0.477,0.685,0.606,0.712
+main + van Calcar (items),cleancurrents,5,collection_surface,mass,0.697,0.1,0.5,-0.6,0.3,-0.5,0.3,-0.6,0.3
+main + van Calcar (items),cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+main + van Calcar (items),mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+main + van Calcar (items),rimmel2016_17,28,surface_visual,mass,0.476,0.193,0.569,0.374,0.61,0.477,0.685,0.606,0.712
+main + van Calcar (items),vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
+without capture devices,cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+without capture devices,mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+without capture devices,rimmel2016_17,28,surface_visual,mass,0.476,0.193,0.569,0.374,0.61,0.477,0.685,0.606,0.712
+without capture devices,vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
+without RIMMEL,cleancurrents,5,collection_surface,mass,0.697,0.1,0.5,-0.6,0.3,-0.5,0.3,-0.6,0.3
+without RIMMEL,cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+without RIMMEL,mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+without RIMMEL,vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
+all sites (any basin share),cleancurrents,8,collection_surface,mass,0.894,-0.119,0.464,0.19,0.571,0.262,0.607,0.167,0.536
+all sites (any basin share),cordova2019_jakarta,3,full_width_net,mass,0.11,1,1,1,1,0.5,0.667,1,1
+all sites (any basin share),mani2026_threerivers,3,camera,mass,0.946,1,1,0.5,0.667,0.5,0.667,1,1
+all sites (any basin share),rimmel2016_17,28,surface_visual,mass,0.476,0.193,0.569,0.374,0.61,0.477,0.685,0.606,0.712
+all sites (any basin share),vancalcar2019,10,surface_visual,items,1.02,0.685,0.756,0.612,0.756,-0.333,0.378,-0.333,0.4
+all sites (any basin share),vanemmerik2022_rhinemeuse,3,surface_visual,mass,0.149,0.5,0.667,1,1,1,1,1,1

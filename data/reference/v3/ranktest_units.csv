@@ -1,0 +1,310 @@
+campaign_id,outfall_idx,river,country,method_class,quantity,ly,n_obs,lower_bound,meijer,lebreton,upland_km2,discharge_cms,set
+cleancurrents,17321;17170,Red River (Song Hong),VNM,collection_surface,mass,0.55683,2,True,1910.6,16090,1.3885e+05,3554.9,main (mass campaigns)
+cleancurrents,26817,Portoviejo,ECU,collection_surface,mass,0.14275,4,True,70.647,5.0883,2074.5,18.727,main (mass campaigns)
+cleancurrents,27357;28010,Juan Díaz,PAN,collection_surface,mass,1.9021,3,True,353.22,3.2614,160.2,12.502,main (mass campaigns)
+cleancurrents,28873;28860;28886;28889,Kingston Harbour gullies,JAM,collection_surface,mass,1.0539,1,True,682.7,7.1939,639.8,29.376,main (mass campaigns)
+cleancurrents,29954,Tijuana (Los Laureles Canyon),MEX,collection_surface,mass,1.4437,5,True,73.62,0.004389,4432,8.409,main (mass campaigns)
+cordova2019_jakarta,2861;2862;2855;2864,Angke+Pluit+Ciliwung+Kali Item+Koja+Cilincing+Marunda,IDN,full_width_net,mass,3.114,1,False,5750.3,1810.3,623.7,106.43,main (mass campaigns)
+cordova2019_jakarta,2866,Dadap,IDN,full_width_net,mass,2.895,1,False,136.84,5.2655,55.3,2.648,main (mass campaigns)
+cordova2019_jakarta,2873,Bekasi,IDN,full_width_net,mass,2.9792,1,False,1269.8,1061.8,1351.5,64.128,main (mass campaigns)
+cordova2021_jakarta_covid,2864,Cilincing + Marunda,IDN,full_width_net,mass,2.2324,1,False,1301.7,522.5,233.7,10.986,main (mass campaigns)
+cordova2022_citarum,2968,Citarum,IDN,full_width_net,mass,2.5014,1,False,883.2,5653.1,6709,334.27,main (mass campaigns)
+cordova2023_cimandiri,2353,Cimandiri,IDN,full_width_net,mass,2.0559,1,True,323.22,1541.4,1823.9,150.85,main (mass campaigns)
+gnann2026_cologne,24743,Rhine,DEU,collection_surface,mass,1.4772,1,False,56.19,1083.7,1.6301e+05,2451.1,main (mass campaigns)
+hurley2025_bago,16411,Bago,MMR,surface_visual,items,2.301,1,False,1389.6,76.431,4924,328.36,main (mass campaigns)
+kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19,1083.7,1.6301e+05,2451.1,main (mass campaigns)
+mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,main (mass campaigns)
+mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,main (mass campaigns)
+mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,main (mass campaigns)
+other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,main (mass campaigns)
+other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,main (mass campaigns)
+other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,main (mass campaigns)
+pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,main (mass campaigns)
+pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,main (mass campaigns)
+procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,main (mass campaigns)
+rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,main (mass campaigns)
+rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,main (mass campaigns)
+rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,main (mass campaigns)
+rimmel2016_17,22882,Guadiana,PRT,surface_visual,mass,-0.15,1,False,0.43809,0.001292,66926,217.28,main (mass campaigns)
+rimmel2016_17,23184,Lis,PRT,surface_visual,mass,-1.605,1,False,1.4777,0.035278,836.2,11.111,main (mass campaigns)
+rimmel2016_17,23206;23208,Mondego,PRT,surface_visual,mass,-0.17,1,False,2.981,0.053766,6655.2,218.89,main (mass campaigns)
+rimmel2016_17,23459,Prego,PRT,surface_visual,mass,-0.905,1,False,0.44031,0.019015,23.6,0.671,main (mass campaigns)
+rimmel2016_17,23507,Valaderes,PRT,surface_visual,mass,-1.09,1,False,0.3277,0.006852,16.2,0.464,main (mass campaigns)
+rimmel2016_17,23543,Douro,PRT,surface_visual,mass,-0.455,1,False,12.478,,97238,674.46,main (mass campaigns)
+rimmel2016_17,23568,Leca,PRT,surface_visual,mass,-0.95,1,False,3.5622,0.12784,188.8,5.217,main (mass campaigns)
+rimmel2016_17,23621,Llobregat,ESP,surface_visual,mass,-0.225,1,False,8.1145,0.064562,5000.2,34.839,main (mass campaigns)
+rimmel2016_17,23626,Ave,PRT,surface_visual,mass,-0.74,1,False,9.6751,0.61233,1380.8,43.017,main (mass campaigns)
+rimmel2016_17,23652,Besos,ESP,surface_visual,mass,-0.41,1,False,13.109,0.022237,1031.3,8.759,main (mass campaigns)
+rimmel2016_17,23686,Chorokhi,GEO,surface_visual,mass,-0.34,1,False,84.368,8.708,22011,288.6,main (mass campaigns)
+rimmel2016_17,23717;23718,Drini,ALB,surface_visual,mass,0.17,1,False,95.591,0.88866,560.7,36.016,main (mass campaigns)
+rimmel2016_17,23728,Bojana,ALB,surface_visual,mass,-0.41,1,False,150.74,10.591,17226,471.33,main (mass campaigns)
+rimmel2016_17,23741,Natanebi,GEO,surface_visual,mass,-0.2,1,False,0.33844,4.1224,562.3,24.582,main (mass campaigns)
+rimmel2016_17,23788,Supsa,GEO,surface_visual,mass,-0.11,1,False,0.14282,5.726,1113.3,40.023,main (mass campaigns)
+rimmel2016_17,23806,Rioni,GEO,surface_visual,mass,-0.485,1,False,0.67478,19.007,13510,411.6,main (mass campaigns)
+rimmel2016_17,23860,Tet,FRA,surface_visual,mass,-0.695,1,False,2.3593,0.01266,1400.3,21.007,main (mass campaigns)
+rimmel2016_17,23961,Rhone,FRA,surface_visual,mass,-0.13,1,False,9.3951,0.035615,95894,1726.8,main (mass campaigns)
+rimmel2016_17,24017,Adour,FRA,surface_visual,mass,-0.095,1,False,9.5636,0.51305,16831,371.94,main (mass campaigns)
+rimmel2016_17,24063,Arno,ITA,surface_visual,mass,-1.21,1,False,17.567,0.37723,9149.8,134.34,main (mass campaigns)
+rimmel2016_17,24128,Magra,ITA,surface_visual,mass,-0.32,1,False,3.7911,0.14017,1671.4,53.503,main (mass campaigns)
+rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.8675e+05,6745,main (mass campaigns)
+rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,main (mass campaigns)
+rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,main (mass campaigns)
+rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,main (mass campaigns)
+schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,main (mass campaigns)
+vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,main (mass campaigns)
+vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,main (mass campaigns)
+vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,main (mass campaigns)
+vanemmerik2022_rhinemeuse,24722,Meuse,NLD,surface_visual,mass,0.8686,1,False,22.736,32.647,32770,408.93,main (mass campaigns)
+vanemmerik2022_rhinemeuse,24743,Rhine,NLD,surface_visual,mass,0.93415,1,False,56.19,1083.7,1.6301e+05,2451.1,main (mass campaigns)
+vanemmerik2023_meuseflood,24722,Meuse,NLD,surface_visual,items,3.0651,4,False,22.736,32.647,32770,408.93,main (mass campaigns)
+vanemmerik2026_estuaries,24743,Rhine,NLD,multi_depth,mass,1.6117,1,False,56.19,1083.7,1.6301e+05,2451.1,main (mass campaigns)
+cleancurrents,17321;17170,Red River (Song Hong),VNM,collection_surface,mass,0.55683,2,True,1910.6,16090,1.3885e+05,3554.9,main + van Calcar (items)
+cleancurrents,26817,Portoviejo,ECU,collection_surface,mass,0.14275,4,True,70.647,5.0883,2074.5,18.727,main + van Calcar (items)
+cleancurrents,27357;28010,Juan Díaz,PAN,collection_surface,mass,1.9021,3,True,353.22,3.2614,160.2,12.502,main + van Calcar (items)
+cleancurrents,28873;28860;28886;28889,Kingston Harbour gullies,JAM,collection_surface,mass,1.0539,1,True,682.7,7.1939,639.8,29.376,main + van Calcar (items)
+cleancurrents,29954,Tijuana (Los Laureles Canyon),MEX,collection_surface,mass,1.4437,5,True,73.62,0.004389,4432,8.409,main + van Calcar (items)
+cordova2019_jakarta,2861;2862;2855;2864,Angke+Pluit+Ciliwung+Kali Item+Koja+Cilincing+Marunda,IDN,full_width_net,mass,3.114,1,False,5750.3,1810.3,623.7,106.43,main + van Calcar (items)
+cordova2019_jakarta,2866,Dadap,IDN,full_width_net,mass,2.895,1,False,136.84,5.2655,55.3,2.648,main + van Calcar (items)
+cordova2019_jakarta,2873,Bekasi,IDN,full_width_net,mass,2.9792,1,False,1269.8,1061.8,1351.5,64.128,main + van Calcar (items)
+cordova2021_jakarta_covid,2864,Cilincing + Marunda,IDN,full_width_net,mass,2.2324,1,False,1301.7,522.5,233.7,10.986,main + van Calcar (items)
+cordova2022_citarum,2968,Citarum,IDN,full_width_net,mass,2.5014,1,False,883.2,5653.1,6709,334.27,main + van Calcar (items)
+cordova2023_cimandiri,2353,Cimandiri,IDN,full_width_net,mass,2.0559,1,True,323.22,1541.4,1823.9,150.85,main + van Calcar (items)
+gnann2026_cologne,24743,Rhine,DEU,collection_surface,mass,1.4772,1,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
+hurley2025_bago,16411,Bago,MMR,surface_visual,items,2.301,1,False,1389.6,76.431,4924,328.36,main + van Calcar (items)
+kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
+mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,main + van Calcar (items)
+mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,main + van Calcar (items)
+mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,main + van Calcar (items)
+other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,main + van Calcar (items)
+other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,main + van Calcar (items)
+other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,main + van Calcar (items)
+pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,main + van Calcar (items)
+pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,main + van Calcar (items)
+procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,main + van Calcar (items)
+rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,main + van Calcar (items)
+rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,main + van Calcar (items)
+rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,main + van Calcar (items)
+rimmel2016_17,22882,Guadiana,PRT,surface_visual,mass,-0.15,1,False,0.43809,0.001292,66926,217.28,main + van Calcar (items)
+rimmel2016_17,23184,Lis,PRT,surface_visual,mass,-1.605,1,False,1.4777,0.035278,836.2,11.111,main + van Calcar (items)
+rimmel2016_17,23206;23208,Mondego,PRT,surface_visual,mass,-0.17,1,False,2.981,0.053766,6655.2,218.89,main + van Calcar (items)
+rimmel2016_17,23459,Prego,PRT,surface_visual,mass,-0.905,1,False,0.44031,0.019015,23.6,0.671,main + van Calcar (items)
+rimmel2016_17,23507,Valaderes,PRT,surface_visual,mass,-1.09,1,False,0.3277,0.006852,16.2,0.464,main + van Calcar (items)
+rimmel2016_17,23543,Douro,PRT,surface_visual,mass,-0.455,1,False,12.478,,97238,674.46,main + van Calcar (items)
+rimmel2016_17,23568,Leca,PRT,surface_visual,mass,-0.95,1,False,3.5622,0.12784,188.8,5.217,main + van Calcar (items)
+rimmel2016_17,23621,Llobregat,ESP,surface_visual,mass,-0.225,1,False,8.1145,0.064562,5000.2,34.839,main + van Calcar (items)
+rimmel2016_17,23626,Ave,PRT,surface_visual,mass,-0.74,1,False,9.6751,0.61233,1380.8,43.017,main + van Calcar (items)
+rimmel2016_17,23652,Besos,ESP,surface_visual,mass,-0.41,1,False,13.109,0.022237,1031.3,8.759,main + van Calcar (items)
+rimmel2016_17,23686,Chorokhi,GEO,surface_visual,mass,-0.34,1,False,84.368,8.708,22011,288.6,main + van Calcar (items)
+rimmel2016_17,23717;23718,Drini,ALB,surface_visual,mass,0.17,1,False,95.591,0.88866,560.7,36.016,main + van Calcar (items)
+rimmel2016_17,23728,Bojana,ALB,surface_visual,mass,-0.41,1,False,150.74,10.591,17226,471.33,main + van Calcar (items)
+rimmel2016_17,23741,Natanebi,GEO,surface_visual,mass,-0.2,1,False,0.33844,4.1224,562.3,24.582,main + van Calcar (items)
+rimmel2016_17,23788,Supsa,GEO,surface_visual,mass,-0.11,1,False,0.14282,5.726,1113.3,40.023,main + van Calcar (items)
+rimmel2016_17,23806,Rioni,GEO,surface_visual,mass,-0.485,1,False,0.67478,19.007,13510,411.6,main + van Calcar (items)
+rimmel2016_17,23860,Tet,FRA,surface_visual,mass,-0.695,1,False,2.3593,0.01266,1400.3,21.007,main + van Calcar (items)
+rimmel2016_17,23961,Rhone,FRA,surface_visual,mass,-0.13,1,False,9.3951,0.035615,95894,1726.8,main + van Calcar (items)
+rimmel2016_17,24017,Adour,FRA,surface_visual,mass,-0.095,1,False,9.5636,0.51305,16831,371.94,main + van Calcar (items)
+rimmel2016_17,24063,Arno,ITA,surface_visual,mass,-1.21,1,False,17.567,0.37723,9149.8,134.34,main + van Calcar (items)
+rimmel2016_17,24128,Magra,ITA,surface_visual,mass,-0.32,1,False,3.7911,0.14017,1671.4,53.503,main + van Calcar (items)
+rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.8675e+05,6745,main + van Calcar (items)
+rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,main + van Calcar (items)
+rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,main + van Calcar (items)
+rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,main + van Calcar (items)
+schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,main + van Calcar (items)
+vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,main + van Calcar (items)
+vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,main + van Calcar (items)
+vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
+vanemmerik2022_rhinemeuse,24722,Meuse,NLD,surface_visual,mass,0.8686,1,False,22.736,32.647,32770,408.93,main + van Calcar (items)
+vanemmerik2022_rhinemeuse,24743,Rhine,NLD,surface_visual,mass,0.93415,1,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
+vanemmerik2023_meuseflood,24722,Meuse,NLD,surface_visual,items,3.0651,4,False,22.736,32.647,32770,408.93,main + van Calcar (items)
+vanemmerik2026_estuaries,24743,Rhine,NLD,multi_depth,mass,1.6117,1,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
+vancalcar2019,23713,Tiber,ITA,surface_visual,items,1.7202,1,False,34.417,1.4436,16668,227.86,main + van Calcar (items)
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,main + van Calcar (items)
+vancalcar2019,2866,Pesanggrahan,IDN,surface_visual,items,3.9484,1,False,136.84,5.2655,55.3,2.648,main + van Calcar (items)
+vancalcar2019,2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2796.7,799.97,623.7,33.125,main + van Calcar (items)
+vancalcar2019,13392,Pahang,MYS,surface_visual,items,2.9085,1,False,618.02,2756.7,28865,897.64,main + van Calcar (items)
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.3909,1,False,4027.3,3351.8,1.4431e+05,835.93,main + van Calcar (items)
+vancalcar2019,24743,Rhine,NLD,surface_visual,items,1.942,1,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,main + van Calcar (items)
+vancalcar2019,14525,Saigon,VNM,surface_visual,items,3.9669,1,False,4127.4,4978.4,29759,1278.3,main + van Calcar (items)
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.8376,1,False,6.537,19.267,73249,553.52,main + van Calcar (items)
+cordova2019_jakarta,2861;2862;2855;2864,Angke+Pluit+Ciliwung+Kali Item+Koja+Cilincing+Marunda,IDN,full_width_net,mass,3.114,1,False,5750.3,1810.3,623.7,106.43,without capture devices
+cordova2019_jakarta,2866,Dadap,IDN,full_width_net,mass,2.895,1,False,136.84,5.2655,55.3,2.648,without capture devices
+cordova2019_jakarta,2873,Bekasi,IDN,full_width_net,mass,2.9792,1,False,1269.8,1061.8,1351.5,64.128,without capture devices
+cordova2021_jakarta_covid,2864,Cilincing + Marunda,IDN,full_width_net,mass,2.2324,1,False,1301.7,522.5,233.7,10.986,without capture devices
+cordova2022_citarum,2968,Citarum,IDN,full_width_net,mass,2.5014,1,False,883.2,5653.1,6709,334.27,without capture devices
+cordova2023_cimandiri,2353,Cimandiri,IDN,full_width_net,mass,2.0559,1,True,323.22,1541.4,1823.9,150.85,without capture devices
+hurley2025_bago,16411,Bago,MMR,surface_visual,items,2.301,1,False,1389.6,76.431,4924,328.36,without capture devices
+kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19,1083.7,1.6301e+05,2451.1,without capture devices
+mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,without capture devices
+mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,without capture devices
+mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,without capture devices
+other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,without capture devices
+other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,without capture devices
+other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,without capture devices
+pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,without capture devices
+pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,without capture devices
+procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,without capture devices
+rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,without capture devices
+rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,without capture devices
+rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,without capture devices
+rimmel2016_17,22882,Guadiana,PRT,surface_visual,mass,-0.15,1,False,0.43809,0.001292,66926,217.28,without capture devices
+rimmel2016_17,23184,Lis,PRT,surface_visual,mass,-1.605,1,False,1.4777,0.035278,836.2,11.111,without capture devices
+rimmel2016_17,23206;23208,Mondego,PRT,surface_visual,mass,-0.17,1,False,2.981,0.053766,6655.2,218.89,without capture devices
+rimmel2016_17,23459,Prego,PRT,surface_visual,mass,-0.905,1,False,0.44031,0.019015,23.6,0.671,without capture devices
+rimmel2016_17,23507,Valaderes,PRT,surface_visual,mass,-1.09,1,False,0.3277,0.006852,16.2,0.464,without capture devices
+rimmel2016_17,23543,Douro,PRT,surface_visual,mass,-0.455,1,False,12.478,,97238,674.46,without capture devices
+rimmel2016_17,23568,Leca,PRT,surface_visual,mass,-0.95,1,False,3.5622,0.12784,188.8,5.217,without capture devices
+rimmel2016_17,23621,Llobregat,ESP,surface_visual,mass,-0.225,1,False,8.1145,0.064562,5000.2,34.839,without capture devices
+rimmel2016_17,23626,Ave,PRT,surface_visual,mass,-0.74,1,False,9.6751,0.61233,1380.8,43.017,without capture devices
+rimmel2016_17,23652,Besos,ESP,surface_visual,mass,-0.41,1,False,13.109,0.022237,1031.3,8.759,without capture devices
+rimmel2016_17,23686,Chorokhi,GEO,surface_visual,mass,-0.34,1,False,84.368,8.708,22011,288.6,without capture devices
+rimmel2016_17,23717;23718,Drini,ALB,surface_visual,mass,0.17,1,False,95.591,0.88866,560.7,36.016,without capture devices
+rimmel2016_17,23728,Bojana,ALB,surface_visual,mass,-0.41,1,False,150.74,10.591,17226,471.33,without capture devices
+rimmel2016_17,23741,Natanebi,GEO,surface_visual,mass,-0.2,1,False,0.33844,4.1224,562.3,24.582,without capture devices
+rimmel2016_17,23788,Supsa,GEO,surface_visual,mass,-0.11,1,False,0.14282,5.726,1113.3,40.023,without capture devices
+rimmel2016_17,23806,Rioni,GEO,surface_visual,mass,-0.485,1,False,0.67478,19.007,13510,411.6,without capture devices
+rimmel2016_17,23860,Tet,FRA,surface_visual,mass,-0.695,1,False,2.3593,0.01266,1400.3,21.007,without capture devices
+rimmel2016_17,23961,Rhone,FRA,surface_visual,mass,-0.13,1,False,9.3951,0.035615,95894,1726.8,without capture devices
+rimmel2016_17,24017,Adour,FRA,surface_visual,mass,-0.095,1,False,9.5636,0.51305,16831,371.94,without capture devices
+rimmel2016_17,24063,Arno,ITA,surface_visual,mass,-1.21,1,False,17.567,0.37723,9149.8,134.34,without capture devices
+rimmel2016_17,24128,Magra,ITA,surface_visual,mass,-0.32,1,False,3.7911,0.14017,1671.4,53.503,without capture devices
+rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.8675e+05,6745,without capture devices
+rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,without capture devices
+rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,without capture devices
+rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,without capture devices
+schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,without capture devices
+vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,without capture devices
+vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,without capture devices
+vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,without capture devices
+vanemmerik2022_rhinemeuse,24722,Meuse,NLD,surface_visual,mass,0.8686,1,False,22.736,32.647,32770,408.93,without capture devices
+vanemmerik2022_rhinemeuse,24743,Rhine,NLD,surface_visual,mass,0.93415,1,False,56.19,1083.7,1.6301e+05,2451.1,without capture devices
+vanemmerik2023_meuseflood,24722,Meuse,NLD,surface_visual,items,3.0651,4,False,22.736,32.647,32770,408.93,without capture devices
+vanemmerik2026_estuaries,24743,Rhine,NLD,multi_depth,mass,1.6117,1,False,56.19,1083.7,1.6301e+05,2451.1,without capture devices
+vancalcar2019,23713,Tiber,ITA,surface_visual,items,1.7202,1,False,34.417,1.4436,16668,227.86,without capture devices
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,without capture devices
+vancalcar2019,2866,Pesanggrahan,IDN,surface_visual,items,3.9484,1,False,136.84,5.2655,55.3,2.648,without capture devices
+vancalcar2019,2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2796.7,799.97,623.7,33.125,without capture devices
+vancalcar2019,13392,Pahang,MYS,surface_visual,items,2.9085,1,False,618.02,2756.7,28865,897.64,without capture devices
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.3909,1,False,4027.3,3351.8,1.4431e+05,835.93,without capture devices
+vancalcar2019,24743,Rhine,NLD,surface_visual,items,1.942,1,False,56.19,1083.7,1.6301e+05,2451.1,without capture devices
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,without capture devices
+vancalcar2019,14525,Saigon,VNM,surface_visual,items,3.9669,1,False,4127.4,4978.4,29759,1278.3,without capture devices
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.8376,1,False,6.537,19.267,73249,553.52,without capture devices
+cleancurrents,17321;17170,Red River (Song Hong),VNM,collection_surface,mass,0.55683,2,True,1910.6,16090,1.3885e+05,3554.9,without RIMMEL
+cleancurrents,26817,Portoviejo,ECU,collection_surface,mass,0.14275,4,True,70.647,5.0883,2074.5,18.727,without RIMMEL
+cleancurrents,27357;28010,Juan Díaz,PAN,collection_surface,mass,1.9021,3,True,353.22,3.2614,160.2,12.502,without RIMMEL
+cleancurrents,28873;28860;28886;28889,Kingston Harbour gullies,JAM,collection_surface,mass,1.0539,1,True,682.7,7.1939,639.8,29.376,without RIMMEL
+cleancurrents,29954,Tijuana (Los Laureles Canyon),MEX,collection_surface,mass,1.4437,5,True,73.62,0.004389,4432,8.409,without RIMMEL
+cordova2019_jakarta,2861;2862;2855;2864,Angke+Pluit+Ciliwung+Kali Item+Koja+Cilincing+Marunda,IDN,full_width_net,mass,3.114,1,False,5750.3,1810.3,623.7,106.43,without RIMMEL
+cordova2019_jakarta,2866,Dadap,IDN,full_width_net,mass,2.895,1,False,136.84,5.2655,55.3,2.648,without RIMMEL
+cordova2019_jakarta,2873,Bekasi,IDN,full_width_net,mass,2.9792,1,False,1269.8,1061.8,1351.5,64.128,without RIMMEL
+cordova2021_jakarta_covid,2864,Cilincing + Marunda,IDN,full_width_net,mass,2.2324,1,False,1301.7,522.5,233.7,10.986,without RIMMEL
+cordova2022_citarum,2968,Citarum,IDN,full_width_net,mass,2.5014,1,False,883.2,5653.1,6709,334.27,without RIMMEL
+cordova2023_cimandiri,2353,Cimandiri,IDN,full_width_net,mass,2.0559,1,True,323.22,1541.4,1823.9,150.85,without RIMMEL
+gnann2026_cologne,24743,Rhine,DEU,collection_surface,mass,1.4772,1,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
+hurley2025_bago,16411,Bago,MMR,surface_visual,items,2.301,1,False,1389.6,76.431,4924,328.36,without RIMMEL
+kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
+mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,without RIMMEL
+mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,without RIMMEL
+mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,without RIMMEL
+other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,without RIMMEL
+other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,without RIMMEL
+other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,without RIMMEL
+pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,without RIMMEL
+pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,without RIMMEL
+procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,without RIMMEL
+schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,without RIMMEL
+vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,without RIMMEL
+vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,without RIMMEL
+vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
+vanemmerik2022_rhinemeuse,24722,Meuse,NLD,surface_visual,mass,0.8686,1,False,22.736,32.647,32770,408.93,without RIMMEL
+vanemmerik2022_rhinemeuse,24743,Rhine,NLD,surface_visual,mass,0.93415,1,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
+vanemmerik2023_meuseflood,24722,Meuse,NLD,surface_visual,items,3.0651,4,False,22.736,32.647,32770,408.93,without RIMMEL
+vanemmerik2026_estuaries,24743,Rhine,NLD,multi_depth,mass,1.6117,1,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
+vancalcar2019,23713,Tiber,ITA,surface_visual,items,1.7202,1,False,34.417,1.4436,16668,227.86,without RIMMEL
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,without RIMMEL
+vancalcar2019,2866,Pesanggrahan,IDN,surface_visual,items,3.9484,1,False,136.84,5.2655,55.3,2.648,without RIMMEL
+vancalcar2019,2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2796.7,799.97,623.7,33.125,without RIMMEL
+vancalcar2019,13392,Pahang,MYS,surface_visual,items,2.9085,1,False,618.02,2756.7,28865,897.64,without RIMMEL
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.3909,1,False,4027.3,3351.8,1.4431e+05,835.93,without RIMMEL
+vancalcar2019,24743,Rhine,NLD,surface_visual,items,1.942,1,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,without RIMMEL
+vancalcar2019,14525,Saigon,VNM,surface_visual,items,3.9669,1,False,4127.4,4978.4,29759,1278.3,without RIMMEL
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.8376,1,False,6.537,19.267,73249,553.52,without RIMMEL
+cleancurrents,15344,Lat Phrao canal (Chao Phraya),THA,collection_surface,mass,2.0449,5,True,1334.8,5614.2,22003,477.4,all sites (any basin share)
+cleancurrents,17321;17170,Red River (Song Hong),VNM,collection_surface,mass,0.55683,2,True,1910.6,16090,1.3885e+05,3554.9,all sites (any basin share)
+cleancurrents,20881,"Athi (Nairobi, Ngong)",KEN,collection_surface,mass,2.6408,5,True,21.13,36.207,38448,89.847,all sites (any basin share)
+cleancurrents,26817,Portoviejo,ECU,collection_surface,mass,0.14275,4,True,70.647,5.0883,2074.5,18.727,all sites (any basin share)
+cleancurrents,27357;28010,Juan Díaz,PAN,collection_surface,mass,1.9021,3,True,353.22,3.2614,160.2,12.502,all sites (any basin share)
+cleancurrents,28873;28860;28886;28889,Kingston Harbour gullies,JAM,collection_surface,mass,1.0539,1,True,682.7,7.1939,639.8,29.376,all sites (any basin share)
+cleancurrents,2968,Citarum,IDN,collection_surface,mass,2.4549,4,True,883.2,5653.1,6709,334.27,all sites (any basin share)
+cleancurrents,29954,Tijuana (Los Laureles Canyon),MEX,collection_surface,mass,1.4437,5,True,73.62,0.004389,4432,8.409,all sites (any basin share)
+cordova2019_jakarta,2861;2862;2855;2864,Angke+Pluit+Ciliwung+Kali Item+Koja+Cilincing+Marunda,IDN,full_width_net,mass,3.114,1,False,5750.3,1810.3,623.7,106.43,all sites (any basin share)
+cordova2019_jakarta,2866,Dadap,IDN,full_width_net,mass,2.895,1,False,136.84,5.2655,55.3,2.648,all sites (any basin share)
+cordova2019_jakarta,2873,Bekasi,IDN,full_width_net,mass,2.9792,1,False,1269.8,1061.8,1351.5,64.128,all sites (any basin share)
+cordova2021_jakarta_covid,2864,Cilincing + Marunda,IDN,full_width_net,mass,2.2324,1,False,1301.7,522.5,233.7,10.986,all sites (any basin share)
+cordova2022_citarum,2968,Citarum,IDN,full_width_net,mass,2.5014,1,False,883.2,5653.1,6709,334.27,all sites (any basin share)
+cordova2023_cimandiri,2353,Cimandiri,IDN,full_width_net,mass,2.0559,1,True,323.22,1541.4,1823.9,150.85,all sites (any basin share)
+gnann2026_cologne,24743,Rhine,DEU,collection_surface,mass,1.4772,1,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
+hurley2025_bago,16411,Bago,MMR,surface_visual,items,2.301,1,False,1389.6,76.431,4924,328.36,all sites (any basin share)
+kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.285,7,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
+mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,all sites (any basin share)
+mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,all sites (any basin share)
+mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,all sites (any basin share)
+other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,all sites (any basin share)
+other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,all sites (any basin share)
+other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,all sites (any basin share)
+pessenlehner2024_danube_at,24282,Danube,AUT,multi_depth,mass,1.1673,1,True,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
+pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,all sites (any basin share)
+pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,all sites (any basin share)
+procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
+rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,all sites (any basin share)
+rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,all sites (any basin share)
+rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,all sites (any basin share)
+rimmel2016_17,22882,Guadiana,PRT,surface_visual,mass,-0.15,1,False,0.43809,0.001292,66926,217.28,all sites (any basin share)
+rimmel2016_17,23184,Lis,PRT,surface_visual,mass,-1.605,1,False,1.4777,0.035278,836.2,11.111,all sites (any basin share)
+rimmel2016_17,23206;23208,Mondego,PRT,surface_visual,mass,-0.17,1,False,2.981,0.053766,6655.2,218.89,all sites (any basin share)
+rimmel2016_17,23459,Prego,PRT,surface_visual,mass,-0.905,1,False,0.44031,0.019015,23.6,0.671,all sites (any basin share)
+rimmel2016_17,23507,Valaderes,PRT,surface_visual,mass,-1.09,1,False,0.3277,0.006852,16.2,0.464,all sites (any basin share)
+rimmel2016_17,23543,Douro,PRT,surface_visual,mass,-0.455,1,False,12.478,,97238,674.46,all sites (any basin share)
+rimmel2016_17,23568,Leca,PRT,surface_visual,mass,-0.95,1,False,3.5622,0.12784,188.8,5.217,all sites (any basin share)
+rimmel2016_17,23621,Llobregat,ESP,surface_visual,mass,-0.225,1,False,8.1145,0.064562,5000.2,34.839,all sites (any basin share)
+rimmel2016_17,23626,Ave,PRT,surface_visual,mass,-0.74,1,False,9.6751,0.61233,1380.8,43.017,all sites (any basin share)
+rimmel2016_17,23652,Besos,ESP,surface_visual,mass,-0.41,1,False,13.109,0.022237,1031.3,8.759,all sites (any basin share)
+rimmel2016_17,23686,Chorokhi,GEO,surface_visual,mass,-0.34,1,False,84.368,8.708,22011,288.6,all sites (any basin share)
+rimmel2016_17,23717;23718,Drini,ALB,surface_visual,mass,0.17,1,False,95.591,0.88866,560.7,36.016,all sites (any basin share)
+rimmel2016_17,23728,Bojana,ALB,surface_visual,mass,-0.41,1,False,150.74,10.591,17226,471.33,all sites (any basin share)
+rimmel2016_17,23741,Natanebi,GEO,surface_visual,mass,-0.2,1,False,0.33844,4.1224,562.3,24.582,all sites (any basin share)
+rimmel2016_17,23788,Supsa,GEO,surface_visual,mass,-0.11,1,False,0.14282,5.726,1113.3,40.023,all sites (any basin share)
+rimmel2016_17,23806,Rioni,GEO,surface_visual,mass,-0.485,1,False,0.67478,19.007,13510,411.6,all sites (any basin share)
+rimmel2016_17,23860,Tet,FRA,surface_visual,mass,-0.695,1,False,2.3593,0.01266,1400.3,21.007,all sites (any basin share)
+rimmel2016_17,23961,Rhone,FRA,surface_visual,mass,-0.13,1,False,9.3951,0.035615,95894,1726.8,all sites (any basin share)
+rimmel2016_17,24017,Adour,FRA,surface_visual,mass,-0.095,1,False,9.5636,0.51305,16831,371.94,all sites (any basin share)
+rimmel2016_17,24063,Arno,ITA,surface_visual,mass,-1.21,1,False,17.567,0.37723,9149.8,134.34,all sites (any basin share)
+rimmel2016_17,24128,Magra,ITA,surface_visual,mass,-0.32,1,False,3.7911,0.14017,1671.4,53.503,all sites (any basin share)
+rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
+rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,all sites (any basin share)
+rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,all sites (any basin share)
+rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,all sites (any basin share)
+schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,all sites (any basin share)
+schoneichargent2020,24864,Weser,DEU,multi_depth,mass,0.045,1,False,19.078,55.313,44775,448.31,all sites (any basin share)
+schreyers2024_saigon,14525,Saigon,VNM,surface_visual,mass,2.7219,1,False,4127.4,4978.4,29759,1278.3,all sites (any basin share)
+vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
+vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,all sites (any basin share)
+vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
+vanemmerik2022_rhinemeuse,24722,Meuse,NLD,surface_visual,mass,0.8686,1,False,22.736,32.647,32770,408.93,all sites (any basin share)
+vanemmerik2022_rhinemeuse,24743,Rhine,NLD,surface_visual,mass,0.93415,1,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
+vanemmerik2022_rhinemeuse,24786,IJssel,NLD,surface_visual,mass,0.64877,1,False,23.659,19.589,10568,144.86,all sites (any basin share)
+vanemmerik2023_meuseflood,24722,Meuse,NLD,surface_visual,items,3.0651,4,False,22.736,32.647,32770,408.93,all sites (any basin share)
+vanemmerik2026_estuaries,14525,Saigon,VNM,surface_net,mass,3.843,1,False,4127.4,4978.4,29759,1278.3,all sites (any basin share)
+vanemmerik2026_estuaries,24743,Rhine,NLD,multi_depth,mass,1.6117,1,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
+vancalcar2019,23713,Tiber,ITA,surface_visual,items,1.7202,1,False,34.417,1.4436,16668,227.86,all sites (any basin share)
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,all sites (any basin share)
+vancalcar2019,2866,Pesanggrahan,IDN,surface_visual,items,3.9484,1,False,136.84,5.2655,55.3,2.648,all sites (any basin share)
+vancalcar2019,2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2796.7,799.97,623.7,33.125,all sites (any basin share)
+vancalcar2019,13392,Pahang,MYS,surface_visual,items,2.9085,1,False,618.02,2756.7,28865,897.64,all sites (any basin share)
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.3909,1,False,4027.3,3351.8,1.4431e+05,835.93,all sites (any basin share)
+vancalcar2019,24743,Rhine,NLD,surface_visual,items,1.942,1,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,all sites (any basin share)
+vancalcar2019,14525,Saigon,VNM,surface_visual,items,3.9669,1,False,4127.4,4978.4,29759,1278.3,all sites (any basin share)
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.8376,1,False,6.537,19.267,73249,553.52,all sites (any basin share)
