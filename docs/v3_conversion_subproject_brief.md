@@ -4,6 +4,24 @@ For: the orchestrating Claude (Claude Projects), which plans and monitors the wo
 Code and data changes go through Claude Code in the repo (`river-plastic-ranking`).
 Written 2026-12-09 at database state `b21782c`: 219 observations; model test 87 observations / 65 river units.
 
+## 0. Access rules (read first; they apply to every agent)
+
+- **Agents must not open the project repository** (GitHub `river-plastic-ranking`, any branch, raw files or
+  commits) **or its Zenodo release** (doi 10.5281/zenodo.24983625). Both contain the Meijer and Lebreton values for
+  every observation, and the model comparisons. Agents work only from the agent pack (`observations_blinded.csv`,
+  `sources.csv`, `README_for_agents.md`) and from the primary literature.
+- **Agents must not look up model outputs from anywhere else either:**
+  - Meijer et al. 2021 supplementary data or outlet maps;
+  - Lebreton et al. 2017 data;
+  - The Ocean Cleanup model pages;
+  - any paper's quoted "model predicts X t/yr for this river".
+  If a source paper quotes a model value next to the data, the agent ignores it and does not record it.
+- **Why:** the repository is public, so this blind holds only if every agent follows these rules. An agent that
+  sees model values while choosing a conversion can tune it, knowingly or not, toward the model. That would
+  invalidate the test the whole project exists to make.
+- **Code and data changes go through Pablo,** who passes them to Claude Code in the repo. Agents deliver CSV or
+  Markdown files and never commit anything.
+
 ## 1. Goal
 
 Make more of the V3 database usable for testing global river-plastic models (Meijer et al. 2021). Recover
@@ -37,8 +55,9 @@ If many agents try many conversions and keep whichever "works", the test is cont
 can make any number match Meijer (garden of forking paths). So:
 
 1. **Blind to the model.** No agent sees `meijer_ton_yr`, Lebreton values, or any comparison with a model while it
-   builds or selects an estimator. The repo's `observations_qc.csv` contains those columns: give agents a copy
-   with them removed. Explain why when handing it over: blinding is what keeps the model comparison honest.
+   builds or selects an estimator. Agents use `observations_blinded.csv`. It is built by
+   `scripts/v3_make_agent_pack.py`, which removes the model columns, the model outlet IDs and the model citations
+   in text, and replaces outlet IDs with opaque unit codes (U001…). See section 0.
 2. **Pre-register before fitting.** Each estimator family is written down first: its physics, its inputs, its
    free parameters and the data used to fit them. It is committed as a Markdown file before it is fitted.
 3. **Score only on held-out ground truth.** Ground truth means *weighed* mass, or a measured item mass, from paired
