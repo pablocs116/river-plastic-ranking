@@ -50,7 +50,7 @@ S17,Klang,Malaysia,extracted,vancalcar2019,round 6: Klang in van Calcar 2019 sup
 S18,Bago (Yangon trib.),Myanmar,extracted,hurley2025,items/h only,Medium
 S19,7 Japanese rivers (RiSIM),Japan,rejected,,RiSIM: absolute fluxes not published (M7),High (replaces Nihei model rows)
 S20,"Edo (Noda Br.), Ohori",Japan,rejected,,"Kataoka & Nihei 2020: method paper, per-width flux",Medium
-S21,Nakdong,South Korea,rejected,,"round 6: Korean-language report, not accessible",Medium
+S21,Nakdong,South Korea,data_request,,"round 7: Shin & Park 2020 (Korean Environ. Sci. Soc. conference abstract OD6, koreascience CFKO202033853726592) has no numbers; no follow-up paper found (OpenAlex). Values need a request to K-water (J.-K. Shin)",Medium
 S22,Klang,Malaysia,data_request,,Klang Interceptors 002/005: only a 2020 media rate (~30 t/day garbage); per-site catch needs The Ocean Cleanup data request (see N22),Medium
 S23,Trombay & Malad creeks,India,rejected,,"total waste, no period",Low (only South Asian number)
 S24,Bali / East Java small rivers,Indonesia,rejected,,no per-river split,Low (no per-river split)
@@ -75,9 +75,9 @@ N2,Saigon (Thu Thiem),VNM,extracted,schreyers2024,"Schreyers et al. 2024 HESS 28
 N3,Saigon + Rhine net transport,VNM/NLD,extracted,vanemmerik2026,Saigon 2018 nets 7458 +/- 2255 t/yr; Rhine 2018 nets (3 depths) 58 +/- 22 t/yr; user download,search 2026-12-08
 N4,"Sabaki, Tana",KEN,rejected,,"thesis (Kenya): loads computed through the net opening only (Eq. 5), not the river cross-section: 22-28 kg/yr",search 2026-12-08
 N5,"Jakarta Bay outlets (PPE, 2020)",IDN,extracted,cordova2021,"Cilincing + Marunda 2020 nets, 0.13 t/day; user download",search 2026-12-08
-N6,Pulauan,PHL,rejected,,not retrievable (publisher page missing; user could not find it),search 2026-12-08
+N6,Pulauan,PHL,extracted,requiron2022,"round 7 (user download): items/h only, 1,636 items in 20 h at Pulauan Bridge, Jul 2021 (81.8 items/h computed)",search 2026-12-08
 N7,Ganges basin,IND,rejected,,"land-litter transects, not a river flux; user download",search 2026-12-08
-N8,Lower Mekong monitoring,KHM/LAO/THA/VNM,rejected,,not retrievable (MRC resource page missing),search 2026-12-08
+N8,Lower Mekong monitoring,KHM/LAO/THA/VNM,extracted,mrc2022,"round 7 (user download): Can Tho 2.16 t/day plastic (Fig. 5.3, secondary synthesis of UNEP CounterMEASURE II; net scaled by width/depth, 1 dry-season week); other sites pieces/m2/h only",search 2026-12-08
 N9,yearly river loads method,-,rejected,,"Oswald 2026 (WASP 237:1154): Rhine/Meuse yearly loads in items and m2 only (e.g. Lobith 331 million items/yr), no mass",Low (read 2026-12-08)
 N10,Pulot,PHL,rejected,,"items/h only (2.5 items/h), authors state no mass possible",search 2026-12-08
 N11,Hau (Mekong delta),VNM,rejected,,"one net 12 m from the bank, one day, catch not scaled to width",search 2026-12-08

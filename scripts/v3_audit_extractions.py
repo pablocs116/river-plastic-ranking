@@ -42,6 +42,8 @@ SRC = {
     'pinto2024': 'manual/round6/10.1016_j.marpolbul.2023.115813.pdf',
     'pogojeva2023': 'manual/round6/10.3390_jmse11010105.pdf',
     'vancalcar2019': 'manual/round6/vancalcar2019/ERL_14_12_124051_suppdata.xlsx',
+    'requiron2022': 'manual/round7/n6/pulauan.pdf',
+    'mrc2022': 'manual/round7/n8/PlasticReport2022-1.pdf',
 }
 _cache = {}
 # rows checked by hand on 2026-12-08 (value or bound not found automatically, or bounds derived from +/- SD)
@@ -55,6 +57,8 @@ MANUAL = {
     'hurley2025_bago_downstream': 'Table 2: 3.34 +/- 3.22 items/min x 60',
     'vanemmerik2026_saigon_nets': 'bounds = 7458 +/- 2255 t/yr (+/- SE, Discussion)',
     'mekong2023_tonlesap_dry': 'Sec. 3: 2.1 x 10^1 - 0.4 x 10^3 kg/day (printed with a different exponent)',
+    'requiron2022_pulauan': 'computed: 1,636 items over 20 observation hours (Results, Macroplastic Litter Flux)',
+    'mrc2022_cantho': 'figure: Fig. 5.3 image (p. 54), "2.16 ton / day" for Can Tho; read by Claude from the embedded image',
     'pessenlehner2024_aschach_gt5mm': 'computed: total plastic 9.4 minus microplastic 4.3 t/yr (both means, Sec. 3.3)',
     'pessenlehner2024_hainburg_gt5mm': 'computed: total plastic 24.7 minus microplastic 10.0 t/yr (both means, Sec. 3.3)',
     'procop2024_moldovaveche': 'bounds by subtraction: total 93-101 minus MiPs 46-51 t/yr (Results)',

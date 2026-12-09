@@ -1515,3 +1515,27 @@ Schreyers) from weighed catches.
     item-to-mass conversion. The −0.63 for converted counts shows the method part is large.
   - Per-source residuals are still large: van der Wal 2015 −1.21, Clean Currents +0.83.
   - Only 14 sources, and Stibora is 35 of the 62 units.
+
+## V3 literature round 7: user downloads of blocked sources (2026-12-09, working copy)
+
+Files are in `data/raw/v3/manual/round7/` (gitignored).
+
+- **N6 Pulauan** (Requiron & Bacosa 2022, Philipp. J. Sci. 151:1211) → `requiron2022_pulauan`.
+  - Visual counts at Pulauan Bridge (~300 m from the mouth, 60 m wide), 2 × 1 h per day, 2–11 Jul 2021.
+  - 1,636 items in 20 h = 81.8 items/h (computed; morning 128, afternoon 36).
+  - Tidal: both flow directions counted.
+  - Items only. The coordinates are the river's approximate ones as printed, so the site is unmatched.
+- **N8 MRC 2022** (Lower Mekong riverine plastic report, doi 10.52107/mrc.aqrsb2) → `mrc2022_cantho`.
+  - Value: Can Tho (Hau/Bassac) 2.16 t/day of plastic, read from the Fig. 5.3 image (tier C, `figure_read`).
+  - Method: a net 8 m wide, 1 dry-season week (Mar–Apr 2020), scaled by an "estimated river width and depth"
+    that is not documented.
+  - This is a secondary synthesis of UNEP CounterMEASURE II. The other sites are pieces/m²/h of net area only.
+  - **Excluded from the model test** (override `exclude`): it lies inside the multi-mouth Mekong delta, and
+    HydroRIVERS routes the whole Mekong down one distributary (774,000 km²). Same policy as the Phnom Penh rows.
+  - The ERA5 dry-season factor would also have multiplied it by 7.4 (to 5,800 t/yr).
+- **S21 Nakdong**: the source is Shin & Park 2020, a one-page Korean conference abstract (K-water / Konkuk
+  University). It has no numbers, and OpenAlex finds no follow-up paper. Status changed to `data_request` (K-water).
+  - The user also downloaded Eo et al. 2019 (Nakdong *microplastic* annual load, 53 t/yr, >20 µm) and Kim & Kim
+    2023 (estuary geomorphology). Neither is a macroplastic flux; neither was added.
+- **A9 Tanzania** (issuu River Trap report): waiting for the user's screenshots.
+- Totals: 212 observations, 30 sources, 92 rivers, 33 countries. The model test is unchanged (85 obs / 63 units).
