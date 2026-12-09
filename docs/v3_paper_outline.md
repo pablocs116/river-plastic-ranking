@@ -156,11 +156,7 @@ inputs: HydroRIVERS, ERA5-Land, Meijer et al. 2021 (figshare 14515590), Lebreton
 - [ ] At v3.1.0: rerun `v3_accuracy.py` (leave-one-source-out), `v3_rank_tests.py` and `v3_along_river.py`. Then
   decide whether 4.6 becomes the main validation result. If so, consider a hierarchical model (source random
   effects + method offsets + censoring) to give the level correction a predictive interval for new rivers.
-- [ ] **PENDING (major): Portoviejo, Ecuador (D6).**
-  - Weighed Azure-barrier catches, 2021–22: Harvard Dataverse 10.7910/DVN/W1QS11 / NERC EIDC
-    10.5285/e78e1cef-e30b-4313-8733-c03e1a7b7b2f.
-  - The download fails both for scripts and for the user. Retry, or ask the authors.
-  - Louhajang, Bangladesh (D7, Dataverse G8BXMR) is pending for the same reason.
+- [x] Portoviejo, Ecuador (D6): added as `pinheiro2025` (EIDC data; the paper's 6.2 t of plastic is not reproducible from it). Louhajang (D7): no data, rejected.
 - [ ] Cite and contrast Stibora et al. 2026, "Harmonizing riverine micro- and macroplastic transport measurements"
   (Zenodo 10.5281/zenodo.24723905; same European rivers, kg/yr ranges) in the introduction and discussion.
 - [ ] Supplement: per-observation table, matching decisions, screening log, audit table.

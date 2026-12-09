@@ -44,6 +44,7 @@ SRC = {
     'vancalcar2019': 'manual/round6/vancalcar2019/ERL_14_12_124051_suppdata.xlsx',
     'requiron2022': 'manual/round7/n6/pulauan.pdf',
     'jia2025': 'manual/zenodo/jia2025/jia2025.pdf',
+    'pinheiro2025': 'portoviejo/paper/epmc.xml',
     'meijer2020motagua': 'manual/datasets/motagua/motagua.xlsx',
     'mrc2022': 'manual/round7/n8/PlasticReport2022-1.pdf',
 }
@@ -60,6 +61,8 @@ MANUAL = {
     'vanemmerik2026_saigon_nets': 'bounds = 7458 +/- 2255 t/yr (+/- SE, Discussion)',
     'mekong2023_tonlesap_dry': 'Sec. 3: 2.1 x 10^1 - 0.4 x 10^3 kg/day (printed with a different exponent)',
     'eco2024_feza': 'computed: 63 kg plastic (p. 4 bar chart: 32+17+8+5+1 kg) / 31 days; read from user screenshots (issuu viewer, no text layer)',
+    'pinheiro2025_portoviejo_2022': 'computed: 2022 plastic OSPAR categories 554.1 kg + 0.09 x filled bags 7,208.8 kg',
+    'pinheiro2025_portoviejo_paper': 'computed: paper 6.2 t / 2 yr (Abstract)',
     'meijer2020_motagua_morales': 'computed: May-Oct 2019 monthly fluxes summed (586.26 t) / 184 days',
     'meijer2020_motagua_meijer_si': 'computed: 7 monthly fluxes (625.96 t) x 12/7; equals Meijer 2021 SI S3 (1,072.97 t/yr)',
     'jia2025_binhloi': 'figure: Fig. 11 bar label 3340 items/h (human counting); read by Claude from the embedded image',

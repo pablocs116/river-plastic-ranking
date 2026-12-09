@@ -163,3 +163,5 @@ jia2025_thuthiem,jia2025,items/h,2885,,,body,1,"es for these 5 days in September
 jia2025_binhloi,jia2025,items/h,3340,,,,,,n/a,,n/a,,ok_manual,,figure: Fig. 11 bar label 3340 items/h (human counting); read by Claude from the embedded image
 meijer2020_motagua_morales,meijer2020motagua,t/day,3.186,,,,,,n/a,,n/a,,ok_manual,,computed: May-Oct 2019 monthly fluxes summed (586.26 t) / 184 days
 meijer2020_motagua_meijer_si,meijer2020motagua,t/yr,1073.1,,,,,,n/a,,n/a,,ok_manual,,"computed: 7 monthly fluxes (625.96 t) x 12/7; equals Meijer 2021 SI S3 (1,072.97 t/yr)"
+pinheiro2025_portoviejo_2022,pinheiro2025,t/yr,1.203,,,,,,n/a,,n/a,,ok_manual,,"computed: 2022 plastic OSPAR categories 554.1 kg + 0.09 x filled bags 7,208.8 kg"
+pinheiro2025_portoviejo_paper,pinheiro2025,t/yr,3.1,,,body,1,erage wind direction 2021 Jan 0.65 ± 0.18 18.08 ± 7.65 4.99 ± 5.24 195.28 ± 25.79 22.91 ± 3.10 25.9 1.8 N Feb 0.98 ± 0.14 32.69 ± 16.48 2.84 ± 4.16 21,n/a,,n/a,,ok_manual,,computed: paper 6.2 t / 2 yr (Abstract)

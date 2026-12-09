@@ -1625,3 +1625,40 @@ None of these adds a new observation. They are logged as D2–D5 in `lit_candida
 **PENDING (major): D6 Portoviejo, Ecuador.** Weighed barrier catches, 2021–22. Harvard Dataverse and NERC EIDC both
 fail, for scripts and so far for the user. Retry by hand or contact the authors (Exeter). D7 Louhajang (Bangladesh)
 is pending for the same reason.
+
+**Portoviejo, Ecuador (D6 → `pinheiro2025`)** and **Louhajang, Bangladesh (D7)**
+
+How the files were found:
+- Both Harvard Dataverse records are deaccessioned.
+- Portoviejo moved to NERC EIDC (OGL licence); Claude Desktop downloaded it to `data/raw/v3/portoviejo/`.
+- The paper (Pinheiro et al. 2025, J. Ind. Ecol., open access) comes from the Europe PMC full-text XML
+  (`portoviejo/paper/epmc.xml`). The PMC HTML page serves a JavaScript challenge.
+
+The data:
+- Weekly weighed catches by OSPAR category from the Azure floating barrier, 2021–22, at Portoviejo city.
+- 13.9 t in all, 87 % of it filled bags of household waste (direct dumping).
+
+The paper's plastic figure is not reproducible:
+- The paper reports 6.2 t of plastic over 2 years: 5.1 t of OSPAR plastic items plus 1.09 t from the bags
+  (9 % household plastic share).
+- In the EIDC data the plastic categories sum to only **911 kg** over 2021–22.
+- The paper also labels the yearly *total litter* (5.7, 8.1 t) as plastic.
+
+Rows:
+- Primary: `pinheiro2025_portoviejo_2022` = 2022 plastic categories 554 kg + 9 % × filled bags 7,209 kg
+  = **1.20 t/yr**. Flagged lower bound (`capture_device_lower_bound=y`): the barrier is removed at stage
+  > 4.5 m (Mar–Apr), there is no weekend collection, and the barrier's share of the width is not reported.
+- Variant: the paper's 3.1 t/yr.
+
+Match and model comparison:
+- Snap 3.7 km; 1,236 km² upstream (60 % of the basin; Poza Honda dam upstream); 26 km from the mouth,
+  where the paper says ~25.
+- Meijer 70.6 t/yr, so observed / Meijer ≈ 0.017 (−1.77 dex). Even the paper's own value is 23× below
+  Meijer.
+- This is the first South American river in the test; the paper notes that Meijer has none in its
+  calibration.
+
+Louhajang (D7) is rejected: the deposit never had files. The abstract gives 7.58 kg and 515 items in total.
+Summary in `data/raw/v3/louhajang/README.md`.
+
+Totals: 219 observations; model test 87 obs / 65 units.
