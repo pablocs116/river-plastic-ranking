@@ -16,12 +16,18 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,main (mass campaigns)
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,main (mass campaigns)
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,main (mass campaigns)
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,main (mass campaigns)
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,main (mass campaigns)
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,main (mass campaigns)
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,main (mass campaigns)
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,main (mass campaigns)
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,main (mass campaigns)
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,main (mass campaigns)
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,main (mass campaigns)
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,main (mass campaigns)
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,main (mass campaigns)
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,main (mass campaigns)
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,main (mass campaigns)
 rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,main (mass campaigns)
 rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,main (mass campaigns)
 rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,main (mass campaigns)
@@ -50,7 +56,16 @@ rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.
 rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,main (mass campaigns)
 rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,main (mass campaigns)
 rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,main (mass campaigns)
+sari2022_jakarta,2861;2862,Grogol,IDN,collection_surface,mass,1.9221,1,True,2802.5,799.97,623.7,66.25,main (mass campaigns)
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,main (mass campaigns)
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,main (mass campaigns)
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,main (mass campaigns)
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,main (mass campaigns)
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,main (mass campaigns)
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,main (mass campaigns)
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.5332,3,False,6.537,19.267,73249,553.52,main (mass campaigns)
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,main (mass campaigns)
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,main (mass campaigns)
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,main (mass campaigns)
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,main (mass campaigns)
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,main (mass campaigns)
@@ -75,12 +90,18 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,main + van Calcar (items)
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,main + van Calcar (items)
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,main + van Calcar (items)
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,main + van Calcar (items)
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,main + van Calcar (items)
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,main + van Calcar (items)
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,main + van Calcar (items)
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,main + van Calcar (items)
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,main + van Calcar (items)
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,main + van Calcar (items)
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,main + van Calcar (items)
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,main + van Calcar (items)
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,main + van Calcar (items)
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,main + van Calcar (items)
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,main + van Calcar (items)
 rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,main + van Calcar (items)
 rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,main + van Calcar (items)
 rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,main + van Calcar (items)
@@ -109,7 +130,16 @@ rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.
 rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,main + van Calcar (items)
 rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,main + van Calcar (items)
 rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,main + van Calcar (items)
+sari2022_jakarta,2861;2862,Grogol,IDN,collection_surface,mass,1.9221,1,True,2802.5,799.97,623.7,66.25,main + van Calcar (items)
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,main + van Calcar (items)
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,main + van Calcar (items)
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,main + van Calcar (items)
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,main + van Calcar (items)
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,main + van Calcar (items)
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,main + van Calcar (items)
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.5332,3,False,6.537,19.267,73249,553.52,main + van Calcar (items)
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,main + van Calcar (items)
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,main + van Calcar (items)
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,main + van Calcar (items)
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,main + van Calcar (items)
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,main + van Calcar (items)
@@ -138,12 +168,17 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,without capture devices
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,without capture devices
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,without capture devices
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,without capture devices
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,without capture devices
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,without capture devices
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,without capture devices
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,without capture devices
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,without capture devices
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,without capture devices
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,without capture devices
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,without capture devices
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,without capture devices
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,without capture devices
 rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,without capture devices
 rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,without capture devices
 rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,without capture devices
@@ -173,6 +208,14 @@ rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.
 rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,without capture devices
 rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,without capture devices
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,without capture devices
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,without capture devices
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,without capture devices
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,without capture devices
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,without capture devices
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,without capture devices
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.5332,3,False,6.537,19.267,73249,553.52,without capture devices
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,without capture devices
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,without capture devices
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,without capture devices
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,without capture devices
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,without capture devices
@@ -207,13 +250,28 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,without RIMMEL
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,without RIMMEL
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,without RIMMEL
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,without RIMMEL
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,without RIMMEL
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,without RIMMEL
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,without RIMMEL
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,without RIMMEL
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,without RIMMEL
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,without RIMMEL
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,without RIMMEL
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,without RIMMEL
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,without RIMMEL
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,without RIMMEL
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,without RIMMEL
+sari2022_jakarta,2861;2862,Grogol,IDN,collection_surface,mass,1.9221,1,True,2802.5,799.97,623.7,66.25,without RIMMEL
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,without RIMMEL
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,without RIMMEL
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,without RIMMEL
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,without RIMMEL
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,without RIMMEL
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,without RIMMEL
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.5332,3,False,6.537,19.267,73249,553.52,without RIMMEL
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,without RIMMEL
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,without RIMMEL
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,without RIMMEL
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,without RIMMEL
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,without RIMMEL
@@ -247,17 +305,24 @@ cordova2022_citarum,2968,Citarum,IDN,full_width_net,mass,2.5014,1,False,883.2,56
 cordova2023_cimandiri,2353,Cimandiri,IDN,full_width_net,mass,2.0559,1,True,323.22,1541.4,1823.9,150.85,all sites (any basin share)
 gnann2026_cologne,24743,Rhine,DEU,collection_surface,mass,1.4772,1,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
 hurley2025_bago,16411,Bago,MMR,surface_visual,items,2.301,1,False,1389.6,76.431,4924,328.36,all sites (any basin share)
+jia2025_saigon,14525,Saigon,VNM,surface_visual,items,3.4919,2,False,4127.4,4978.4,29759,1278.3,all sites (any basin share)
 kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.285,7,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,all sites (any basin share)
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,all sites (any basin share)
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,all sites (any basin share)
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,all sites (any basin share)
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,all sites (any basin share)
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,all sites (any basin share)
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,all sites (any basin share)
 pessenlehner2024_danube_at,24282,Danube,AUT,multi_depth,mass,1.1673,1,True,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,all sites (any basin share)
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,all sites (any basin share)
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,all sites (any basin share)
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,all sites (any basin share)
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,all sites (any basin share)
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,all sites (any basin share)
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,all sites (any basin share)
 rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,all sites (any basin share)
 rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,all sites (any basin share)
 rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,all sites (any basin share)
@@ -286,9 +351,19 @@ rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.
 rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,all sites (any basin share)
 rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,all sites (any basin share)
 rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,all sites (any basin share)
+sari2022_jakarta,2861;2862,Pesanggrahan,IDN,collection_surface,mass,1.4966,2,True,2802.5,799.97,623.7,66.25,all sites (any basin share)
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,all sites (any basin share)
 schoneichargent2020,24864,Weser,DEU,multi_depth,mass,0.045,1,False,19.078,55.313,44775,448.31,all sites (any basin share)
 schreyers2024_saigon,14525,Saigon,VNM,surface_visual,mass,2.7219,1,False,4127.4,4978.4,29759,1278.3,all sites (any basin share)
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,all sites (any basin share)
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,all sites (any basin share)
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,all sites (any basin share)
+vancalcar2019,14525,Saigon,VNM,surface_visual,items,4.0286,2,False,4127.4,4978.4,29759,1278.3,all sites (any basin share)
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,all sites (any basin share)
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,all sites (any basin share)
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.4512,4,False,6.537,19.267,73249,553.52,all sites (any basin share)
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,all sites (any basin share)
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,all sites (any basin share)
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,all sites (any basin share)
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,all sites (any basin share)
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,all sites (any basin share)
@@ -325,13 +400,28 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,RIMMEL as raw counts (reported items/h)
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,RIMMEL as raw counts (reported items/h)
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,RIMMEL as raw counts (reported items/h)
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,RIMMEL as raw counts (reported items/h)
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,RIMMEL as raw counts (reported items/h)
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,RIMMEL as raw counts (reported items/h)
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,RIMMEL as raw counts (reported items/h)
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,RIMMEL as raw counts (reported items/h)
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,RIMMEL as raw counts (reported items/h)
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,RIMMEL as raw counts (reported items/h)
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,RIMMEL as raw counts (reported items/h)
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,RIMMEL as raw counts (reported items/h)
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,RIMMEL as raw counts (reported items/h)
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,RIMMEL as raw counts (reported items/h)
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,RIMMEL as raw counts (reported items/h)
+sari2022_jakarta,2861;2862,Grogol,IDN,collection_surface,mass,1.9221,1,True,2802.5,799.97,623.7,66.25,RIMMEL as raw counts (reported items/h)
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,RIMMEL as raw counts (reported items/h)
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,RIMMEL as raw counts (reported items/h)
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,RIMMEL as raw counts (reported items/h)
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,RIMMEL as raw counts (reported items/h)
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,RIMMEL as raw counts (reported items/h)
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,RIMMEL as raw counts (reported items/h)
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.5332,3,False,6.537,19.267,73249,553.52,RIMMEL as raw counts (reported items/h)
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,RIMMEL as raw counts (reported items/h)
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,RIMMEL as raw counts (reported items/h)
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,RIMMEL as raw counts (reported items/h)
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,RIMMEL as raw counts (reported items/h)
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,RIMMEL as raw counts (reported items/h)
@@ -394,13 +484,28 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,RIMMEL as raw counts per observed track
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,RIMMEL as raw counts per observed track
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,RIMMEL as raw counts per observed track
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,RIMMEL as raw counts per observed track
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,RIMMEL as raw counts per observed track
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,RIMMEL as raw counts per observed track
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,RIMMEL as raw counts per observed track
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,RIMMEL as raw counts per observed track
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,RIMMEL as raw counts per observed track
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,RIMMEL as raw counts per observed track
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,RIMMEL as raw counts per observed track
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,RIMMEL as raw counts per observed track
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,RIMMEL as raw counts per observed track
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,RIMMEL as raw counts per observed track
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,RIMMEL as raw counts per observed track
+sari2022_jakarta,2861;2862,Grogol,IDN,collection_surface,mass,1.9221,1,True,2802.5,799.97,623.7,66.25,RIMMEL as raw counts per observed track
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,RIMMEL as raw counts per observed track
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,RIMMEL as raw counts per observed track
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,RIMMEL as raw counts per observed track
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,RIMMEL as raw counts per observed track
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,RIMMEL as raw counts per observed track
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,RIMMEL as raw counts per observed track
+vancalcar2019,24512,Seine,FRA,surface_visual,items,2.5332,3,False,6.537,19.267,73249,553.52,RIMMEL as raw counts per observed track
+vancalcar2019,2855,Ciliwung,IDN,surface_visual,items,4.1946,1,False,1646.2,487.8,467.5,29.19,RIMMEL as raw counts per observed track
+vancalcar2019,2861;2862,Ciliwung,IDN,surface_visual,items,4.3186,1,False,2802.5,799.97,623.7,66.25,RIMMEL as raw counts per observed track
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,RIMMEL as raw counts per observed track
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,RIMMEL as raw counts per observed track
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,RIMMEL as raw counts per observed track
@@ -463,12 +568,18 @@ kuizenga2023_rhine,24743,Oude Maas,NLD,surface_visual,items,2.5916,4,False,56.19
 mani2026_threerivers,15365,Chao Phraya,THA,camera,mass,2.8502,1,False,4027.3,3351.8,1.4431e+05,835.93,van Calcar firm links only
 mani2026_threerivers,20038,Umgeni,ZAF,camera,mass,0.95904,1,False,380.28,156.36,4473,25.734,van Calcar firm links only
 mani2026_threerivers,29182;29183,Ozama,DOM,camera,mass,1.9455,1,False,2180.5,0.47662,3404.5,132.93,van Calcar firm links only
+meijer2020_motagua,28545,Motagua,GTM,surface_visual,mass,2.9704,1,False,232.13,2812.6,16329,310.74,van Calcar firm links only
 other_huveane,23920,Huveane,FRA,unknown,mass,0.21,1,False,15.108,0.004846,493.3,7.235,van Calcar firm links only
 other_seine,24512,Seine,FRA,surface_visual,mass,0.84,1,False,6.537,19.267,73249,553.52,van Calcar firm links only
 other_tiber,23713,Tiber,ITA,unknown,mass,-0.175,1,False,34.417,1.4436,16668,227.86,van Calcar firm links only
+pinheiro2025_portoviejo,26817,Portoviejo,ECU,collection_surface,mass,0.080266,1,True,70.647,5.0883,2074.5,18.727,van Calcar firm links only
 pinto2023_odaw,21576,Odaw,GHA,surface_visual,mass,1.6361,1,False,1300,8.4856,260.4,0.914,van Calcar firm links only
 pinto2024_odaw,21576,Odaw,GHA,surface_visual,items,2.9494,1,False,1300,8.4856,260.4,0.914,van Calcar firm links only
+pogojeva2023_ne_blacksea,24028,Matsesta,RUS,surface_visual,items,0.60206,1,False,0.80997,0.008311,67.6,2.758,van Calcar firm links only
+pogojeva2023_ne_blacksea,24044,Sochi,RUS,surface_visual,items,1,1,False,70.978,0.12852,296.6,13.842,van Calcar firm links only
+pogojeva2023_ne_blacksea,24430,Don,RUS,surface_visual,items,1.3617,1,False,35.523,62.763,4.3731e+05,963.1,van Calcar firm links only
 procop2024_danube_ro,24282,Danube,ROU,multi_depth,mass,0.97772,1,False,68.799,457.58,7.8675e+05,6745,van Calcar firm links only
+requiron2022_pulauan,9296,Pulauan,PHL,surface_visual,items,1.9128,1,False,219.39,24.366,408.3,12.242,van Calcar firm links only
 rimmel2016_17,22690,Lamas,TUR,surface_visual,mass,-1.305,1,False,3.0329,2.2263,1296,3.459,van Calcar firm links only
 rimmel2016_17,22705,Guadalete,ESP,surface_visual,mass,-1.105,1,False,1.8292,0.026263,3385.5,20.223,van Calcar firm links only
 rimmel2016_17,22735,Guadalhorce,ESP,surface_visual,mass,-0.19,1,False,1.239,0.38162,3319.4,19.958,van Calcar firm links only
@@ -497,7 +608,13 @@ rimmel2016_17,24282,Danube,UKR,surface_visual,mass,0.25,1,False,68.799,457.58,7.
 rimmel2016_17,24840;24841,Corrib,IRL,surface_visual,mass,-0.72,1,False,3.4881,0.21912,3057.1,204.75,van Calcar firm links only
 rimmel2016_17,24917,Hooksieler Binnentief,DEU,surface_visual,mass,-0.9,1,False,0.16301,0.017084,120.2,1.655,van Calcar firm links only
 rimmel2016_17,24996,Vistula,POL,surface_visual,mass,0.085,1,False,2.6416,3.6232,1.9263e+05,1102.6,van Calcar firm links only
+sari2022_jakarta,2861;2862,Grogol,IDN,collection_surface,mass,1.9221,1,True,2802.5,799.97,623.7,66.25,van Calcar firm links only
 schoneichargent2020,24861,Ems,DEU,multi_depth,mass,-0.325,1,False,6.3924,13.924,12102,175.28,van Calcar firm links only
+vancalcar2019,13361,Klang,MYS,surface_visual,items,3.5198,1,False,12816,5178,1254.9,64.383,van Calcar firm links only
+vancalcar2019,13390;13391;13392;13393,Pahang,MYS,surface_visual,items,2.9085,1,False,1237.8,2756.7,28865,3590.5,van Calcar firm links only
+vancalcar2019,13414,Kuantan,MYS,surface_visual,items,1.8573,1,False,2186.9,128.01,1684.8,86.519,van Calcar firm links only
+vancalcar2019,15365,Chao Phraya,THA,surface_visual,items,3.5592,2,False,4027.3,3351.8,1.4431e+05,835.93,van Calcar firm links only
+vancalcar2019,23961,Rhone,FRA,surface_visual,items,1.6415,1,False,9.3951,0.035615,95894,1726.8,van Calcar firm links only
 vanderwal2015_danube,24282,Danube,ROU,surface_net,mass,2.7557,1,False,68.799,457.58,7.8675e+05,6745,van Calcar firm links only
 vanderwal2015_po,24243,Po,ITA,surface_net,mass,1.8166,1,False,5.1067,61.367,73289,1840.6,van Calcar firm links only
 vanderwal2015_rhine,24743,Rhine,NLD,surface_net,mass,1.6064,2,False,56.19,1083.7,1.6301e+05,2451.1,van Calcar firm links only

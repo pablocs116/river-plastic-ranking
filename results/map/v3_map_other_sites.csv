@@ -18,6 +18,10 @@ odaw2023_A,Odaw,GHA,5.5686,-0.21775,odaw2023,surface_visual,mass,,kg/day,"Ring r
 odaw2023_B,Odaw,GHA,5.5566,-0.22124,odaw2023,surface_visual,mass,,kg/day,"Graphic road bridge, 3.5 km from mouth (non-tidal)",variant or upstream site of a unit already shown
 odaw2023_C,Odaw,GHA,5.5376,-0.2196,odaw2023,surface_visual,mass,,kg/day,"Guggisberg bridge, 0.9 km (tidal)",variant or upstream site of a unit already shown
 aisyah2022_citarum_mouth,Citarum,IDN,-5.9845,107.04,aisyah2022,surface_visual,items,,items/day,"Muara Gembong (Jokowi) bridge, downstream Citarum, 65 m wide",item counts only (no mass)
+sari2022_p1,Pesanggrahan,IDN,-6.2884,106.77,sari2022,collection_surface,mass,20,kg/day,P1 Sepolwan,variant or upstream site of a unit already shown
+sari2022_p2,Pesanggrahan,IDN,-6.2733,106.77,sari2022,collection_surface,mass,192,kg/day,P2 Deplu,variant or upstream site of a unit already shown
+sari2022_p3,Pesanggrahan,IDN,-6.2564,106.77,sari2022,collection_surface,mass,120,kg/day,P3 Makam Utama,variant or upstream site of a unit already shown
+sari2022_p4,Pesanggrahan,IDN,-6.2512,106.77,sari2022,collection_surface,mass,53,kg/day,P4 Blok Khusus,variant or upstream site of a unit already shown
 rosa2024_tamandare_dry,Tamandare,BRA,-1.462,-48.505,rosa2024,surface_visual,mass,0.071,kg/day,"Tamandare channel mouth bridge, Belem (~20 m wide; 3 km2 basin)",not matched to a model outlet
 rosa2024_tamandare_wet,Tamandare,BRA,-1.462,-48.505,rosa2024,surface_visual,mass,13.529,kg/day,"Tamandare channel mouth bridge, Belem (~20 m wide; 3 km2 basin)",not matched to a model outlet
 rosa2024_tucunduba_dry,Tucunduba,BRA,-1.476,-48.454,rosa2024,surface_visual,mass,4,kg/day,"Tucunduba channel mouth bridge, Belem (~20 m wide; 12 km2 basin)",not matched to a model outlet
@@ -61,7 +65,45 @@ vanemmerik2023_maastricht_base,Meuse,NLD,50.846,5.6973,vanemmerik2023,surface_vi
 vanemmerik2023_ravenstein_flood,Meuse,NLD,51.769,5.7358,vanemmerik2023,surface_visual,items,860,items/h,"Ravenstein, 131 km from mouth",item counts only (no mass)
 vanemmerik2023_ravenstein_base,Meuse,NLD,51.769,5.7358,vanemmerik2023,surface_visual,items,150,items/h,"Ravenstein, 131 km from mouth",item counts only (no mass)
 vanemmerik2023_moerdijk_flood,Meuse,NLD,51.718,4.6361,vanemmerik2023,surface_visual,items,1600,items/h,"Moerdijk, 49 km from mouth",item counts only (no mass)
+pinto2024_odaw_nonurban,Odaw,GHA,5.6676,-0.21395,pinto2024,surface_visual,items,66,items/h,"non-urban riverine zone, bridges 1-4 (13.6-22.7 km from mouth)",item counts only (no mass)
+pinto2024_odaw_urban,Odaw,GHA,5.5907,-0.21773,pinto2024,surface_visual,items,937,items/h,"urban riverine zone, bridges 5-7 (5.1-10 km from mouth)",item counts only (no mass)
+pinto2024_odaw_bridge6,Odaw,GHA,5.5907,-0.21773,pinto2024,surface_visual,items,1125,items/h,"bridge 6, 7.4 km from mouth",item counts only (no mass)
 pinto2024_odaw_bridge7,Odaw,GHA,5.5686,-0.21775,pinto2024,surface_visual,items,890,items/h,"bridge 7, 5.1 km from mouth (Ring road bridge as in odaw2023_A)",item counts only (no mass)
+pogojeva2023_don,Don,RUS,47.214,39.722,pogojeva2023,surface_visual,items,23,items/h,bridge nearest the estuary (220 m wide; 70 m observation track),item counts only (no mass)
+pogojeva2023_sochi,Sochi,RUS,43.583,39.715,pogojeva2023,surface_visual,items,10,items/h,"platform nearest the mouth, Sochi",item counts only (no mass)
+pogojeva2023_matsesta,Matsesta,RUS,43.543,39.791,pogojeva2023,surface_visual,items,4,items/h,"platform nearest the mouth, Sochi",item counts only (no mass)
+vancalcar2019_tiber_fiumicino,Tiber,ITA,41.771,12.228,vancalcar2019,surface_visual,items,52.5,items/h,"Fiumicino, 1 km from mouth",item counts only (no mass)
+vancalcar2019_rhine_erasmusbrug,Rhine,NLD,51.909,4.4867,vancalcar2019,surface_visual,items,87.5,items/h,"Erasmusbrug, 30 km from mouth",item counts only (no mass)
+vancalcar2019_seine_villeneuve_le_roi,Seine,FRA,48.728,2.4439,vancalcar2019,surface_visual,items,160.5,items/h,"Villeneuve-le-Roi, 367 km from mouth",item counts only (no mass)
+vancalcar2019_seine_triel,Seine,FRA,48.979,2.0015,vancalcar2019,surface_visual,items,602,items/h,"Triel, 268 km from mouth",item counts only (no mass)
+vancalcar2019_seine_meulan_en_yvelines,Seine,FRA,49,1.9075,vancalcar2019,surface_visual,items,96,items/h,"Meulan-en-Yvelines, 260 km from mouth",item counts only (no mass)
+vancalcar2019_seine_rouen,Seine,FRA,49.44,1.0808,vancalcar2019,surface_visual,items,688,items/h,"Rouen, 113 km from mouth",item counts only (no mass)
+vancalcar2019_rhone_arles,Rhone,FRA,43.675,4.6186,vancalcar2019,surface_visual,items,43.8,items/h,"Arles, 50 km from mouth",item counts only (no mass)
+vancalcar2019_saigon_thu_thiem,Saigon,VNM,10.786,106.72,vancalcar2019,surface_visual,items,9266,items/h,"Thu Thiem, 60 km from mouth",item counts only (no mass)
+vancalcar2019_thi_nghe_cau_nguyen_huu_canh,Thi Nghe,VNM,10.788,106.71,vancalcar2019,surface_visual,items,5653.5,items/h,"Cau Nguyen Huu Canh, 63 km from mouth",item counts only (no mass)
+vancalcar2019_tan_thuan_cau_tan_tuan,Tan Thuan,VNM,10.755,106.72,vancalcar2019,surface_visual,items,2463,items/h,"Cau Tan Tuan, 56 km from mouth",item counts only (no mass)
+vancalcar2019_saigon_saigon,Saigon,VNM,10.799,106.73,vancalcar2019,surface_visual,items,12309,items/h,"Saigon, 62 km from mouth",item counts only (no mass)
+vancalcar2019_can_tho_quang_trung,Can Tho,VNM,10.024,105.78,vancalcar2019,surface_visual,items,2086,items/h,"Quang Trung, 80 km from mouth",item counts only (no mass)
+vancalcar2019_rach_cai_khe_cau_di_bo_ben_ninh_kieu,Rach Cai Khe,VNM,10.034,105.79,vancalcar2019,surface_visual,items,491,items/h,"Cau Di Bo Ben Ninh Kieu, 78 km from mouth",item counts only (no mass)
+vancalcar2019_ciliwung_bkb_angke,Ciliwung,IDN,-6.1135,106.77,vancalcar2019,surface_visual,items,20828,items/h,"BKB-Angke, 2 km from mouth",item counts only (no mass)
+vancalcar2019_ciliwung_haryono,Ciliwung,IDN,-6.2436,106.87,vancalcar2019,surface_visual,items,15654,items/h,"Haryono, 17 km from mouth",item counts only (no mass)
+vancalcar2019_pesanggrahan_cengkareng_kapuk,Pesanggrahan,IDN,-6.111,106.74,vancalcar2019,surface_visual,items,8880.5,items/h,"Cengkareng Kapuk, 2 km from mouth",item counts only (no mass)
+vancalcar2019_bkt_bkt_mouth,BKT,IDN,-6.116,106.96,vancalcar2019,surface_visual,items,10625,items/h,"BKT mouth, 2 km from mouth",item counts only (no mass)
+vancalcar2019_chao_phraya_ratchawithi,Chao Phraya,THA,13.781,100.5,vancalcar2019,surface_visual,items,5340,items/h,"Ratchawithi, 30 km from mouth",item counts only (no mass)
+vancalcar2019_chao_phraya_mahaisawan,Chao Phraya,THA,13.701,100.49,vancalcar2019,surface_visual,items,2460,items/h,"Mahaisawan, 22 km from mouth",item counts only (no mass)
+vancalcar2019_klang_klang,Klang,MYS,3.0451,101.45,vancalcar2019,surface_visual,items,3309.7,items/h,"Klang, 10 km from mouth",item counts only (no mass)
+vancalcar2019_pahang_pekan,Pahang,MYS,3.5055,103.39,vancalcar2019,surface_visual,items,810,items/h,"Pekan, 9 km from mouth",item counts only (no mass)
+vancalcar2019_kuantan_kuantan,Kuantan,MYS,3.8005,103.34,vancalcar2019,surface_visual,items,72,items/h,"Kuantan, 1 km from mouth",item counts only (no mass)
+vancalcar2019_galing_kuantan,Galing,MYS,3.805,103.34,vancalcar2019,surface_visual,items,133,items/h,"Kuantan, 1 km from mouth",item counts only (no mass)
+pessenlehner2024_aschach,Danube,AUT,48.363,14.026,pessenlehner2024,multi_depth,mass,9.4,t/yr,"Aschach, Danube km 2159.96 (road bridge; impounded reach)",variant or upstream site of a unit already shown
+pessenlehner2024_aschach_gt5mm,Danube,AUT,48.363,14.026,pessenlehner2024,multi_depth,mass,5.1,t/yr,"Aschach, Danube km 2159.96 (road bridge; impounded reach)",variant or upstream site of a unit already shown
+requiron2022_pulauan,Pulauan,PHL,8.6348,123.41,requiron2022,surface_visual,items,81.8,items/h,"Pulauan Bridge, San Pedro, Dapitan City (~300 m from the mouth, ~60 m wide)",item counts only (no mass)
+mrc2022_cantho,"Hau (Bassac), Mekong delta",VNM,10.035,105.79,mrc2022,surface_net,mass,2.16,t/day,"Can Tho City riverfront, Hau River (net site; map in Fig. 5.19a)",not matched to a model outlet
+eco2024_feza,Feza,TZA,-6.8595,39.3,eco2024,collection_surface,mass,2.03,kg/day,"Feza River, Dar es Salaam: floating barrier (Eco / The Recycler)",not matched to a model outlet
+jia2025_thuthiem,Saigon,VNM,10.786,106.72,jia2025,surface_visual,items,2885,items/h,"Thu Thiem bridge, Ho Chi Minh City (285 m wide)",item counts only (no mass)
+jia2025_binhloi,Saigon,VNM,10.826,106.71,jia2025,surface_visual,items,3340,items/h,"Binh Loi bridge, Ho Chi Minh City (228 m wide; upstream of Thu Thiem)",item counts only (no mass)
+meijer2020_motagua_meijer_si,Motagua,GTM,15.477,-88.825,meijer2020motagua,surface_visual,mass,1073.1,t/yr,"Motagua at Morales (bridge), Izabal",variant or upstream site of a unit already shown
+pinheiro2025_portoviejo_paper,Portoviejo,ECU,-1.023,-80.493,pinheiro2025,collection_surface,mass,3.1,t/yr,"Portoviejo city, Azure floating barrier (Ichthion)",variant or upstream site of a unit already shown
 trashwheel_mister_2015,Jones Falls,USA,39.285,-76.606,trashwheel_wpb,collection_surface,mass,238.8,ton/yr (US short ton),"Mister Trash Wheel, Baltimore Inner Harbor",excluded from the model test
 trashwheel_mister_2016,Jones Falls,USA,39.285,-76.606,trashwheel_wpb,collection_surface,mass,164.59,ton/yr (US short ton),"Mister Trash Wheel, Baltimore Inner Harbor",excluded from the model test
 trashwheel_mister_2017,Jones Falls,USA,39.285,-76.606,trashwheel_wpb,collection_surface,mass,174.84,ton/yr (US short ton),"Mister Trash Wheel, Baltimore Inner Harbor",excluded from the model test
