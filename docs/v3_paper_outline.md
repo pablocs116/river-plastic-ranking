@@ -80,6 +80,14 @@ availability (Zenodo 10.5281/zenodo.24983625, CC BY 4.0; code on GitHub).
     bounds (capture devices, partial-width nets); unit bootstrap; attenuation expected from noise
     lambda = 1 − sigma_u^2 / var(log E); method/region offsets at slope 1; leave-one-campaign-out.
 2.9 **Second model** — Lebreton et al. 2017 matched to the same outlets (distance + catchment-area agreement).
+2.10 **Visibility correction (Workstream E, sensitivity)** — surface visual counts and cameras see only floating,
+    visible plastic. A pre-registered analysis (`docs/v3_conversion/E_preregistration.md`, frozen before any model
+    value was read) estimates the submerged share from paired surface/depth sampling (5 studies, 38 rows,
+    `surface_depth_pairs.csv`; top-layer nets enter as lower bounds). Per the frozen selection rule (< 4 pair rivers
+    in mass → constant rule), R_mass = 1.33 (5–95 % 1.0–1.6; rule E0_mass_v2, from Waal 1.57, IJssel 1.50, Mekong
+    1.004; v1 = 1.23 also reported) multiplies the surface-visual and camera fluxes before unit aggregation; nets,
+    traps and devices are untouched. In items the hidden share is large (R_items 3–25: most items are submerged),
+    in mass small, because the submerged items are light (0.1 g vs 7.1 g, Schreyers 2024).
 
 ## 3. Data records (the database)
 
@@ -125,6 +133,19 @@ availability (Zenodo 10.5281/zenodo.24983625, CC BY 4.0; code on GitHub).
       flood; best fit 176 km [10, 979].
     - The data cannot test the river-transport term. The 2021 Meuse flood shows strong deposition (−1.6 dex
       over 156 km).
+4.9 **Visibility correction** (`v3_visibility_compare.py`, `results/v3_visibility_comparison.md`).
+    The visual-count offset is about −1.2 dex; the submerged load explains about 0.1 dex of it in mass.
+
+    | | Meijer uncorrected | Meijer E0_mass_v2 | Lebreton uncorrected | Lebreton E0_mass_v2 |
+    |---|---|---|---|---|
+    | units (surface counts) | 66 (38) | 66 (38) | 65 (37) | 65 (37) |
+    | visual offset, joint (dex) | −1.22 [−1.78, −0.70] | −1.09 [−1.65, −0.58] | −1.28 [−1.98, −0.62] | −1.15 [−1.86, −0.49] |
+    | visual offset, slope 1 (dex) | −1.01 [−1.49, −0.63] | −0.89 [−1.37, −0.51] | −0.40 [−1.22, 0.40] | −0.27 [−1.10, 0.52] |
+    | pooled slope | 1.02 [0.86, 1.19] | 0.99 [0.84, 1.16] | 0.57 [0.43, 0.70] | 0.56 [0.42, 0.68] |
+    | Spearman ρ | 0.772 | 0.772 | 0.732 | 0.731 |
+
+    The correction shifts the offset by log10 1.33 = 0.12 dex (v1: 0.09); within-campaign rank concordance is
+    unchanged. The remaining ~1.1 dex must come from item mass of surfaced items, time/width coverage or selection.
 
 ## 5. Discussion
 

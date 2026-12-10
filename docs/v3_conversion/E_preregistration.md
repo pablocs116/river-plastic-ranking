@@ -119,3 +119,26 @@ integrated. Tidal and delta sites: kept as a sensitivity, excluded from the main
   h (local depth): from the paper; if unavailable, bottom-net depth + 0.5 m, sensitivity ±1 m.
   Macro and meso reported separately; macro (> 2.5 cm) is the main target, meso a sensitivity.
   Pairs from one bank vertical are flagged `single_vertical` (lateral distribution unknown).
+- 2026-12-10 11:20 CET, addendum A2 (after computing R_net for Oswald 2025; no model values involved):
+  Paper facts used: larvae nets have a 1 m circular opening; surface net at the waterline; bottom net "slightly above the
+  riverbed"; the dataset column `Waterdiepte [m]` is the net centre depth. So d_top = 1 m and h = bottom-net centre + 0.5 m
+  (sensitivity ±1 m), as in A1.
+  Correction to A1: Valero 2022 gives surfaced/total, not surfaced/top-1-m, so R_net × (1/C_surf) would double count.
+  Oswald pairs therefore enter `surface_depth_pairs.csv` as **lower bounds** on R_visual (R_visual ≥ R_net, because a
+  visual observer sees at most the top-layer flux). They are used (i) to test E2a, which must predict R ≥ R_net, and
+  (ii) as left-censored observations in the E0/E1 fits (Tobit-style likelihood), not as point values.
+  Measured per-net flow-meter velocities exist in the dataset; they are a sensitivity to the log-law profile, not the
+  primary choice (A1 stands).
+- 2026-12-10 11:45 CET, change C1 (logged; both versions will be reported). Trigger: Schreyers et al. 2024 (Water Res.
+  259:121786) report for the Waal/IJssel channel that suspended plastic is ~96 % of macroplastic **items** but only
+  30–37 % of **mass** (mean item mass: surface 7.1 g, suspended 0.1 g). So R_items ≈ 25 while R_mass ≈ 1.4–1.6.
+  §6 treated R_mass/R_items as a sensitivity term; with a ~15× gap it is first order. Change: E estimates **two targets**,
+  R_items (as pre-registered) and R_mass (same families, fitted on pairs that report mass by layer). The visual units in
+  V3 that are reported or converted as mass use R_mass as the primary correction; R_items × m_item(B) is reported as the
+  alternative. Families, inputs, selection rule and QC are unchanged.
+- 2026-12-10 15:50 CET, change C2 (logged). Schreyers 2024 supplementary Tables C7–C8 give the Waal and IJssel
+  sections separately, and show that their "surface" compartment is **visual bridge counts** (so R is R_visual, not a
+  bound). Under §3 (one fold per river), they enter as two rivers. E0 refit on three mass pair rivers
+  (Waal 1.57, IJssel 1.50, Mekong 1.004): **E0_mass_v2 = 1.33**, 5–95 % range kept at 1.00–1.60; leave-one-river-out
+  MdAE 0.107 dex, 3/3 within ×2. v1 (1.23) and v2 differ by 0.035 dex; both are reported. Caveat: Waal and IJssel share
+  the same suspended item-mass statistic (0.1 g, Tolkamer), so they are not fully independent.

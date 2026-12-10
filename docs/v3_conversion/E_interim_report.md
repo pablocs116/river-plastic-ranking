@@ -47,6 +47,19 @@ mass terms is small, unless large turbulent rivers (not yet in the pairs) behave
   simultaneous visual counts at the same bridge. None exist in the pairs today.
 - In particular: depth-resolved nets at a site where The Ocean Cleanup already runs visual or camera monitoring.
 
+## Source checks (full texts, 2026-12-10 15:40)
+
+- Schreyers 2024 confirmed: 96 % of items suspended, 63–70 % of mass floating, 7.1 vs 0.1 g/item. Caveats stated by the
+  authors: suspended nets sample a small area (extrapolation ×231–866) and may miss large heavy items; suspended data
+  mostly at low discharge; some masses converted from items (their Appendix B). So R_mass = 1.5 may be an underestimate.
+- Haberstroh 2021 confirmed: 99.6 % of mass floating; surface 3–5 orders of magnitude higher mass concentration than most
+  subsurface samples; full-width surface net at 0.2 m; 65 % of particles < 1 mm, 6 % > 5 mm. Dominated by small sizes,
+  so it is a weak test for macroplastic mass.
+- Supplementary Tables C7–C8 (Schreyers): Waal R_items 27.7, R_mass 1.57; IJssel R_items 26.3, R_mass 1.50. The surface
+  side is visual bridge counts, so these are direct R_visual pairs. Rule updated to **E0_mass_v2 = ×1.33** (change C2).
+- Net effect: the rule stays a constant (E0). The upper uncertainty bound (1.6) is the parameter most exposed to these
+  caveats; the main need is mass-by-layer data with large nets at high discharge.
+
 ## Chosen rule (per the frozen selection rule: < 4 pair rivers → E0 only)
 
 **E0_mass_v1:** R_mass = 1.23 (geometric mean of 1.50 and 1.004), 5–95 % range 1.00–1.60.

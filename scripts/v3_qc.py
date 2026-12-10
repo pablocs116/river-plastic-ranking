@@ -25,6 +25,9 @@ Columns added
                                upstream area broken by the reported site type, mouth first)
 - analysis_unit                campaign_id|outfall_idx: multi-year series are aggregated per unit in L4
 - model_test                   y if usable for a Meijer comparison: matched, primary, mass, plastic value present
+- visibility_rule, plastic_t_yr_ann(_lo/_hi)_vis
+                               Workstream E: the current rule of scripts/v3_visibility_correction.py applied to
+                               surface_visual and camera rows (others unchanged). Not used unless V3_VISIBILITY is set.
 Run:  .river-env/bin/python scripts/v3_qc.py
 """
 import sys
@@ -37,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 from v2_seasonality_checks2 import basin_monthly, monthly_clim  # noqa: E402
+import v3_visibility_correction as vc  # noqa: E402
 
 REF = ROOT / 'data/reference/v3'
 MOUTH_KM = 15.0
@@ -150,6 +154,11 @@ def main():
                 d.loc[i, ['variant_role', 'variant_note']] = ['upstream_site', f'primary = {d.at[top, "obs_id"]} (further downstream)']
     d['model_test'] = np.where(d.match_status.isin(['ok', 'ok_multi']) & (d.variant_role == 'primary')
                                & (d.mass_basis != 'items_only') & d.plastic_t_yr_ann.notna(), 'y', 'n')
+    # Workstream E hook: add visibility_rule and plastic_t_yr_ann(_lo/_hi)_vis (current rule of
+    # scripts/v3_visibility_correction.py). Only new columns; the analysis stays uncorrected unless V3_VISIBILITY is set.
+    v = vc.apply(d)
+    for c in ['visibility_rule'] + [c + '_vis' for c in vc.COLS if c + '_vis' in v.columns]:
+        d[c] = v[c]
 
     d.to_csv(REF / 'observations_qc.csv', index=False)
     pd.set_option('display.width', 220)

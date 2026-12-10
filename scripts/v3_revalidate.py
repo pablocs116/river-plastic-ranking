@@ -11,7 +11,14 @@ Model: log10(obs) = a + b * log10(Meijer) + e,  e ~ N(0, s^2 + sigma_obs^2)
     estimated with a Tobit likelihood (censored from below) instead of being dropped or taken at face value
   * s (intrinsic scatter) is fitted; slope CIs from a unit bootstrap (500 draws)
 Run with the venv: .river-env/bin/python scripts/v3_revalidate.py
+Opt-in visibility correction (Workstream E): V3_VISIBILITY=E0_mass_v1|E0_mass_v2 applies scripts/v3_visibility_correction.apply()
+to the observations before unit aggregation, here and in every script that builds units with units() (revalidate2,
+redteam, other_models, accuracy) and in the rank tests. Default (unset): uncorrected. When it is set, every
+output of those scripts (and of v3_export_map_data) goes to <name>_vis_<rule>.csv via vis_out(), so the uncorrected
+outputs are never overwritten.
 """
+import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,13 +26,43 @@ import pandas as pd
 from scipy import optimize, stats
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 REF = ROOT / 'data/reference/v3'
 SIGMA_MIN = 0.1
 N_BOOT = 500
 rng = np.random.default_rng(42)
 
 
-def units(q):
+def visibility(q, rule=None):
+    """Apply a Workstream E visibility rule (default: env V3_VISIBILITY; '' = none) to plastic_t_yr_ann(_lo/_hi)."""
+    rule = os.environ.get('V3_VISIBILITY', '') if rule is None else rule
+    if not rule:
+        return q
+    import v3_visibility_correction as vc
+    if rule not in vc.RULES:
+        raise ValueError(f'unknown visibility rule {rule!r} (available: {sorted(vc.RULES)})')
+    q = vc.apply(q, rule)
+    for c in vc.COLS:
+        if c + '_vis' in q.columns:
+            q[c] = q[c + '_vis']
+    return q
+
+
+def vis_out(path):
+    """Output path for a script's main(): unchanged when V3_VISIBILITY is unset; otherwise suffixed _vis_<rule>, so a
+    corrected run never overwrites the uncorrected outputs (data/reference/v3, results/map)."""
+    rule = os.environ.get('V3_VISIBILITY', '')
+    if not rule:
+        return path
+    import v3_visibility_correction as vc
+    if rule not in vc.RULES:
+        raise ValueError(f'unknown visibility rule {rule!r} (available: {sorted(vc.RULES)})')
+    path = Path(path)
+    return path.with_name(f'{path.stem}_vis_{rule}{path.suffix}')
+
+
+def units(q, rule=None):
+    q = visibility(q, rule)
     q = q[(q.model_test == 'y') & (q.plastic_t_yr_ann > 0) & (q.meijer_ton_yr > 0)].copy()
     q['ly'] = np.log10(q.plastic_t_yr_ann)
     q['lb'] = q.capture_device_lower_bound.eq('y')
@@ -92,7 +129,7 @@ def summarise(d, name):
 def main():
     q = pd.read_csv(REF / 'observations_qc.csv')
     d = units(q)
-    d.sort_values('meijer_t_yr').to_csv(REF / 'revalidation_units.csv', index=False)
+    d.sort_values('meijer_t_yr').to_csv(vis_out(REF / 'revalidation_units.csv'), index=False)
     subsets = {
         'all': d,
         'tier_A': d[d.tier == 'A'],
@@ -105,7 +142,7 @@ def main():
     }
     rows = [r for k, v in subsets.items() for r in summarise(v.reset_index(drop=True), k)]
     s = pd.DataFrame(rows)
-    s.to_csv(REF / 'revalidation_summary.csv', index=False, float_format='%.4g')
+    s.to_csv(vis_out(REF / 'revalidation_summary.csv'), index=False, float_format='%.4g')
     print(f'{len(d)} units ({d.censored.sum()} censored), {d.river.nunique()} rivers, {d.country.nunique()} countries')
     with pd.option_context('display.width', 200, 'display.max_columns', 20):
         print(s.round(3).to_string(index=False))

@@ -41,6 +41,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'data/reference/v3'
 sys.path.insert(0, str(ROOT / 'scripts'))
 import v3_other_models  # noqa: E402
+import v3_revalidate  # noqa: E402
+from v3_revalidate import vis_out  # noqa: E402
 
 PRED = ['meijer', 'lebreton', 'upland_km2', 'discharge_cms']
 LABEL = {'meijer': 'Meijer 2021', 'lebreton': 'Lebreton 2017', 'upland_km2': 'basin area', 'discharge_cms': 'discharge'}
@@ -65,7 +67,8 @@ def outfall_predictors():
     return f
 
 
-def database_rows(q, min_frac):
+def database_rows(q, min_frac, rule=None):
+    q = v3_revalidate.visibility(q, rule)  # opt-in Workstream E correction (env V3_VISIBILITY); default none
     k = q[(q.meijer_ton_yr > 0) & (q.variant_role == 'primary') & q.outfall_idx.notna()].copy()
     k = k[k.upstream_area_frac.fillna(1) >= min_frac]
     k['obs'] = np.where(k.quantity == 'items', pd.to_numeric(k.value, errors='coerce'), k.plastic_t_yr_ann)
@@ -223,9 +226,9 @@ def main():
         units.append(d.assign(set=label))
     p = pd.DataFrame(allp)
     c = pd.DataFrame(allc)
-    p.to_csv(REF / 'ranktest_pooled.csv', index=False, float_format='%.4g')
-    c.to_csv(REF / 'ranktest_by_campaign.csv', index=False, float_format='%.3g')
-    pd.concat(units).to_csv(REF / 'ranktest_units.csv', index=False, float_format='%.5g')
+    p.to_csv(vis_out(REF / 'ranktest_pooled.csv'), index=False, float_format='%.4g')
+    c.to_csv(vis_out(REF / 'ranktest_by_campaign.csv'), index=False, float_format='%.3g')
+    pd.concat(units).to_csv(vis_out(REF / 'ranktest_units.csv'), index=False, float_format='%.5g')
     with pd.option_context('display.width', 250, 'display.max_rows', 200):
         print(p.to_string(index=False))
         print()

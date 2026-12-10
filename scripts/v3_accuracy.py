@@ -18,6 +18,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import v3_other_models as om  # noqa: E402
+from v3_revalidate import vis_out  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'data/reference/v3'
@@ -103,7 +104,7 @@ def main():
             rng = np.random.default_rng(20261209)
             rows.append(dict(subset=sname, predictor=pname, **metrics(p[m] - y[m], rng)))
     r = pd.DataFrame(rows)
-    r.to_csv(REF / 'accuracy_metrics.csv', index=False, float_format='%.4g')
+    r.to_csv(vis_out(REF / 'accuracy_metrics.csv'), index=False, float_format='%.4g')
     with pd.option_context('display.width', 250):
         print(r[['subset', 'predictor', 'n', 'within_2x', 'within_3x', 'within_10x', 'within_10x_lo', 'within_10x_hi',
                  'median_abs_err_dex', 'mean_err_dex']].round(2).to_string(index=False))

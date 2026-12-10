@@ -1,0 +1,43 @@
+scenario,set,predictor,n_campaigns,n_outfalls,n_pairs,concordance,ci_lo,ci_hi,p_perm,campaign_mean_concordance
+uncorrected,main (mass campaigns),Meijer 2021,6,50,425,0.5812,0.45,0.7002,0.1079,0.7357
+uncorrected,main (mass campaigns),Lebreton 2017,6,50,425,0.6156,0.4919,0.7173,0.03598,0.7151
+uncorrected,main (mass campaigns),basin area,6,50,425,0.6518,0.5266,0.7739,0.007496,0.6007
+uncorrected,main (mass campaigns),discharge,6,50,425,0.6824,0.5778,0.7736,0.001999,0.7222
+uncorrected,main (mass campaigns),Meijer minus Lebreton 2017,6,50,425,-0.0344,-0.1655,0.09277,,
+uncorrected,main (mass campaigns),Meijer minus basin area,6,50,425,-0.07059,-0.2217,0.08209,,
+uncorrected,main (mass campaigns),Meijer minus discharge,6,50,425,-0.1012,-0.225,0.01543,,
+uncorrected,main + van Calcar (items),Meijer 2021,6,60,550,0.614,0.5058,0.7101,0.01249,0.7428
+uncorrected,main + van Calcar (items),Lebreton 2017,6,60,550,0.6441,0.543,0.7379,0.003498,0.7185
+uncorrected,main + van Calcar (items),basin area,6,60,550,0.5827,0.4736,0.686,0.06347,0.6075
+uncorrected,main + van Calcar (items),discharge,6,60,550,0.6103,0.5186,0.6944,0.02699,0.7264
+uncorrected,main + van Calcar (items),Meijer minus Lebreton 2017,6,60,550,-0.03013,-0.1375,0.07958,,
+uncorrected,main + van Calcar (items),Meijer minus basin area,6,60,550,0.03125,-0.1012,0.1673,,
+uncorrected,main + van Calcar (items),Meijer minus discharge,6,60,550,0.003676,-0.1129,0.1166,,
+E0_mass_v1,main (mass campaigns),Meijer 2021,6,50,425,0.5812,0.45,0.7002,0.1079,0.7357
+E0_mass_v1,main (mass campaigns),Lebreton 2017,6,50,425,0.6156,0.4919,0.7173,0.03598,0.7151
+E0_mass_v1,main (mass campaigns),basin area,6,50,425,0.6518,0.5266,0.7739,0.007496,0.6007
+E0_mass_v1,main (mass campaigns),discharge,6,50,425,0.6824,0.5778,0.7736,0.001999,0.7222
+E0_mass_v1,main (mass campaigns),Meijer minus Lebreton 2017,6,50,425,-0.0344,-0.1655,0.09277,,
+E0_mass_v1,main (mass campaigns),Meijer minus basin area,6,50,425,-0.07059,-0.2217,0.08209,,
+E0_mass_v1,main (mass campaigns),Meijer minus discharge,6,50,425,-0.1012,-0.225,0.01543,,
+E0_mass_v1,main + van Calcar (items),Meijer 2021,6,60,550,0.614,0.5058,0.7101,0.01249,0.7428
+E0_mass_v1,main + van Calcar (items),Lebreton 2017,6,60,550,0.6441,0.543,0.7379,0.003498,0.7185
+E0_mass_v1,main + van Calcar (items),basin area,6,60,550,0.5827,0.4736,0.686,0.06347,0.6075
+E0_mass_v1,main + van Calcar (items),discharge,6,60,550,0.6103,0.5186,0.6944,0.02699,0.7264
+E0_mass_v1,main + van Calcar (items),Meijer minus Lebreton 2017,6,60,550,-0.03013,-0.1375,0.07958,,
+E0_mass_v1,main + van Calcar (items),Meijer minus basin area,6,60,550,0.03125,-0.1012,0.1673,,
+E0_mass_v1,main + van Calcar (items),Meijer minus discharge,6,60,550,0.003676,-0.1129,0.1166,,
+E0_mass_v2,main (mass campaigns),Meijer 2021,6,50,425,0.5812,0.45,0.7002,0.1079,0.7357
+E0_mass_v2,main (mass campaigns),Lebreton 2017,6,50,425,0.6156,0.4919,0.7173,0.03598,0.7151
+E0_mass_v2,main (mass campaigns),basin area,6,50,425,0.6518,0.5266,0.7739,0.007496,0.6007
+E0_mass_v2,main (mass campaigns),discharge,6,50,425,0.6824,0.5778,0.7736,0.001999,0.7222
+E0_mass_v2,main (mass campaigns),Meijer minus Lebreton 2017,6,50,425,-0.0344,-0.1655,0.09277,,
+E0_mass_v2,main (mass campaigns),Meijer minus basin area,6,50,425,-0.07059,-0.2217,0.08209,,
+E0_mass_v2,main (mass campaigns),Meijer minus discharge,6,50,425,-0.1012,-0.225,0.01543,,
+E0_mass_v2,main + van Calcar (items),Meijer 2021,6,60,550,0.614,0.5058,0.7101,0.01249,0.7428
+E0_mass_v2,main + van Calcar (items),Lebreton 2017,6,60,550,0.6441,0.543,0.7379,0.003498,0.7185
+E0_mass_v2,main + van Calcar (items),basin area,6,60,550,0.5827,0.4736,0.686,0.06347,0.6075
+E0_mass_v2,main + van Calcar (items),discharge,6,60,550,0.6103,0.5186,0.6944,0.02699,0.7264
+E0_mass_v2,main + van Calcar (items),Meijer minus Lebreton 2017,6,60,550,-0.03013,-0.1375,0.07958,,
+E0_mass_v2,main + van Calcar (items),Meijer minus basin area,6,60,550,0.03125,-0.1012,0.1673,,
+E0_mass_v2,main + van Calcar (items),Meijer minus discharge,6,60,550,0.003676,-0.1129,0.1166,,

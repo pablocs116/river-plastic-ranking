@@ -23,7 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from v3_revalidate import REF, units  # noqa: E402
+from v3_revalidate import REF, units, vis_out  # noqa: E402
 from v3_revalidate2 import tobit, v2_units  # noqa: E402
 
 N_BOOT = 300
@@ -78,7 +78,7 @@ def main():
         for su in (0.2, 0.4, 0.6):
             at.append(dict(set=name, n=len(lx), sd_logE=lx.std(), sigma_u=su, expected_slope_if_unbiased=max(1 - su ** 2 / lx.var(), 0)))
     at = pd.DataFrame(at)
-    at.to_csv(REF / 'redteam_attenuation.csv', index=False, float_format='%.4g')
+    at.to_csv(vis_out(REF / 'redteam_attenuation.csv'), index=False, float_format='%.4g')
 
     # 2. paired methods at the same outfall (all variant roles; seasonal-annualised plastic t/yr)
     k = (q.plastic_t_yr_ann > 0) & q.outfall_idx.notna() & q.match_status.str.startswith('ok')
@@ -91,7 +91,7 @@ def main():
                            variant_role=r.variant_role, plastic_t_yr=r.plastic_t_yr_ann, meijer_t_yr=r.meijer_ton_yr,
                            log_obs_over_meijer=np.log10(r.plastic_t_yr_ann / r.meijer_ton_yr)))
     pr = pd.DataFrame(pr)
-    pr.to_csv(REF / 'redteam_paired.csv', index=False, float_format='%.4g')
+    pr.to_csv(vis_out(REF / 'redteam_paired.csv'), index=False, float_format='%.4g')
     # visual vs the primary non-visual estimate at the same outfall
     contrasts = []
     for o, g in pr.groupby('outfall_idx'):
@@ -121,7 +121,7 @@ def main():
     both = d.assign(vis=d.method_class.eq('surface_visual').astype(float), eu=d.europe.astype(float))
     X = np.column_stack([np.ones(len(both)), np.log10(both.meijer_t_yr), both.vis, both.eu])
     p, _ = tobit(X, np.log10(both.obs_t_yr.values), both.sigma_dex.values, both.censored.values)
-    cv.to_csv(REF / 'redteam_covariates.csv', index=False, float_format='%.4g')
+    cv.to_csv(vis_out(REF / 'redteam_covariates.csv'), index=False, float_format='%.4g')
 
     # 4. counterfactual: add back the paired visual undercount
     cf = []
@@ -137,7 +137,7 @@ def main():
         p1, _ = tobit(Xc[:, :1], y - Xc[:, 1], s, c)
         cf.append(dict(scenario=name, slope=pf[1], intercept=pf[0], offset_slope1=p1[0], scatter_dex=np.exp(pf[-1])))
     cf = pd.DataFrame(cf)
-    cf.to_csv(REF / 'redteam_counterfactual.csv', index=False, float_format='%.4g')
+    cf.to_csv(vis_out(REF / 'redteam_counterfactual.csv'), index=False, float_format='%.4g')
 
     with pd.option_context('display.width', 220, 'display.max_columns', 20):
         print('1. ATTENUATION\n', at.round(3).to_string(index=False))
@@ -173,7 +173,7 @@ def within_groups():
                         expected_if_unbiased_su04=1 - 0.16 / vx, expected_if_unbiased_su06=1 - 0.36 / vx,
                         implied_sigma_u_if_unbiased=np.sqrt(max(1 - p[1], 0) * vx), scatter_dex=np.exp(p[-1])))
     out = pd.DataFrame(out)
-    out.to_csv(REF / 'redteam_within_groups.csv', index=False, float_format='%.4g')
+    out.to_csv(vis_out(REF / 'redteam_within_groups.csv'), index=False, float_format='%.4g')
     with pd.option_context('display.width', 220, 'display.max_columns', 20):
         print('\n5. WITHIN-GROUP SLOPES vs ATTENUATION\n', out.round(3).to_string(index=False))
 
@@ -201,7 +201,7 @@ def method_by_region():
     d['resid_slope1'] = y - x
     cells = d[~d.censored].groupby([d.europe.map({True: 'Europe', False: 'outside Europe'}),
                                     np.where(surf[~c] == 1, 'surface count', 'capture / other')]).resid_slope1.agg(['size', 'median', 'mean'])
-    out.to_csv(REF / 'redteam_method_by_region.csv', index=False, float_format='%.4g')
+    out.to_csv(vis_out(REF / 'redteam_method_by_region.csv'), index=False, float_format='%.4g')
     with pd.option_context('display.width', 200):
         print('\n6. METHOD x REGION at slope 1 (scatter %.3f)\n' % np.exp(p[-1]), out.round(3).to_string(index=False))
         print(cells.round(2))

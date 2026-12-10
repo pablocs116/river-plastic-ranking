@@ -18,7 +18,7 @@ from scipy import optimize, stats
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from v3_revalidate import REF, units  # noqa: E402
+from v3_revalidate import REF, units, vis_out  # noqa: E402
 
 SIGMA_V2 = 0.3  # assumed per-river sigma for V2 S3 observations (scatter s is fitted on top)
 N_BOOT = 300
@@ -92,7 +92,7 @@ def main():
     m += fit_table(d, 'method_class', 'method offsets, slope 1', slope=False)
     m += fit_table(d, 'tier', 'tier offsets, common slope')
     m = pd.DataFrame(m)
-    m.to_csv(REF / 'revalidation_methods.csv', index=False, float_format='%.4g')
+    m.to_csv(vis_out(REF / 'revalidation_methods.csv'), index=False, float_format='%.4g')
 
     # 2. leave one campaign out
     X, _ = design(d)
@@ -105,7 +105,7 @@ def main():
         p1 = tobit(X[k][:, :1], y[k] - X[k][:, 1], s[k], c[k])[0]
         lo.append(dict(dropped=camp, n_dropped=int((~k).sum()), slope=p[1], intercept=p[0], offset_slope1=p1[0]))
     lo = pd.DataFrame(lo).sort_values('slope')
-    lo.to_csv(REF / 'revalidation_loco.csv', index=False, float_format='%.4g')
+    lo.to_csv(vis_out(REF / 'revalidation_loco.csv'), index=False, float_format='%.4g')
 
     # 3. V2 S3 (Meijer's own validation rivers) vs and with V3
     v2 = v2_units()
@@ -123,7 +123,7 @@ def main():
         dd = dd.reset_index(drop=True)
         cb += fit_table(dd, 'source' if '+' in name else None, name)
     cb = pd.DataFrame(cb)
-    cb.to_csv(REF / 'revalidation_combined.csv', index=False, float_format='%.4g')
+    cb.to_csv(vis_out(REF / 'revalidation_combined.csv'), index=False, float_format='%.4g')
 
     with pd.option_context('display.width', 200, 'display.max_columns', 20):
         cols = ['model', 'term', 'estimate', 'ci_lo', 'ci_hi', 'n_units', 'n_censored', 'scatter_dex']

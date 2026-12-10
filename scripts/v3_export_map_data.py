@@ -21,6 +21,7 @@ REF = ROOT / 'data/reference/v3'
 OUT = ROOT / 'results/map'
 sys.path.insert(0, str(ROOT / 'scripts'))
 import v3_other_models  # noqa: E402
+from v3_revalidate import vis_out  # noqa: E402
 
 METHOD = {
     'surface_visual': 'visual counts from a bridge, converted to mass',
@@ -108,7 +109,7 @@ def main():
             'censored', 'coverage', 'europe', 'dist_to_mouth_km', 'upstream_area_frac', 'obs_t_yr', 'meijer_t_yr', 'lebreton_t_yr',
             'log10_obs_over_meijer', 'log10_obs_over_lebreton', 'meijer_verdict', 'direction', 'note']
     u = d[cols].sort_values('log10_obs_over_meijer')
-    u.to_csv(OUT / 'v3_map_units.csv', index=False, float_format='%.4g')
+    u.to_csv(vis_out(OUT / 'v3_map_units.csv'), index=False, float_format='%.4g')
 
     rest = q[~q.obs_id.isin(ids.obs_id)].copy()
     rest = rest.merge(unit_coords(rest), on='obs_id', how='inner')
@@ -117,7 +118,7 @@ def main():
                     'excluded from the model test')
     rest['why_not_in_test'] = why
     keep = ['obs_id', 'river', 'country', 'lat', 'lon', 'source_key', 'method_class', 'quantity', 'value', 'unit', 'site_name', 'why_not_in_test']
-    rest[keep].drop_duplicates(['obs_id', 'lat', 'lon']).to_csv(OUT / 'v3_map_other_sites.csv', index=False, float_format='%.5g')
+    rest[keep].drop_duplicates(['obs_id', 'lat', 'lon']).to_csv(vis_out(OUT / 'v3_map_other_sites.csv'), index=False, float_format='%.5g')
     print(f'{len(u)} units ({u.lat.notna().sum()} with coordinates), {rest.obs_id.nunique()} other observations with coordinates')
     print(u.meijer_verdict.value_counts().to_string())
 

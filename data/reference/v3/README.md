@@ -66,6 +66,7 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 | `variant_role`, `variant_note` | `primary`; `variant` (same data, other extrapolation or re-harmonisation); `upstream_site` (other site of the same campaign on the same outfall) |
 | `analysis_unit` | campaign x outfall set: observations of one unit are not independent |
 | `model_test` | `y` = usable for a comparison with Meijer et al. (2021): mass, matched, primary |
+| `visibility_rule`, `plastic_t_yr_ann_vis` (+ `_lo_vis`, `_hi_vis`) | Workstream E visibility correction (submerged load missed by surface counts): `plastic_t_yr_ann` of `surface_visual` and `camera` rows x1.33 (lo x1.00, hi x1.60; rule `E0_mass_v2`, `scripts/v3_visibility_correction.py`); other rows unchanged and `visibility_rule` empty. An optional sensitivity: the default analysis uses the uncorrected columns |
 
 ## Methods in brief
 
@@ -94,7 +95,7 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 ## Reproducing
 
 The CSVs are produced by scripts in the project repository (run with Python 3.10 and `requirements.txt`):
-`v3_build_observations.py` -> `v3_match_sites.py` -> `v3_qc.py` -> `v3_audit_extractions.py`.
+`v3_build_observations.py` -> `v3_match_sites.py` -> `v3_qc.py` (which also applies `v3_visibility_correction.py` for the `*_vis` columns) -> `v3_audit_extractions.py`.
 Matching needs HydroRIVERS and the Meijer et al. (2021) outfall data (Zenodo 10.5281/zenodo.20793131);
 the source PDFs are not redistributed.
 

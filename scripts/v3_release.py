@@ -22,7 +22,7 @@ REF = ROOT / 'data/reference/v3'
 OUT = ROOT / 'data/zenodo_v3'
 DATA = ['observations_qc.csv', 'extractions.csv', 'observations.csv', 'site_matches.csv', 'multi_sites.csv',
         'site_match_overrides.csv', 'sources.csv', 'lit_candidates.csv', 'audit_extractions.csv', 'manual_findings.csv']
-CODE = ['v3_build_observations.py', 'v3_match_sites.py', 'v3_qc.py', 'v3_audit_extractions.py', 'v3_release.py']
+CODE = ['v3_build_observations.py', 'v3_match_sites.py', 'v3_qc.py', 'v3_visibility_correction.py', 'v3_audit_extractions.py', 'v3_release.py']
 DOI = '10.5281/zenodo.24983625'  # Zenodo DOI reserved for the V3 database record
 TITLE = 'Harmonised river macroplastic flux observations (V3 database)'
 AUTHOR = dict(family='Cabriada Sierra', given='Pablo', affiliation='Universidad de Zaragoza',

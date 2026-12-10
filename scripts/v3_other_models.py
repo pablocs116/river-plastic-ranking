@@ -24,7 +24,7 @@ from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from v3_revalidate import REF, units  # noqa: E402
+from v3_revalidate import REF, units, vis_out  # noqa: E402
 from v3_revalidate2 import tobit  # noqa: E402
 from v3_redteam import unit_covariates  # noqa: E402
 
@@ -64,9 +64,10 @@ def lebreton_by_outlet():
                                      leb_area_km2=('leb_area_km2', 'max'), upland_km2=('upland_km2', 'first'), n_leb=('i_mid', 'size'))
 
 
-def unit_table():
+def unit_table(rule=None):
+    """rule: visibility rule passed to units() (None = env V3_VISIBILITY, '' = uncorrected)"""
     q = pd.read_csv(REF / 'observations_qc.csv')
-    d = unit_covariates(q, units(q))
+    d = unit_covariates(q, units(q, rule))
     rk = pd.read_csv(ROOT / 'data/processed/v2/ranking_v2.csv', index_col='outfall_idx')
     lb = lebreton_by_outlet()
     t = q[q.model_test == 'y'].groupby('analysis_unit').outfall_idx.first()
@@ -110,7 +111,7 @@ def offsets(d, col):
 
 def main():
     d = unit_table()
-    d.to_csv(REF / 'othermodels_units.csv', index=False, float_format='%.5g')
+    d.to_csv(vis_out(REF / 'othermodels_units.csv'), index=False, float_format='%.5g')
     miss = d[~(d.lebreton_t_yr > 0)]
     print(f'units: {len(d)}; without a Lebreton value: {len(miss)} {miss.river.tolist()}')
     d = d[d.lebreton_t_yr > 0].reset_index(drop=True)
@@ -129,7 +130,7 @@ def main():
         for r in offsets(d, col):
             rows.append(dict(model=model, analysis='offset at slope 1', group=r.pop('term'), **r))
     out = pd.DataFrame(rows)
-    out.to_csv(REF / 'othermodels_summary.csv', index=False, float_format='%.4g')
+    out.to_csv(vis_out(REF / 'othermodels_summary.csv'), index=False, float_format='%.4g')
     with pd.option_context('display.width', 250, 'display.max_columns', 20):
         print(out.round(3).to_string(index=False))
 
