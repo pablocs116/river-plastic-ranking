@@ -25,7 +25,7 @@ DATA = ['observations_qc.csv', 'extractions.csv', 'observations.csv', 'site_matc
 CODE = ['v3_build_observations.py', 'v3_match_sites.py', 'v3_qc.py', 'v3_visibility_correction.py', 'v3_audit_extractions.py', 'v3_release.py']
 DOI = '10.5281/zenodo.24983625'  # Zenodo DOI reserved for the V3 database record
 TITLE = 'Harmonised river macroplastic flux observations (V3 database)'
-AUTHOR = dict(family='Cabriada Sierra', given='Pablo', affiliation='Universidad de Zaragoza',
+AUTHOR = dict(family='Cabriada Sierra', given='Pablo', affiliation='Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza',
               orcid='0009-0001-0699-4013')
 LICENCE = """Creative Commons Attribution 4.0 International (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/

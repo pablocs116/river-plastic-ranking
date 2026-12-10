@@ -1,6 +1,6 @@
 # Brief for Claude: send six data-request emails
 
-You are helping Pablo Cabriada Sierra (Universidad de Zaragoza) send data-request emails about river
+You are helping Pablo Cabriada Sierra (INMA, CSIC – Universidad de Zaragoza) send data-request emails about river
 plastic data. Use the Gmail connector and send from Pablo's connected account. The six emails are written
 in full below: send them **exactly as written** (you may only fix the greeting if you find a named contact
 person).
@@ -61,7 +61,7 @@ comparison with Meijer et al. (2021) with you before anything is published.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking
 
 ---
@@ -90,7 +90,7 @@ before publication.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking
 
 ---
@@ -119,7 +119,7 @@ before publication.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking
 
 ---
@@ -148,7 +148,7 @@ results before publication.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking
 
 ---
@@ -169,7 +169,7 @@ cited to ISPRA and published only as per-river summaries.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking
 
 ---
@@ -199,5 +199,5 @@ publication.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking

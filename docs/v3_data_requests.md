@@ -43,7 +43,7 @@ share the harmonised results and the comparison with Meijer et al. (2021) before
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 https://github.com/pablocs116/river-plastic-ranking
 
 ## R2 — Sungai Watch / R3 — Plastic Fischer / R4 — The Litterboom Project
@@ -65,7 +65,7 @@ harmonised results before publication.
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 
 ## R5 — ISPRA
 
@@ -80,7 +80,7 @@ site coordinates, observed width)? They would be cited to ISPRA and published as
 
 Kind regards,
 Pablo Cabriada Sierra
-Universidad de Zaragoza · ORCID 0009-0001-0699-4013
+Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza · ORCID 0009-0001-0699-4013
 
 ## R7 — K-water (Nakdong River), added 2026-12-09
 
