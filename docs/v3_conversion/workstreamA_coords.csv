@@ -1,0 +1,37 @@
+obs_id,site_lat,site_lon,coord_quality_new,status,flag_reason
+sari2022_p1,-6.2884,106.76956,Workstream A 2-locator (medium/medium): Sari 2022 Fig. 1 insets georeferenced independently by 2 locators (mean),accepted,
+sari2022_p2,-6.27332,106.77388,Workstream A 2-locator (medium/medium): Sari 2022 Fig. 1 insets georeferenced independently by 2 locators (mean),accepted,
+sari2022_p3,-6.25637,106.77388,Workstream A 2-locator (medium/medium): Sari 2022 Fig. 1 insets georeferenced independently by 2 locators (mean),accepted,
+sari2022_p4,-6.25124,106.77131,Workstream A 2-locator (medium/medium): Sari 2022 Fig. 1 insets georeferenced independently by 2 locators (mean),accepted,
+sari2022_p5,-6.22682,106.76825,Workstream A 2-locator (medium/medium): Sari 2022 Fig. 1 insets georeferenced independently by 2 locators (mean),accepted,
+sari2022_g1,-6.18275,106.79075,Workstream A 2-locator (medium/medium): Sari 2022 Fig. 1 insets georeferenced independently by 2 locators (mean),accepted,
+pinto2024_odaw_nonurban,5.66756,-0.21395,Workstream A 2-locator (high/high): published bridge coordinates (authors dataset); zone row: bridge nearest the zone centroid,accepted,
+pinto2024_odaw_urban,5.59069,-0.21773,Workstream A 2-locator (high/high): published bridge coordinates (authors dataset); zone row: bridge nearest the zone centroid,accepted,
+pinto2024_odaw_bridge6,5.59069,-0.21773,Workstream A 2-locator (high/high): published bridge coordinates (authors dataset),accepted,
+pogojeva2023_don,47.2142,39.7222,"Workstream A 2-locator (high/high): named bridge (Voroshilovsky Bridge, Rostov-on-Don); RiLON site coords match",accepted,
+pogojeva2023_sochi,43.58316,39.71476,Workstream A 2-locator (medium/medium): river mouth (Wikipedia mouth coords); platform not individually located,accepted,
+pogojeva2023_matsesta,43.54308,39.79143,Workstream A 2-locator (medium/medium): river mouth (Wikipedia mouth coords); platform not individually located,accepted,
+vancalcar2019_tiber_fiumicino,41.77086,12.22822,"Workstream A 2-locator (high/high): RiLON site coordinates of the source study (Crosti, ISPRA)",accepted,
+vancalcar2019_rhine_erasmusbrug,51.90917,4.48667,"Workstream A 2-locator (high/high): named bridge, Wikipedia",accepted,
+vancalcar2019_seine_villeneuve_le_roi,48.72807,2.4439,"Workstream A 2-locator (high/high): named bridge (Pont de Villeneuve-le-Roi), CanalPlan",accepted,
+vancalcar2019_seine_triel,48.97852,2.0015,"Workstream A 2-locator (high/medium): named bridge (Pont rue Eugene Senet = Triel suspension bridge), bridgemeister",accepted,
+vancalcar2019_seine_meulan_en_yvelines,48.99994,1.90754,"Workstream A 2-locator (high/high): named bridge (Pont Rhin et Danube, D14), CanalPlan",accepted,
+vancalcar2019_seine_rouen,49.44,1.08083,"Workstream A 2-locator (high/high): named bridge (Pont Guillaume-le-Conquerant), waymarking/CanalPlan",accepted,
+vancalcar2019_rhone_arles,43.67467,4.61856,Workstream A 2-locator (high/high): RiLON site coordinates of the source study (Castro-Jimenez),accepted,
+vancalcar2019_saigon_thu_thiem,10.78598,106.71833,"Workstream A 2-locator (high/high): named bridge, coords published by measuring group",accepted,
+vancalcar2019_thi_nghe_cau_nguyen_huu_canh,10.78775,106.7104,"Workstream A 2-locator (medium/medium): named bridge, location estimated (Nguyen Huu Canh st. crossing of Thi Nghe canal near its mouth)",accepted,
+vancalcar2019_tan_thuan_cau_tan_tuan,10.7547,106.72325,"Workstream A 2-locator (medium/medium): named bridge, location estimated (Tan Thuan bridge, D4-D7 over Ben Nghe/Te canal)",accepted,
+vancalcar2019_saigon_saigon,10.79889,106.72722,Workstream A 2-locator (medium/medium): assumed Saigon Bridge (Wikipedia coords),accepted,
+vancalcar2019_can_tho_quang_trung,10.02444,105.78083,"Workstream A 2-locator (medium/high): named bridge (Cau Quang Trung, Can Tho), GeoNames",accepted,
+vancalcar2019_rach_cai_khe_cau_di_bo_ben_ninh_kieu,10.0345,105.789,"Workstream A 2-locator (medium/medium): named pedestrian bridge, location interpolated",accepted,
+vancalcar2019_ciliwung_bkb_angke,-6.1135,106.773,Workstream A 2-locator (medium/medium): van Emmerik 2019 ERL 14 084033 Fig. 1B georeferenced independently by 2 locators (mean),accepted,
+vancalcar2019_ciliwung_haryono,-6.24365,106.86505,Workstream A 2-locator (medium/medium): van Emmerik 2019 ERL 14 084033 Fig. 1B georeferenced independently by 2 locators (mean),accepted,
+vancalcar2019_pesanggrahan_cengkareng_kapuk,-6.111,106.74125,"Workstream A 2-locator (low/low): named reach (Cengkareng Drain at Kapuk), location estimated",excluded,"van Calcar 2019 Table 1 = Distributary (Cengkareng Drain, artificial diversion of the Pesanggrahan); brief section 2/7: distributary sites stay excluded"
+vancalcar2019_bkt_bkt_mouth,-6.116,106.958,"Workstream A 2-locator (low/low): named reach (BKT near outlet, Marunda/Cilincing), location estimated",excluded,"van Emmerik 2019 Table 1 = river ""Various""; BKT is an artificial flood channel collecting several rivers, so no single river reach represents it; excluded like distributary sites"
+vancalcar2019_chao_phraya_ratchawithi,13.78089,100.50295,"Workstream A 2-locator (high/high): named bridge (Krung Thon / Sang Hi bridge on Ratchawithi Rd), Wikipedia",accepted,
+vancalcar2019_chao_phraya_mahaisawan,13.70107,100.49166,"Workstream A 2-locator (high/medium): named bridge (Krungthep Bridge, carries Mahai Sawan Rd), Wikipedia",accepted,
+vancalcar2019_klang_klang,3.04514,101.44856,"Workstream A 2-locator (low/high): named bridge, coordinates published in cited paper",accepted,
+vancalcar2019_pahang_pekan,3.5055,103.3918,"Workstream A, approximate (~1-2 km) 2-locator (low/medium): named bridge (Abu Bakar Bridge, Pekan), Wikipedia; km-from-mouth check",accepted_low,no named bridge in any source; position approximate (~1-2 km) but river identity and distance to mouth are certain
+vancalcar2019_kuantan_kuantan,3.8005,103.33625,"Workstream A, approximate (~1-2 km) 2-locator (low/low): on Kuantan River near estuary (Tanjung Lumpur bridge reach), estimated",accepted_low,no named bridge in any source; position approximate (~1-2 km) but river identity and distance to mouth are certain
+vancalcar2019_galing_kuantan,3.805,103.3365,"Workstream A, approximate (~1-2 km) 2-locator (low/low): on Sungai Galing near its confluence with Kuantan River, estimated",accepted_low,"no named bridge in any source; position approximate (~1-2 km) but river identity and distance to mouth are certain; CHECK the snap lands on the Galing, not the Kuantan main stem"
+jia2025_binhloi,10.82581,106.70908,"Workstream A 2-locator (high/medium): named bridge, coords published by same research group",accepted,
