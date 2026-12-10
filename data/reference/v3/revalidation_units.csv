@@ -16,6 +16,7 @@ rimmel2016_17|22690,Lamas,TUR,1,stibora2026_lamas,B,surface_visual,none,False,0.
 rimmel2016_17|24840;24841,Corrib,IRL,1,stibora2026_corrib,B,surface_visual,none,False,0.19054607179632477,3.488092,0.7100000000000004,-1.262587931124467
 rimmel2016_17|23568,Leca,PRT,1,stibora2026_leca,B,surface_visual,none,False,0.1122018454301963,3.56216,0.7,-1.5017134225827329
 rimmel2016_17|24128,Magra,ITA,1,stibora2026_magra,B,surface_visual,none,False,0.4786300923226382,3.7911,0.5900000000000001,-0.8987652402099757
+vanderwal2015_po|24243,Po,ITA,1,vanderwal2015_po,C,surface_net,none,False,65.55794590113905,5.1067,0.2385606273598312,1.1084849921617843
 schoneichargent2020|24861,Ems,DEU,1,stibora2026_ems,B,multi_depth,same_campaign,False,0.4731512589614805,6.39243,0.5349999999999999,-1.1306659810033894
 other_seine|24512,Seine,FRA,1,stibora2026_seine,B,surface_visual,same_river,False,6.918309709189369,6.53703,0.8500000000000001,0.024619521947871304
 rimmel2016_17|23621,Llobregat,ESP,1,stibora2026_llobregat,B,surface_visual,same_river,False,0.5956621435290104,8.11449,0.7250000000000001,-1.134261229381473
@@ -31,30 +32,36 @@ cleancurrents|20881,"Athi (Nairobi, Ngong)",KEN,5,cleancurrents_athi_2021;cleanc
 vanemmerik2022_rhinemeuse|24722,Meuse,NLD,1,ef2022_meuse_moerdijk,B,surface_visual,none,False,7.389181280764467,22.7363,0.7894150753047439,-0.48812346967987386
 vanemmerik2022_rhinemeuse|24786,IJssel,NLD,1,ef2022_ijssel_kampen,B,surface_visual,none,False,4.454211490264018,23.6591,0.7456808469171363,-0.7252273859911184
 other_tiber|23713,Tiber,ITA,1,stibora2026_tiber,B,unknown,same_river,False,0.6683439175686146,34.4166,0.7449999999999999,-1.7117679643595705
-vanemmerik2026_estuaries|24743,Rhine,NLD,1,vanemmerik2026_rhine_nets,B,multi_depth,same_river,False,40.89744396052341,56.1901,0.1733937431123281,-0.13796363900819392
+gnann2026_cologne|24743,Rhine,DEU,1,gnann2026_surface,A,collection_surface,same_river,False,30.005060000000007,56.1901,0.183408598889457,-0.27246530545225117
 vanemmerik2022_rhinemeuse|24743,Rhine,NLD,1,ef2022_rhine_rotterdam,B,surface_visual,same_river,False,8.593020423576334,56.1901,0.820202491702091,-0.8155139609887936
-gnann2026_cologne|24743,Rhine,DEU,1,gnann2026_surface,A,collection_surface,same_river,False,30.005060000000007,56.1901,0.144409726886587,-0.27246530545225117
-procop2024_danube_ro|24282,Danube,ROU,1,procop2024_isaccea,A,multi_depth,none,False,9.499999999999998,68.7995,0.3634993639681311,-0.8598616767252972
+vanderwal2015_rhine|24743,Rhine,NLD,2,vanderwal2015_rhine2;vanderwal2015_rhine3,C,surface_net,same_river,False,40.40600037080696,56.1901,0.24188533189570394,-0.14321394151017247
+vanemmerik2026_estuaries|24743,Rhine,NLD,1,vanemmerik2026_rhine_nets,B,multi_depth,same_river,False,40.89744396052341,56.1901,0.1733937431123281,-0.13796363900819392
+pessenlehner2024_danube_at|24282,Danube,AUT,1,pessenlehner2024_hainburg_gt5mm,A,multi_depth,none,True,14.699999999999998,68.7995,0.183408598889457,-0.6702679472659688
 rimmel2016_17|24282,Danube,UKR,1,stibora2026_danube,B,surface_visual,none,False,1.7782794100389228,68.7995,0.6499999999999999,-1.587585282014145
+vanderwal2015_danube|24282,Danube,ROU,1,vanderwal2015_danube,C,surface_net,none,False,569.7549594418609,68.7995,0.2385606273598312,0.9181028321785216
+procop2024_danube_ro|24282,Danube,ROU,1,procop2024_isaccea,A,multi_depth,none,False,9.499999999999998,68.7995,0.3634993639681311,-0.8598616767252972
+pinheiro2025_portoviejo|26817,Portoviejo,ECU,1,pinheiro2025_portoviejo_2022,A,collection_surface,none,True,1.203,70.6468,0.183408598889457,-1.7688268675946786
 cleancurrents|26817,Portoviejo,ECU,4,cleancurrents_portoviejo_2021;cleancurrents_portoviejo_2022;cleancurrents_portoviejo_2023;cleancurrents_portoviejo_2025,A,collection_surface,none,True,1.3891570056842752,70.6468,0.23442298725986058,-1.70634116147275
 cleancurrents|29954,Tijuana (Los Laureles Canyon),MEX,5,cleancurrents_tijuana_2021;cleancurrents_tijuana_2022;cleancurrents_tijuana_2023;cleancurrents_tijuana_2024;cleancurrents_tijuana_2025,A,collection_surface,none,True,27.778973056557383,73.6198,0.1,-0.4232784467437245
 rimmel2016_17|23686,Chorokhi,GEO,1,stibora2026_chorokhi,B,surface_visual,none,False,0.4570881896148752,84.3684,0.56,-2.266179813030876
 rimmel2016_17|23717;23718,Drini,ALB,1,stibora2026_drini,B,surface_visual,none,False,1.479108388168208,95.59072,0.5700000000000001,-1.8104157327738477
 cordova2019_jakarta|2866,Dadap,IDN,1,cordova2019_dadap,A,full_width_net,none,False,785.2874999999997,136.835,0.188819453773174,0.7588314879951922
 rimmel2016_17|23728,Bojana,ALB,1,stibora2026_bojana,B,surface_visual,none,False,0.38904514499428056,150.744,0.6500000000000002,-2.588240035115679
+meijer2020_motagua|28545,Motagua,GTM,1,meijer2020_motagua_morales,B,surface_visual,same_campaign,False,934.2020544626704,232.126,0.6175000000000004,0.6047170303424808
 cordova2023_cimandiri|2353,Cimandiri,IDN,1,cordova2023_cimandiri_mouth,B,full_width_net,none,True,113.74149733536805,323.224,0.305582515466362,-0.4535846593276204
 cleancurrents|27357;28010,Juan Díaz,PAN,3,cleancurrents_juandiaz_2023;cleancurrents_juandiaz_2024;cleancurrents_juandiaz_2025,A,collection_surface,none,True,79.82617960346992,353.219,0.10807079591707958,-0.6458987117705476
 mani2026_threerivers|20038,Umgeni,ZAF,1,mani2026_umgeni,B,camera,none,False,9.099999999999998,380.28,0.6175000000000004,-1.6210620929168318
-cleancurrents|28873;28860;28886;28889,Kingston Harbour gullies,JAM,1,cleancurrents_kingston_2023,A,collection_surface,none,True,11.321100000000001,682.6985,0.144409726886587,-1.7803403220743297
-cordova2022_citarum|2968,Citarum,IDN,1,cordova2022_citarum_sea,A,full_width_net,none,False,317.25615,883.201,0.1,-0.44464950248065427
+cleancurrents|28873;28860;28886;28889,Kingston Harbour gullies,JAM,1,cleancurrents_kingston_2023,A,collection_surface,none,True,11.321100000000001,682.6985,0.183408598889457,-1.7803403220743297
 cleancurrents|2968,Citarum,IDN,4,cleancurrents_citarum_2022;cleancurrents_citarum_2023;cleancurrents_citarum_2024;cleancurrents_citarum_2025,A,collection_surface,none,True,285.0274945871721,883.201,0.32724322132374184,-0.49117279676590697
+cordova2022_citarum|2968,Citarum,IDN,1,cordova2022_citarum_sea,A,full_width_net,none,False,317.25615,883.201,0.1,-0.44464950248065427
 cordova2019_jakarta|2873,Bekasi,IDN,1,cordova2019_bekasi,A,full_width_net,none,False,953.3025000000001,1269.81,0.2396713573568102,-0.12450801096045137
 pinto2023_odaw|21576,Odaw,GHA,1,odaw2023_D,B,surface_visual,none,False,43.26372809405156,1300.01,0.1344226561462899,-1.4778227525614118
 cordova2021_jakarta_covid|2864,Cilincing + Marunda,IDN,1,cordova2021_cilincing_marunda,C,full_width_net,none,False,170.75950443593328,1301.65,0.1,-0.8821093369489243
 cleancurrents|15344,Lat Phrao canal (Chao Phraya),THA,5,cleancurrents_latphrao_2021;cleancurrents_latphrao_2022;cleancurrents_latphrao_2023;cleancurrents_latphrao_2024;cleancurrents_latphrao_2025,A,collection_surface,none,True,110.89971778277727,1334.8,0.1,-1.0804857570233017
-cleancurrents|17321;17170,Red River (Song Hong),VNM,2,cleancurrents_songhong_2022;cleancurrents_songhong_2023,A,collection_surface,none,True,3.604393985124267,1910.582,0.2600718522170537,-2.7243334255640312
+cleancurrents|17321;17170,Red River (Song Hong),VNM,2,cleancurrents_songhong_2022;cleancurrents_songhong_2023,A,collection_surface,none,True,3.604393985124267,1910.582,0.2720838855558641,-2.7243334255640312
 mani2026_threerivers|29182;29183,Ozama,DOM,1,mani2026_ozama,B,camera,none,False,88.20000000000003,2180.529494,0.6175000000000004,-1.3930933802159975
+sari2022_jakarta|2861;2862,Grogol / Pesanggrahan,IDN,2,sari2022_p5;sari2022_g1,C,collection_surface,none,True,31.37556537329563,2802.4557,0.45772103426036453,-1.9509471958361666
 mani2026_threerivers|15365,Chao Phraya,THA,1,mani2026_chaophraya,B,camera,same_river,False,708.2000000000004,4027.33,0.6175000000000004,-0.7548612947957569
-vanemmerik2026_estuaries|14525,Saigon,VNM,1,vanemmerik2026_saigon_nets,B,surface_net,same_campaign,False,6966.297894117618,4127.44,0.1355497814198785,0.22732127319570805
 schreyers2024_saigon|14525,Saigon,VNM,1,schreyers2024_saigon_thuthiem,C,surface_visual,same_river,False,527.0862772272444,4127.44,0.2385606273598312,-0.8937990592663391
+vanemmerik2026_estuaries|14525,Saigon,VNM,1,vanemmerik2026_saigon_nets,B,surface_net,same_campaign,False,6966.297894117618,4127.44,0.1355497814198785,0.22732127319570805
 cordova2019_jakarta|2861;2862;2855;2864,Angke+Pluit+Ciliwung+Kali Item+Koja+Cilincing+Marunda,IDN,1,cordova2019_jakarta7,A,full_width_net,same_river,False,1300.2899999999995,5750.2657,0.1,-0.6456476898283108

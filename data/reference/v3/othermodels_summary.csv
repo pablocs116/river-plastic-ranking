@@ -1,15 +1,15 @@
 model,analysis,group,n_units,n_censored,sd_logE,slope,ci_lo,ci_hi,intercept,scatter_dex,expected_su04,expected_su06,implied_sigma_u,estimate
-Meijer 2021,slope,all units,58,9,1.256,1.014,0.8602,1.176,-0.7065,0.7366,0.8986,0.7718,0,
-Meijer 2021,slope,Europe,38,0,0.8284,0.5905,0.3238,0.9269,-0.5875,0.5058,0.7668,0.4754,0.5301,
-Meijer 2021,slope,outside Europe,20,9,0.6639,0.02062,-0.4395,0.7602,2.668,0.5954,0.637,0.1832,0.657,
-Meijer 2021,slope,surface counting,36,0,1.205,0.7615,0.5109,0.961,-0.7827,0.3501,0.8899,0.7522,0.5886,
-Meijer 2021,offset at slope 1,capture methods outside Europe (level),,,,,-0.5373,0.4501,,,,,,-0.03555
-Meijer 2021,offset at slope 1,surface counting (added),,,,,-1.189,-0.3101,,,,,,-0.7279
-Meijer 2021,offset at slope 1,Europe (added),,,,,-0.815,0.1191,,,,,,-0.3852
-Lebreton 2017,slope,all units,58,9,1.952,0.5553,0.3966,0.7062,0.4228,0.9888,0.958,0.9055,1.301,
-Lebreton 2017,slope,Europe,38,0,1.641,0.3577,0.1185,0.5448,-0.09488,0.3605,0.9406,0.8663,1.315,
-Lebreton 2017,slope,outside Europe,20,9,1.758,0.1773,-0.05343,0.4171,2.286,0.5167,0.9482,0.8835,1.595,
-Lebreton 2017,slope,surface counting,36,0,1.658,0.4859,0.2448,0.6531,0.01956,0.5886,0.9418,0.869,1.189,
-Lebreton 2017,offset at slope 1,capture methods outside Europe (level),,,,,-0.1481,1.747,,,,,,0.7703
-Lebreton 2017,offset at slope 1,surface counting (added),,,,,-1.138,0.9356,,,,,,0.01493
-Lebreton 2017,offset at slope 1,Europe (added),,,,,-1.99,0.00879,,,,,,-1.016
+Meijer 2021,slope,all units,65,12,1.22,1.011,0.8522,1.163,-0.5787,0.7998,0.8926,0.7583,0,
+Meijer 2021,slope,Europe,42,1,0.8308,0.7357,0.496,1.152,-0.5236,0.7397,0.7682,0.4784,0.4271,
+Meijer 2021,slope,outside Europe,23,11,0.6725,0.01394,-0.4965,0.7401,2.7,0.579,0.6462,0.2041,0.6678,
+Meijer 2021,slope,surface counting,37,0,1.209,0.7811,0.5555,0.986,-0.7618,0.4217,0.8906,0.7539,0.5659,
+Meijer 2021,offset at slope 1,capture methods outside Europe (level),,,,,-0.3146,0.5684,,,,,,0.09949
+Meijer 2021,offset at slope 1,surface counting (added),,,,,-1.41,-0.5562,,,,,,-0.9195
+Meijer 2021,offset at slope 1,Europe (added),,,,,-0.822,0.2872,,,,,,-0.2556
+Lebreton 2017,slope,all units,65,12,1.936,0.572,0.4303,0.6963,0.4591,0.9454,0.9573,0.9039,1.266,
+Lebreton 2017,slope,Europe,42,1,1.731,0.4531,0.312,0.6004,0.003198,0.5391,0.9466,0.8798,1.28,
+Lebreton 2017,slope,outside Europe,23,11,1.693,0.1804,-0.04914,0.3629,2.281,0.5022,0.9442,0.8744,1.532,
+Lebreton 2017,slope,surface counting,37,0,1.726,0.5224,0.3145,0.6728,0.04609,0.5888,0.9463,0.8792,1.193,
+Lebreton 2017,offset at slope 1,capture methods outside Europe (level),,,,,-0.1725,1.85,,,,,,0.7402
+Lebreton 2017,offset at slope 1,surface counting (added),,,,,-0.8321,0.8486,,,,,,-0.04681
+Lebreton 2017,offset at slope 1,Europe (added),,,,,-2.034,-0.1289,,,,,,-0.9472
