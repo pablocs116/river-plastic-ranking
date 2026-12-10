@@ -49,3 +49,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# local "before Workstream A" snapshot (not part of the record)
+results/v3_before_workstreamA/
