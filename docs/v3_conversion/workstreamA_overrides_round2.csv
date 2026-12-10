@@ -1,0 +1,17 @@
+site_lat,site_lon,obs_example,rule,reason
+-6.2884,106.76956,sari2022_p1,default_confirmed,"Workstream A: Sari 2022 Fig. 1 puts P1-P5 on the Pesanggrahan; snapped reach (115-138 km2) is the Pesanggrahan, larger river nearby is another channel"
+-6.27332,106.77388,sari2022_p2,default_confirmed,"Workstream A: Sari 2022 Fig. 1 puts P1-P5 on the Pesanggrahan; snapped reach (115-138 km2) is the Pesanggrahan, larger river nearby is another channel"
+-6.25637,106.77388,sari2022_p3,default_confirmed,"Workstream A: Sari 2022 Fig. 1 puts P1-P5 on the Pesanggrahan; snapped reach (115-138 km2) is the Pesanggrahan, larger river nearby is another channel"
+-6.25124,106.77131,sari2022_p4,default_confirmed,"Workstream A: Sari 2022 Fig. 1 puts P1-P5 on the Pesanggrahan; snapped reach (115-138 km2) is the Pesanggrahan, larger river nearby is another channel"
+-6.22682,106.76825,sari2022_p5,default_confirmed,"Workstream A: Sari 2022 Fig. 1 puts P1-P5 on the Pesanggrahan; snapped reach (115-138 km2) is the Pesanggrahan, larger river nearby is another channel"
+5.59069,-0.21773,pinto2024_odaw_urban,default_confirmed,Workstream A: published Odaw bridge coordinates (4TU 10.4121/22274980); snapped reach is the Odaw
+5.59069,-0.21773,pinto2024_odaw_bridge6,default_confirmed,Workstream A: published Odaw bridge coordinates (4TU 10.4121/22274980); snapped reach is the Odaw
+10.82581,106.70908,jia2025_binhloi,default_confirmed,Workstream A: Binh Loi bridge is on the Saigon main stem; the larger river nearby is the Dong Nai
+10.79889,106.72722,vancalcar2019_saigon_saigon,default_confirmed,Workstream A: Saigon Bridge on the Saigon main stem; larger river nearby is the Dong Nai
+10.78775,106.7104,vancalcar2019_thi_nghe_cau_nguyen_huu_canh,exclude,"urban canal (Thi Nghe, 65 m) below HydroRIVERS resolution; snap lands on the Saigon main stem, which the canal does not sample (brief section 2: sub-resolution urban channels stay excluded)"
+10.7547,106.72325,vancalcar2019_tan_thuan_cau_tan_tuan,exclude,"urban canal (Tan Thuan, 97 m) below HydroRIVERS resolution; snap lands on the Saigon main stem (brief section 2)"
+10.02444,105.78083,vancalcar2019_can_tho_quang_trung,exclude,Mekong delta site (Can Tho); brief section 2 keeps Mekong/Can Tho delta sites excluded
+10.0345,105.789,vancalcar2019_rach_cai_khe_cau_di_bo_ben_ninh_kieu,exclude,urban canal in the Mekong delta (Can Tho); brief section 2 keeps delta sites excluded
+51.90917,4.48667,vancalcar2019_rhine_erasmusbrug,exclude,"Rhine delta (Nieuwe Maas, Rotterdam); brief section 2 keeps Rhine delta sites excluded"
+41.77086,12.22822,vancalcar2019_tiber_fiumicino,exclude,"Fiumicino canal (31 m), the artificial northern distributary of the Tiber, not the main mouth; distributary sites stay excluded"
+3.805,103.3365,vancalcar2019_galing_kuantan,exclude,"Galing (30 m tributary) below HydroRIVERS resolution: snap lands on the Kuantan main stem (same reach as the Kuantan site), which the Galing does not sample"
