@@ -1,0 +1,7 @@
+ref_id,category_source,category_B,n_items,mass_g,mean_g_item,page_table
+asia_003,PET,bottles,70,1397.9,19.97,van Emmerik 2019 Sci Rep Dataset 1 sheet Individual item analysis
+asia_003,PS,food_containers_cups,355,3779.1,10.65,same
+asia_003,PSE,foam,1112,7781.0,7.0,same
+asia_003,PO_hard,rigid_hard,783,9639.5,12.31,same
+asia_003,PO_soft,film_soft,691,7306.8,10.57,same
+asia_003,Rest+f,other,11,504.1,45.83,same

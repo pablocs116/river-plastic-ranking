@@ -80,11 +80,12 @@ def predict(F, x_row):
 CATS = ['film_soft', 'rigid_hard', 'bottles', 'food_containers_cups', 'foam', 'other']
 B3_IDS = {'EU01': 'gnann2026', 'EU03': 'rotterdam_pool', 'EU08': 'rotterdam_pool', 'EU09': 'ruiz2022',
           'asia_006': 'cordova2019', 'asia_007': 'cordova2019', 'asia_008': 'cordova2019',
-          'asia_015': 'cordova2022', 'asia_016': 'cordova2022', 'asia_017': 'cordova2022'}
+          'asia_015': 'cordova2022', 'asia_016': 'cordova2022', 'asia_017': 'cordova2022',
+          **({'asia_003': 'vanemmerik2019'} if '--v2' in sys.argv else {})}
 def load_cats():
     import glob
     C = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 0.0]))
-    for f in glob.glob(D + 'agents/*_categories.csv'):
+    for f in glob.glob(D + 'agents/*_categories.csv') + (glob.glob(D + 'agents_r1/r2_categories.csv') if '--v2' in sys.argv else []):
         for x in csv.DictReader(open(f, encoding='utf-8-sig')):
             if x['ref_id'] in B3_IDS:
                 try: n = float(x['n_items']); m = float(x['mass_g'])

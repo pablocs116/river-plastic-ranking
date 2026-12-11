@@ -193,25 +193,25 @@
  },
  "B3": {
   "LOSO": {
-   "n_studies": 5,
-   "MdAE": 1.3738942684010684,
-   "within2": 0.2,
-   "within3": 0.26666666666666666,
-   "bias": 0.9138796230309009
+   "n_studies": 6,
+   "MdAE": 1.1470457104761984,
+   "within2": 0.05555555555555555,
+   "within3": 0.16666666666666666,
+   "bias": 0.7590307040582935
   },
   "B1_same_studies": {
-   "n_studies": 5,
-   "MdAE": 0.5607278816724839,
-   "within2": 0.2,
-   "within3": 0.2,
-   "bias": -0.21380009278981538
+   "n_studies": 6,
+   "MdAE": 0.5505094632908201,
+   "within2": 0.3333333333333333,
+   "within3": 0.3333333333333333,
+   "bias": -0.1376676549403573
   },
   "B2_same_studies": {
-   "n_studies": 5,
-   "MdAE": 0.7257832639649001,
-   "within2": 0.26666666666666666,
-   "within3": 0.3333333333333333,
-   "bias": -0.088089081121186,
+   "n_studies": 6,
+   "MdAE": 0.575844535996703,
+   "within2": 0.2222222222222222,
+   "within3": 0.4444444444444444,
+   "bias": -0.0024232662629039927,
    "cov90": 1.0
   },
   "rows": [
@@ -219,71 +219,78 @@
     "study": "cordova2019",
     "ref_id": "asia_006",
     "obs": 2.071,
-    "pred": 2.09,
+    "pred": 1.808,
     "pred_B1": 1.188
    },
    {
     "study": "cordova2019",
     "ref_id": "asia_007",
     "obs": 2.265,
-    "pred": 2.014,
+    "pred": 1.809,
     "pred_B1": 1.188
    },
    {
     "study": "cordova2019",
     "ref_id": "asia_008",
     "obs": 2.114,
-    "pred": 2.064,
+    "pred": 1.799,
     "pred_B1": 1.188
    },
    {
     "study": "cordova2022",
     "ref_id": "asia_015",
     "obs": 2.23,
-    "pred": 1.861,
+    "pred": 1.688,
     "pred_B1": 1.184
    },
    {
     "study": "cordova2022",
     "ref_id": "asia_016",
     "obs": 2.235,
-    "pred": 1.706,
+    "pred": 1.564,
     "pred_B1": 1.184
    },
    {
     "study": "cordova2022",
     "ref_id": "asia_017",
     "obs": 2.233,
-    "pred": 1.696,
+    "pred": 1.554,
     "pred_B1": 1.184
    },
    {
     "study": "gnann2026",
     "ref_id": "EU01",
     "obs": 1.385,
-    "pred": 2.759,
+    "pred": 2.373,
     "pred_B1": 1.226
    },
    {
     "study": "rotterdam_pool",
     "ref_id": "EU03",
     "obs": 0.749,
-    "pred": 2.674,
+    "pred": 2.327,
     "pred_B1": 1.259
    },
    {
     "study": "rotterdam_pool",
     "ref_id": "EU08",
     "obs": 0.648,
-    "pred": 2.515,
+    "pred": 2.184,
     "pred_B1": 1.259
    },
    {
     "study": "ruiz2022",
     "ref_id": "EU09",
     "obs": 0.72,
-    "pred": 2.593,
+    "pred": 2.399,
     "pred_B1": 1.261
+   },
+   {
+    "study": "vanemmerik2019",
+    "ref_id": "asia_003",
+    "obs": 1.003,
+    "pred": 2.309,
+    "pred_B1": 1.246
    }
   ]
  },

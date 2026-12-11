@@ -86,3 +86,14 @@ Sensitivities v2: dry only 18.3 g (17 studies); with all-litter rows 14.3 g (28 
 **The income effect shrinks from 0.62 to 0.21 dex** (± 0.25): Japanese rivers are as heavy as Asian ones (Osaka) or
 light (Fukuoka). European surface studies (Rotterdam 5.5, Deba 5.3, Cologne 24) remain on the light side, but a
 "Europe" covariate was not pre-registered and is not added. B2-HIC sensitivity now gives 10.8 g (Stibora swap ×6.4).
+
+## Round R2 (2026-12-11 21:00 UTC, same A2 procedure): sources obtained via the browser
+
+- Blondel & Buschman 2022 Data Sheet 1: per-survey g/m3 and items/m3 by layer (28 surveys). Pooled g/item: surface 0.048,
+  middle 0.025, deep 0.075. Nets are 3×4 mm mesh and the catch includes <5 mm nurdles, so QC (b) excludes it from B.
+  Kept for E.
+- van Emmerik et al. 2019 Sci. Rep. Dataset 1: 3,022 individually weighed Saigon items (mean 10.06 g, median 4.3 g,
+  which confirms the v1 row) with polymer classes, mapped to B categories (PET→bottles, PS→food containers,
+  EPS→foam, PO hard→rigid, PO soft→film, rest→other). This adds a 6th B3 study: B3 LOSO MdAE 1.15 dex vs B1 0.55 on
+  the same studies. B3 still fails. B1 v2 is unchanged (17.1 g).
+- Not obtained: Gasperi 2014 (open copy at enpc.hal.science/hal-01067211, needs manual save); Elsevier items (captcha).
