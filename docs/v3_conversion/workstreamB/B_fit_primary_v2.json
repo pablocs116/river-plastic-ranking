@@ -1,0 +1,996 @@
+{
+ "set": "primary",
+ "n_rows": 50,
+ "n_studies": 21,
+ "studies": {
+  "maclean2023": {
+   "y": 0.539,
+   "g": 3.46,
+   "k": 3,
+   "cut": -0.4,
+   "HIC": 0.0
+  },
+  "vanemmerik2018": {
+   "y": 0.771,
+   "g": 5.9,
+   "k": 1,
+   "cut": 0.2,
+   "HIC": 0.0
+  },
+  "vanemmerik2019": {
+   "y": 1.004,
+   "g": 10.1,
+   "k": 1,
+   "cut": 0.15,
+   "HIC": 0.0
+  },
+  "cordova2019": {
+   "y": 2.15,
+   "g": 141.3,
+   "k": 3,
+   "cut": 0.3,
+   "HIC": 0.0
+  },
+  "cordova2021": {
+   "y": 2.32,
+   "g": 208.76,
+   "k": 1,
+   "cut": 0.3,
+   "HIC": 0.0
+  },
+  "cordova2022": {
+   "y": 2.233,
+   "g": 171.03,
+   "k": 4,
+   "cut": 0.3,
+   "HIC": 0.0
+  },
+  "manomaivibool2020": {
+   "y": 1.514,
+   "g": 32.65,
+   "k": 1,
+   "cut": 0.0,
+   "HIC": 0.0
+  },
+  "limpiteeprakan2020": {
+   "y": 1.024,
+   "g": 10.57,
+   "k": 2,
+   "cut": 0.0,
+   "HIC": 0.0
+  },
+  "minh2020": {
+   "y": 0.623,
+   "g": 4.2,
+   "k": 1,
+   "cut": 0.0,
+   "HIC": 0.0
+  },
+  "thanh2025": {
+   "y": 1.079,
+   "g": 11.99,
+   "k": 4,
+   "cut": -0.4,
+   "HIC": 0.0
+  },
+  "gnann2026": {
+   "y": 1.385,
+   "g": 24.28,
+   "k": 1,
+   "cut": 0.18,
+   "HIC": 1.0
+  },
+  "rotterdam_pool": {
+   "y": 0.741,
+   "g": 5.51,
+   "k": 3,
+   "cut": 0.07,
+   "HIC": 1.0
+  },
+  "ruiz2022": {
+   "y": 0.72,
+   "g": 5.25,
+   "k": 1,
+   "cut": 0.38,
+   "HIC": 1.0
+  },
+  "aseano2022": {
+   "y": 1.49,
+   "g": 30.9,
+   "k": 2,
+   "cut": 0.0,
+   "HIC": 0.0
+  },
+  "rahma2022": {
+   "y": 0.754,
+   "g": 5.67,
+   "k": 2,
+   "cut": 0.0,
+   "HIC": 0.0
+  },
+  "husrin2022": {
+   "y": 0.959,
+   "g": 9.1,
+   "k": 2,
+   "cut": 0.0,
+   "HIC": 0.0
+  },
+  "osaka_neya_2022": {
+   "y": 1.69,
+   "g": 49.03,
+   "k": 3,
+   "cut": 0.0,
+   "HIC": 1.0
+  },
+  "osaka_neya_2021": {
+   "y": 1.696,
+   "g": 49.62,
+   "k": 2,
+   "cut": 0.0,
+   "HIC": 1.0
+  },
+  "osaka_neya_2025": {
+   "y": 1.557,
+   "g": 36.02,
+   "k": 3,
+   "cut": 0.0,
+   "HIC": 1.0
+  },
+  "fukuoka_fy2023": {
+   "y": 0.696,
+   "g": 4.96,
+   "k": 5,
+   "cut": 0.2,
+   "HIC": 1.0
+  },
+  "fukuoka_fy2024": {
+   "y": 0.8,
+   "g": 6.31,
+   "k": 5,
+   "cut": 0.2,
+   "HIC": 1.0
+  }
+ },
+ "B1": {
+  "coef": [
+   1.234
+  ],
+  "se": [
+   0.123
+  ],
+  "tau": 0.553,
+  "dropped": [],
+  "LOSO": {
+   "n_studies": 21,
+   "MdAE": 0.48704742348335706,
+   "within2": 0.3182539682539683,
+   "within3": 0.5238095238095238,
+   "bias": 0.005316679842279822,
+   "cov90": 0.8634920634920634
+  }
+ },
+ "B2": {
+  "coef": [
+   1.033,
+   1.021,
+   0.208
+  ],
+  "se": [
+   0.21,
+   0.623,
+   0.253
+  ],
+  "tau": 0.539,
+  "dropped": [],
+  "LOSO": {
+   "n_studies": 21,
+   "MdAE": 0.5413966995970942,
+   "within2": 0.2492063492063492,
+   "within3": 0.4603174603174603,
+   "bias": -0.0011827912255996215,
+   "cov90": 0.9904761904761905
+  }
+ },
+ "B3": {
+  "LOSO": {
+   "n_studies": 5,
+   "MdAE": 1.3738942684010684,
+   "within2": 0.2,
+   "within3": 0.26666666666666666,
+   "bias": 0.9138796230309009
+  },
+  "B1_same_studies": {
+   "n_studies": 5,
+   "MdAE": 0.5607278816724839,
+   "within2": 0.2,
+   "within3": 0.2,
+   "bias": -0.21380009278981538
+  },
+  "B2_same_studies": {
+   "n_studies": 5,
+   "MdAE": 0.7257832639649001,
+   "within2": 0.26666666666666666,
+   "within3": 0.3333333333333333,
+   "bias": -0.088089081121186,
+   "cov90": 1.0
+  },
+  "rows": [
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_006",
+    "obs": 2.071,
+    "pred": 2.09,
+    "pred_B1": 1.188
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_007",
+    "obs": 2.265,
+    "pred": 2.014,
+    "pred_B1": 1.188
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_008",
+    "obs": 2.114,
+    "pred": 2.064,
+    "pred_B1": 1.188
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_015",
+    "obs": 2.23,
+    "pred": 1.861,
+    "pred_B1": 1.184
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_016",
+    "obs": 2.235,
+    "pred": 1.706,
+    "pred_B1": 1.184
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_017",
+    "obs": 2.233,
+    "pred": 1.696,
+    "pred_B1": 1.184
+   },
+   {
+    "study": "gnann2026",
+    "ref_id": "EU01",
+    "obs": 1.385,
+    "pred": 2.759,
+    "pred_B1": 1.226
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU03",
+    "obs": 0.749,
+    "pred": 2.674,
+    "pred_B1": 1.259
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU08",
+    "obs": 0.648,
+    "pred": 2.515,
+    "pred_B1": 1.259
+   },
+   {
+    "study": "ruiz2022",
+    "ref_id": "EU09",
+    "obs": 0.72,
+    "pred": 2.593,
+    "pred_B1": 1.261
+   }
+  ]
+ },
+ "loso_rows": {
+  "B1": [
+   {
+    "study": "maclean2023",
+    "ref_id": "afam_011",
+    "obs": 0.569,
+    "pred": 1.27,
+    "sd": 0.556
+   },
+   {
+    "study": "maclean2023",
+    "ref_id": "afam_013",
+    "obs": 0.456,
+    "pred": 1.27,
+    "sd": 0.556
+   },
+   {
+    "study": "maclean2023",
+    "ref_id": "afam_015",
+    "obs": 0.6,
+    "pred": 1.27,
+    "sd": 0.556
+   },
+   {
+    "study": "vanemmerik2018",
+    "ref_id": "asia_001",
+    "obs": 0.771,
+    "pred": 1.258,
+    "sd": 0.571
+   },
+   {
+    "study": "vanemmerik2019",
+    "ref_id": "asia_003",
+    "obs": 1.004,
+    "pred": 1.246,
+    "sd": 0.579
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_006",
+    "obs": 2.071,
+    "pred": 1.188,
+    "sd": 0.538
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_007",
+    "obs": 2.265,
+    "pred": 1.188,
+    "sd": 0.538
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_008",
+    "obs": 2.114,
+    "pred": 1.188,
+    "sd": 0.538
+   },
+   {
+    "study": "cordova2021",
+    "ref_id": "asia_014",
+    "obs": 2.32,
+    "pred": 1.18,
+    "sd": 0.519
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_015",
+    "obs": 2.23,
+    "pred": 1.184,
+    "sd": 0.529
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_016",
+    "obs": 2.235,
+    "pred": 1.184,
+    "sd": 0.529
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_017",
+    "obs": 2.233,
+    "pred": 1.184,
+    "sd": 0.529
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_018",
+    "obs": 2.234,
+    "pred": 1.184,
+    "sd": 0.529
+   },
+   {
+    "study": "manomaivibool2020",
+    "ref_id": "asia_024",
+    "obs": 1.514,
+    "pred": 1.22,
+    "sd": 0.578
+   },
+   {
+    "study": "limpiteeprakan2020",
+    "ref_id": "asia_029",
+    "obs": 1.176,
+    "pred": 1.244,
+    "sd": 0.579
+   },
+   {
+    "study": "limpiteeprakan2020",
+    "ref_id": "asia_030",
+    "obs": 0.862,
+    "pred": 1.244,
+    "sd": 0.579
+   },
+   {
+    "study": "minh2020",
+    "ref_id": "asia_031",
+    "obs": 0.623,
+    "pred": 1.266,
+    "sd": 0.562
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "asia_036",
+    "obs": 0.78,
+    "pred": 1.241,
+    "sd": 0.58
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "asia_037",
+    "obs": 1.312,
+    "pred": 1.241,
+    "sd": 0.58
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "sweep_024",
+    "obs": 0.974,
+    "pred": 1.241,
+    "sd": 0.58
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "sweep_025",
+    "obs": 1.302,
+    "pred": 1.241,
+    "sd": 0.58
+   },
+   {
+    "study": "gnann2026",
+    "ref_id": "EU01",
+    "obs": 1.385,
+    "pred": 1.226,
+    "sd": 0.581
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU03",
+    "obs": 0.851,
+    "pred": 1.259,
+    "sd": 0.569
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU04",
+    "obs": 0.731,
+    "pred": 1.259,
+    "sd": 0.569
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU08",
+    "obs": 0.648,
+    "pred": 1.259,
+    "sd": 0.569
+   },
+   {
+    "study": "ruiz2022",
+    "ref_id": "EU09",
+    "obs": 0.72,
+    "pred": 1.261,
+    "sd": 0.568
+   },
+   {
+    "study": "aseano2022",
+    "ref_id": "sweep_034",
+    "obs": 1.564,
+    "pred": 1.221,
+    "sd": 0.579
+   },
+   {
+    "study": "aseano2022",
+    "ref_id": "sweep_035",
+    "obs": 1.416,
+    "pred": 1.221,
+    "sd": 0.579
+   },
+   {
+    "study": "rahma2022",
+    "ref_id": "sweep_038",
+    "obs": 0.47,
+    "pred": 1.253,
+    "sd": 0.572
+   },
+   {
+    "study": "rahma2022",
+    "ref_id": "sweep_039",
+    "obs": 1.099,
+    "pred": 1.253,
+    "sd": 0.572
+   },
+   {
+    "study": "husrin2022",
+    "ref_id": "r1a_01",
+    "obs": 0.984,
+    "pred": 1.248,
+    "sd": 0.578
+   },
+   {
+    "study": "husrin2022",
+    "ref_id": "r1a_02",
+    "obs": 0.933,
+    "pred": 1.248,
+    "sd": 0.578
+   },
+   {
+    "study": "osaka_neya_2022",
+    "ref_id": "r1b_001",
+    "obs": 1.612,
+    "pred": 1.211,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2022",
+    "ref_id": "r1b_002",
+    "obs": 1.649,
+    "pred": 1.211,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2022",
+    "ref_id": "r1b_003",
+    "obs": 1.806,
+    "pred": 1.211,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2021",
+    "ref_id": "r1b_004",
+    "obs": 1.799,
+    "pred": 1.211,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2021",
+    "ref_id": "r1b_005",
+    "obs": 1.605,
+    "pred": 1.211,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2025",
+    "ref_id": "r1b_006",
+    "obs": 1.645,
+    "pred": 1.218,
+    "sd": 0.577
+   },
+   {
+    "study": "osaka_neya_2025",
+    "ref_id": "r1b_007",
+    "obs": 1.637,
+    "pred": 1.218,
+    "sd": 0.577
+   },
+   {
+    "study": "osaka_neya_2025",
+    "ref_id": "r1b_008",
+    "obs": 1.398,
+    "pred": 1.218,
+    "sd": 0.577
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_029",
+    "obs": 0.371,
+    "pred": 1.26,
+    "sd": 0.568
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_030",
+    "obs": 0.607,
+    "pred": 1.26,
+    "sd": 0.568
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_031",
+    "obs": 1.164,
+    "pred": 1.26,
+    "sd": 0.568
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_032",
+    "obs": 0.566,
+    "pred": 1.26,
+    "sd": 0.568
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_033",
+    "obs": 1.009,
+    "pred": 1.26,
+    "sd": 0.568
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_034",
+    "obs": 0.936,
+    "pred": 1.255,
+    "sd": 0.573
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_035",
+    "obs": 0.927,
+    "pred": 1.255,
+    "sd": 0.573
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_036",
+    "obs": 1.055,
+    "pred": 1.255,
+    "sd": 0.573
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_037",
+    "obs": 0.201,
+    "pred": 1.255,
+    "sd": 0.573
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_038",
+    "obs": 0.699,
+    "pred": 1.255,
+    "sd": 0.573
+   }
+  ],
+  "B2": [
+   {
+    "study": "maclean2023",
+    "ref_id": "afam_011",
+    "obs": 0.569,
+    "pred": 0.981,
+    "sd": 0.671
+   },
+   {
+    "study": "maclean2023",
+    "ref_id": "afam_013",
+    "obs": 0.456,
+    "pred": 0.981,
+    "sd": 0.671
+   },
+   {
+    "study": "maclean2023",
+    "ref_id": "afam_015",
+    "obs": 0.6,
+    "pred": 0.981,
+    "sd": 0.671
+   },
+   {
+    "study": "vanemmerik2018",
+    "ref_id": "asia_001",
+    "obs": 0.771,
+    "pred": 1.539,
+    "sd": 0.559
+   },
+   {
+    "study": "vanemmerik2019",
+    "ref_id": "asia_003",
+    "obs": 1.004,
+    "pred": 1.43,
+    "sd": 0.574
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_006",
+    "obs": 2.071,
+    "pred": 1.424,
+    "sd": 0.585
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_007",
+    "obs": 2.265,
+    "pred": 1.424,
+    "sd": 0.585
+   },
+   {
+    "study": "cordova2019",
+    "ref_id": "asia_008",
+    "obs": 2.114,
+    "pred": 1.424,
+    "sd": 0.585
+   },
+   {
+    "study": "cordova2021",
+    "ref_id": "asia_014",
+    "obs": 2.32,
+    "pred": 1.389,
+    "sd": 0.567
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_015",
+    "obs": 2.23,
+    "pred": 1.407,
+    "sd": 0.577
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_016",
+    "obs": 2.235,
+    "pred": 1.407,
+    "sd": 0.577
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_017",
+    "obs": 2.233,
+    "pred": 1.407,
+    "sd": 0.577
+   },
+   {
+    "study": "cordova2022",
+    "ref_id": "asia_018",
+    "obs": 2.234,
+    "pred": 1.407,
+    "sd": 0.577
+   },
+   {
+    "study": "manomaivibool2020",
+    "ref_id": "asia_024",
+    "obs": 1.514,
+    "pred": 1.217,
+    "sd": 0.585
+   },
+   {
+    "study": "limpiteeprakan2020",
+    "ref_id": "asia_029",
+    "obs": 1.176,
+    "pred": 1.258,
+    "sd": 0.584
+   },
+   {
+    "study": "limpiteeprakan2020",
+    "ref_id": "asia_030",
+    "obs": 0.862,
+    "pred": 1.258,
+    "sd": 0.584
+   },
+   {
+    "study": "minh2020",
+    "ref_id": "asia_031",
+    "obs": 0.623,
+    "pred": 1.294,
+    "sd": 0.565
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "asia_036",
+    "obs": 0.78,
+    "pred": 0.721,
+    "sd": 0.672
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "asia_037",
+    "obs": 1.312,
+    "pred": 0.721,
+    "sd": 0.672
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "sweep_024",
+    "obs": 0.974,
+    "pred": 0.721,
+    "sd": 0.672
+   },
+   {
+    "study": "thanh2025",
+    "ref_id": "sweep_025",
+    "obs": 1.302,
+    "pred": 0.721,
+    "sd": 0.672
+   },
+   {
+    "study": "gnann2026",
+    "ref_id": "EU01",
+    "obs": 1.385,
+    "pred": 1.193,
+    "sd": 0.595
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU03",
+    "obs": 0.851,
+    "pred": 1.09,
+    "sd": 0.593
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU04",
+    "obs": 0.731,
+    "pred": 1.387,
+    "sd": 0.595
+   },
+   {
+    "study": "rotterdam_pool",
+    "ref_id": "EU08",
+    "obs": 0.648,
+    "pred": 0.995,
+    "sd": 0.605
+   },
+   {
+    "study": "ruiz2022",
+    "ref_id": "EU09",
+    "obs": 0.72,
+    "pred": 1.61,
+    "sd": 0.585
+   },
+   {
+    "study": "aseano2022",
+    "ref_id": "sweep_034",
+    "obs": 1.564,
+    "pred": 1.218,
+    "sd": 0.576
+   },
+   {
+    "study": "aseano2022",
+    "ref_id": "sweep_035",
+    "obs": 1.416,
+    "pred": 1.218,
+    "sd": 0.576
+   },
+   {
+    "study": "rahma2022",
+    "ref_id": "sweep_038",
+    "obs": 0.47,
+    "pred": 1.273,
+    "sd": 0.567
+   },
+   {
+    "study": "rahma2022",
+    "ref_id": "sweep_039",
+    "obs": 1.099,
+    "pred": 1.273,
+    "sd": 0.567
+   },
+   {
+    "study": "husrin2022",
+    "ref_id": "r1a_01",
+    "obs": 0.984,
+    "pred": 1.265,
+    "sd": 0.575
+   },
+   {
+    "study": "husrin2022",
+    "ref_id": "r1a_02",
+    "obs": 0.933,
+    "pred": 1.265,
+    "sd": 0.575
+   },
+   {
+    "study": "osaka_neya_2022",
+    "ref_id": "r1b_001",
+    "obs": 1.612,
+    "pred": 0.918,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2022",
+    "ref_id": "r1b_002",
+    "obs": 1.649,
+    "pred": 0.918,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2022",
+    "ref_id": "r1b_003",
+    "obs": 1.806,
+    "pred": 0.918,
+    "sd": 0.572
+   },
+   {
+    "study": "osaka_neya_2021",
+    "ref_id": "r1b_004",
+    "obs": 1.799,
+    "pred": 0.92,
+    "sd": 0.573
+   },
+   {
+    "study": "osaka_neya_2021",
+    "ref_id": "r1b_005",
+    "obs": 1.605,
+    "pred": 0.92,
+    "sd": 0.573
+   },
+   {
+    "study": "osaka_neya_2025",
+    "ref_id": "r1b_006",
+    "obs": 1.645,
+    "pred": 0.942,
+    "sd": 0.584
+   },
+   {
+    "study": "osaka_neya_2025",
+    "ref_id": "r1b_007",
+    "obs": 1.637,
+    "pred": 0.942,
+    "sd": 0.584
+   },
+   {
+    "study": "osaka_neya_2025",
+    "ref_id": "r1b_008",
+    "obs": 1.398,
+    "pred": 0.942,
+    "sd": 0.584
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_029",
+    "obs": 0.371,
+    "pred": 1.321,
+    "sd": 0.578
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_030",
+    "obs": 0.607,
+    "pred": 1.321,
+    "sd": 0.578
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_031",
+    "obs": 1.164,
+    "pred": 1.321,
+    "sd": 0.578
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_032",
+    "obs": 0.566,
+    "pred": 1.321,
+    "sd": 0.578
+   },
+   {
+    "study": "fukuoka_fy2023",
+    "ref_id": "r1b_033",
+    "obs": 1.009,
+    "pred": 1.321,
+    "sd": 0.578
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_034",
+    "obs": 0.936,
+    "pred": 1.305,
+    "sd": 0.585
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_035",
+    "obs": 0.927,
+    "pred": 1.305,
+    "sd": 0.585
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_036",
+    "obs": 1.055,
+    "pred": 1.305,
+    "sd": 0.585
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_037",
+    "obs": 0.201,
+    "pred": 1.305,
+    "sd": 0.585
+   },
+   {
+    "study": "fukuoka_fy2024",
+    "ref_id": "r1b_038",
+    "obs": 0.699,
+    "pred": 1.305,
+    "sd": 0.585
+   }
+  ]
+ }
+}

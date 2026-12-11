@@ -142,3 +142,10 @@ any use of model values.
   The Hau River ebb sample has an ambiguous item count (403 vs 258): both agents' rows are kept and averaged in log.
   Income group: HIC = DEU, NLD, ESP; all others non-HIC (World Bank, sampling year). Gnann cut-off = 3.8 cm (trap
   grid diagonal, as in the agent pack). Unknown cut-offs: MRC pilot surveys (2020).
+- 2026-12-11 19:45 UTC, addendum A2 (update round R1, written AFTER unblinding U3; disclosed). Motivation fixed
+  before collecting: only 3 high-income studies, and 10+ known sources were inaccessible in round 1. Procedure:
+  (1) new blind agents collect every accessible source meeting §1 + A1 QC, with no knowledge of the U3 results or
+  of which direction would "help"; every eligible row is added whatever its value; (2) refit B1/B2/B3 with the
+  same code, covariates and selection rule (§4) → rule **v2**; (3) v1 (frozen, d4384a9) stays on record and both
+  are reported; v2 becomes the primary rule by default (more data), decided now, NOT by comparing model fits;
+  (4) no QC criterion, covariate or threshold is changed in this round.

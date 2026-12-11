@@ -3,9 +3,10 @@ import csv, math, sys, json, collections
 import numpy as np
 from scipy.optimize import minimize_scalar
 D = '/mnt/project-files/v3_conversion/workstreamB/'
+REF = 'item_mass_reference_v2.csv' if '--v2' in sys.argv else 'item_mass_reference.csv'
 SEL = sys.argv[1] if len(sys.argv) > 1 else 'primary'   # which class set to use (sensitivities pass a list)
 classes = SEL.split('+')
-ref = [x for x in csv.DictReader(open(D + 'item_mass_reference.csv', encoding='utf-8')) if x['class'] in classes and x['mean_g_used']]
+ref = [x for x in csv.DictReader(open(D + REF, encoding='utf-8')) if x['class'] in classes and x['mean_g_used']]
 drop_wet = '--drywet' in sys.argv
 if drop_wet: ref = [x for x in ref if x['mass_state'] != 'wet']
 LN10 = math.log(10)
@@ -156,5 +157,5 @@ else:
     report['B3'] = 'not attempted (<4 category studies)'
 report['loso_rows'] = {fam: [{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in res[fam]] for fam in res}
 print(json.dumps({k: v for k, v in report.items() if k != 'loso_rows'}, indent=1))
-tag = SEL.replace('+', '_') + ('_drywet' if drop_wet else '')
+tag = SEL.replace('+', '_') + ('_drywet' if drop_wet else '') + ('_v2' if '--v2' in sys.argv else '')
 json.dump(report, open(D + f'B_fit_{tag}.json', 'w'), indent=1)

@@ -65,4 +65,24 @@ drop the three Cordova studies (red team) → 9.4 g (sd 0.34 dex); median of stu
 
 # Changes after freezing
 
-None.
+## Update round R1 → rule v2 (2026-12-11, prereg addendum A2; procedure fixed before collecting)
+
+Two new blind agents (pending sources + high-income sweep). Added under the unchanged A1 criteria:
+Husrin 2022 Citarum estuary (2.5 cm net; 9.6 / 8.6 g), Osaka Prefecture Neya River skimmer boats FY2021/22/25
+(25–64 g, ~44 g typical, HIC), Fukuoka Prefecture floating dust-fence nets FY2023/24 on 5 rivers (1.6–14.6 g,
+wet, HIC; tables partly scrambled in extraction → provisional). Excluded by A1: Osaka sea harbours, intake
+screens, Tokyo drainage pumping station, Catchy pilot (plastic count inferred), duplicates of Rotterdam/Saigon.
+Primary set: **21 studies (8 HIC)**, 50 rows.
+
+| Family | Fit | LOSO MdAE | ×2 | ×3 | 90 % cov. |
+|---|---|---|---|---|---|
+| **B1 v2** | μ = 1.234 (se 0.123), τ = 0.553 | **0.49** | 32 % | 52 % | 86 % |
+| B2 v2 | 1.03 + 1.02·log(cut/2.5) + 0.21·[non-HIC] | 0.54 | 25 % | 46 % | 99 % |
+| B3 | unchanged (no new category studies in the primary set) | 1.37 | | | |
+
+**Rule v2 = B1: m_item = 17.1 g, σ = 0.567 dex, 5–95 % 2.0–146 g** (v1: 17.0 g, σ 0.623). Applied:
+`B_applied_v2.csv`. The point value is unchanged; the interval narrows.
+Sensitivities v2: dry only 18.3 g (17 studies); with all-litter rows 14.3 g (28 studies).
+**The income effect shrinks from 0.62 to 0.21 dex** (± 0.25): Japanese rivers are as heavy as Asian ones (Osaka) or
+light (Fukuoka). European surface studies (Rotterdam 5.5, Deba 5.3, Cologne 24) remain on the light side, but a
+"Europe" covariate was not pre-registered and is not added. B2-HIC sensitivity now gives 10.8 g (Stibora swap ×6.4).

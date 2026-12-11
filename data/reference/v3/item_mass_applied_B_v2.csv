@@ -1,0 +1,45 @@
+obs_id,source_key,river,country,match_status,m_item_g,m_item_g_lo,m_item_g_hi,sigma_B_dex,P_plastic,P_lo,P_hi,sigma_P_dex,conversion_rule,m_item_g_B2_sensitivity
+aisyah2022_citarum_mouth,aisyah2022,Citarum,IDN,ok,17.14,2.0,146.5,0.567,0.861,0.406,0.983,0.117,B1v2+P2,17.42
+kuizenga2023_spijkenisse,kuizenga2023,Oude Maas,NLD,ok,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+kuizenga2023_nijmegen,kuizenga2023,Waal,NLD,larger_river_nearby,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+kuizenga2023_emmerich,kuizenga2023,Rhine,DEU,ok,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+kuizenga2023_koeln,kuizenga2023,Rhine,DEU,ok,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+kuizenga2023_mainz,kuizenga2023,Rhine,DEU,ok,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+kuizenga2023_breisach,kuizenga2023,Rhine,DEU,ok,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+kuizenga2023_konstanz,kuizenga2023,Seerhein,DEU,ok,17.14,2.0,146.5,0.567,0.84,0.84,0.84,0.0,B1v2+P1,10.79
+hurley2025_bago_downstream,hurley2025,Bago,MMR,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vanemmerik2023_maastricht_flood,vanemmerik2023,Meuse,NLD,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vanemmerik2023_maastricht_base,vanemmerik2023,Meuse,NLD,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vanemmerik2023_ravenstein_base,vanemmerik2023,Meuse,NLD,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vanemmerik2023_moerdijk_flood,vanemmerik2023,Meuse,NLD,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+pinto2024_odaw_bridge7,pinto2024,Odaw,GHA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+pogojeva2023_don,pogojeva2023,Don,RUS,ok,17.14,2.0,146.5,0.567,0.45,0.45,0.45,0.0,B1v2+P1,17.42
+pogojeva2023_sochi,pogojeva2023,Sochi,RUS,ok,17.14,2.0,146.5,0.567,0.74,0.74,0.74,0.0,B1v2+P1,17.42
+pogojeva2023_matsesta,pogojeva2023,Matsesta,RUS,ok,17.14,2.0,146.5,0.567,0.73,0.73,0.73,0.0,B1v2+P1,17.42
+vancalcar2019_tiber_fiumicino,vancalcar2019,Tiber,ITA,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_rhine_erasmusbrug,vancalcar2019,Rhine,NLD,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_seine_villeneuve_le_roi,vancalcar2019,Seine,FRA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_seine_triel,vancalcar2019,Seine,FRA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_seine_meulan_en_yvelines,vancalcar2019,Seine,FRA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_seine_rouen,vancalcar2019,Seine,FRA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_rhone_arles,vancalcar2019,Rhone,FRA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,10.79
+vancalcar2019_saigon_thu_thiem,vancalcar2019,Saigon,VNM,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_thi_nghe_cau_nguyen_huu_canh,vancalcar2019,Thi Nghe,VNM,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_tan_thuan_cau_tan_tuan,vancalcar2019,Tan Thuan,VNM,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_saigon_saigon,vancalcar2019,Saigon,VNM,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_can_tho_quang_trung,vancalcar2019,Can Tho,VNM,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_rach_cai_khe_cau_di_bo_ben_ninh_kieu,vancalcar2019,Rach Cai Khe,VNM,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_ciliwung_bkb_grogol,vancalcar2019,Ciliwung,IDN,no_coordinates,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_ciliwung_bkb_angke,vancalcar2019,Ciliwung,IDN,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_ciliwung_haryono,vancalcar2019,Ciliwung,IDN,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_pesanggrahan_cengkareng_kapuk,vancalcar2019,Pesanggrahan,IDN,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_bkt_bkt_mouth,vancalcar2019,BKT,IDN,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_chao_phraya_ratchawithi,vancalcar2019,Chao Phraya,THA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_chao_phraya_mahaisawan,vancalcar2019,Chao Phraya,THA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_klang_klang,vancalcar2019,Klang,MYS,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_pahang_pekan,vancalcar2019,Pahang,MYS,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_kuantan_kuantan,vancalcar2019,Kuantan,MYS,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+vancalcar2019_galing_kuantan,vancalcar2019,Galing,MYS,excluded,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+requiron2022_pulauan,requiron2022,Pulauan,PHL,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+jia2025_thuthiem,jia2025,Saigon,VNM,ok,17.14,2.0,146.5,0.567,0.861,0.406,0.983,0.117,B1v2+P2,17.42
+jia2025_binhloi,jia2025,Saigon,VNM,ok,17.14,2.0,146.5,0.567,0.861,0.406,0.983,0.117,B1v2+P2,17.42
