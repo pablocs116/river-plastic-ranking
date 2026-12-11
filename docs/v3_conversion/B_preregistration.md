@@ -127,3 +127,18 @@ any use of model values.
 ## 9. Change log
 
 - 2026-12-11: frozen as written, before collecting reference rows.
+- 2026-12-11 14:10 UTC, addendum A1 (QC operationalisation, logged BEFORE any fit; reference values had been
+  read while merging the agents' files, so this is disclosed as post-collection, pre-fit). Primary set =
+  rows with derived=n, material=plastic, water sample (not bank, not depth_net), lower cut-off >= 0.5 cm or unknown.
+  Pre-stated QC exclusions applied: (a) stormwater pipes / street catchpits are not river or canal water
+  (Weideman 2020, Martinez 2023); (b) cut-off < 0.5 cm (Moore 2011 4.75 mm; Cordova 2023 4 mm mesh);
+  (c) not a mean of the same items: mass of one sample divided by visual counts (asia_004/005), ratios of
+  extrapolated densities (Moore 2011, Goncalves 2020); (d) internally inconsistent unit (Bali student report,
+  0.027 vs 27 g); (e) a single category only (Segura beverage containers); (f) aggregate rows that sum site rows
+  already included (Cordova 2019 total, Maclean 3-site total) and duplicate reports of the same items
+  (van Emmerik 2019 n=3057 vs n=3022: keep 3022). "Mixed"-labelled barrier nets that catch floating litter
+  from the top 1.5 m (Cordova nets, MRC traps, Hau River traps) are treated as surface barriers (section 1, item 2).
+  Studies = study_key; the Rotterdam trap pool (Vriend 2020 / Schreyers 2024 Table C.4 / van Wijk 2023) is one study.
+  The Hau River ebb sample has an ambiguous item count (403 vs 258): both agents' rows are kept and averaged in log.
+  Income group: HIC = DEU, NLD, ESP; all others non-HIC (World Bank, sampling year). Gnann cut-off = 3.8 cm (trap
+  grid diagonal, as in the agent pack). Unknown cut-offs: MRC pilot surveys (2020).

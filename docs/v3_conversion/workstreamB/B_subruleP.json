@@ -1,0 +1,22 @@
+{
+ "studies": {
+  "maclean2023": 0.801,
+  "doll2023": 0.98,
+  "cordova2019": 0.602,
+  "cordova2021": 0.46,
+  "cordova2022": 0.849,
+  "gnann2026": 0.681,
+  "vriend2020+vanwijk2023_shoreliner": 0.934,
+  "ruiz2022_deba": 0.951,
+  "gonzalezfernandez2021": 0.82,
+  "gonzalezfernandez2018": 0.808,
+  "laverre2023": 0.97
+ },
+ "P": 0.861,
+ "P_5": 0.406,
+ "P_95": 0.983,
+ "logit_mu": 1.824,
+ "logit_sd": 1.34,
+ "LOSO_MdAE_dex": 0.05,
+ "LOSO_within2": 1.0
+}
