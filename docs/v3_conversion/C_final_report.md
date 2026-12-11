@@ -67,3 +67,38 @@ reported, so nothing here leaks into Workstream B's item mass.)
 - U3 combined mass re-test with Workstream B (m_item) and E (R_vis).
 - Day/night factor is an assumption (no published ratio); tidal net fraction only as sensitivity (x 0.27).
 - More daily ground-truth series would firm up D1/D3 (only 2 rivers).
+
+## 6. U3: combined mass re-test (C + B + E), 2026-12-11
+
+Script `scripts/v3_C_combined_U3.py`; outputs `combined_U3_summary.csv`, `combined_U3_units.csv`,
+`combined_U3_paired.csv`. Item rows: t/yr = items_yr (C1) x P_plastic x m_item (B1 17.0 g) x 1e-6 x 1.33 (E0_mass_v2);
+sigma = sqrt(sigma_obs_C^2 + sigma_B^2 + sigma_P^2) (median ~0.8 dex). Existing rows with E0_mass_v2 except Stibora.
+Unit level = median log10 per analysis unit. **19 new item units** (3 Pogojeva lower bounds), added to 24 weighed, 33
+Stibora and the other converted units.
+
+Median log10(obs/Meijer) per class (primary): weighed -0.46, **item-derived -0.68** (-0.65 without lower bounds),
+Stibora converted -1.13. OLS lr = a + class dummies (all units): c_items = **-0.26 +/- 0.28** (not significant;
+weighted -0.29), c_stibora -0.53. Without lower bounds c_items = -0.71 +/- 0.32 (the weighed baseline moves, because
+most weighed collection rows are lower bounds). Spearman over all units 0.773 without items -> 0.776 with them;
+items alone 0.60 (16 units). Slope of log obs on log Meijer 0.86.
+
+| scenario | median lr items | c_items (all) | Spearman all units | items-only Spearman |
+|---|---|---|---|---|
+| primary C1, B1+P, E | -0.68 | -0.26 +/- 0.28 | 0.776 | 0.60 |
+| B2 (HIC 4.2 g) | -0.94 | -0.38 | 0.787 | 0.70 |
+| B1 without Cordova (9.4 g) | -0.94 | -0.52 | 0.772 | 0.60 |
+| C0 (no ERA5 factor) | -0.87 | -0.20 | 0.785 | 0.66 |
+| E off | -0.80 | -0.38 | 0.773 | 0.60 |
+| Stibora swap x factor_B1 | Stibora -1.13 -> -0.26 | c_stibora -0.53 -> +0.45 | 0.668 | |
+| Stibora swap x factor_B2_HIC | Stibora -1.13 -> -0.87 | c_stibora -0.53 -> -0.16 | 0.742 | |
+
+Paired same-outfall comparison, item-derived vs weighed (no model involved, 4 outfalls): Saigon -0.75, Rhine -0.19,
+Ciliwung +1.35, Citarum -2.22; median -0.47 dex (C0 -0.42). Too few and too scattered to conclude.
+
+Reading:
+- With C + B + E, the new item units sit ~0.2 dex below weighed data relative to Meijer (not significant), far
+  from the -0.6 to -0.7 dex of the existing converted (Stibora) class. They do not degrade the rank agreement.
+- The Stibora converted offset is essentially an item-mass question: replacing Stibora's effective item mass
+  (~1.7-1.8 g) with B1 removes it and overshoots (+0.45 dex vs weighed); with the HIC B2 value (4.2 g) the gap
+  shrinks from -0.53 to -0.16 dex. Which one applies is the B2 vs B1 question for European rivers.
+- Every item-derived value carries ~0.8 dex of uncertainty (item mass 0.62 dex dominates, then the annualisation).

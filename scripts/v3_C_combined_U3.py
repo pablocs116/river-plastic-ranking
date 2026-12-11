@@ -1,0 +1,164 @@
+"""V3 Workstreams C+B+E combined re-test U3 (C prereg section 7, B prereg section 7).
+
+Item rows: t/yr = items_yr (C, rule C1) x P_plastic (B sub-rule P) x m_item_g (B1) x 1e-6 x R_vis (E0_mass_v2 = 1.33);
+sigma = sqrt(sigma_obs_C^2 + sigma_B^2 + sigma_P^2). Existing model-test rows from observations_qc (model_test = y),
+with E0_mass_v2 applied to visual rows except Stibora 2026 (already visibility-corrected by the compiler).
+Unit level = median log10 over the unit's rows. Lower bounds (C width rule, capture devices) are reported separately.
+
+Scenarios: primary; B2 (m_item_g_B2_sensitivity); B1 without Cordova (9.4 g); C0 (no ERA5 factor); E off;
+Stibora swap (existing Stibora rows x factor_B1 or x factor_B2_HIC).
+Output: data/reference/v3/combined_U3_units.csv (primary), combined_U3_summary.csv, combined_U3_paired.csv
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+REF = ROOT / 'data/reference/v3'
+R_VIS = 1.33
+M_NOCORDOVA = 9.4
+
+
+def spearman(a, b):
+    return float(pd.Series(np.asarray(a)).rank().corr(pd.Series(np.asarray(b)).rank()))
+
+
+def ols(y, X, w=None):
+    X = np.column_stack([np.ones(len(y))] + [np.asarray(x, float) for x in X])
+    w = np.ones(len(y)) if w is None else np.asarray(w, float)
+    W = np.sqrt(w)
+    beta, *_ = np.linalg.lstsq(X * W[:, None], np.asarray(y) * W, rcond=None)
+    res = np.asarray(y) - X @ beta
+    s2 = (w * res ** 2).sum() / max(len(y) - X.shape[1], 1)
+    se = np.sqrt(np.diag(s2 * np.linalg.inv((X * w[:, None]).T @ X)))
+    return beta, se
+
+
+def first_outfall(x):
+    return str(x).split(';')[0].split('.')[0] if pd.notna(x) else ''
+
+
+def build(scn):
+    q = pd.read_csv(REF / 'observations_qc.csv')
+    sm = q[['obs_id', 'meijer_ton_yr', 'outfall_idx']]
+    # existing model-test rows
+    e = q[q.model_test == 'y'].copy()
+    sti = e.source_key == 'stibora2026'
+    val = e.plastic_t_yr_ann.copy()
+    if scn.get('E', True):
+        val = e.plastic_t_yr_ann_vis.where(~sti & e.plastic_t_yr_ann_vis.notna(), e.plastic_t_yr_ann)
+    if scn.get('stibora'):
+        sw = pd.read_csv(REF / 'B_secondary_stibora_swap.csv').set_index('river')[scn['stibora']]
+        f = e.river.map(sw)
+        val = val.where(~sti, val * f)
+        e = e[~sti | f.notna()]
+        val = val[e.index]
+    e['t_yr'] = val
+    sti = e.source_key == 'stibora2026'
+    sti = e.source_key == 'stibora2026'
+    e['cls'] = np.where(e.mass_basis == 'weighed', 'weighed', np.where(sti, 'converted_stibora', 'converted_other'))
+    e['lb'] = e.capture_device_lower_bound.eq('y')
+    e['sig'] = e.sigma_obs_dex
+    # item rows
+    a = pd.read_csv(REF / 'annualised_C.csv')
+    b = pd.read_csv(REF / 'item_mass_applied_B.csv')
+    it = a[(a.quantity == 'items') & a.match_status.isin(['ok', 'ok_multi']) & (a.event_targeted == 'n')
+           & a.items_yr.notna()].merge(b[['obs_id', 'm_item_g', 'sigma_B_dex', 'P_plastic', 'sigma_P_dex',
+                                         'm_item_g_B2_sensitivity', 'source_key']], on='obs_id', how='left',
+                                        suffixes=('', '_b'))
+    it = it.merge(sm, on='obs_id', how='left')
+    m = it.m_item_g
+    if scn.get('m') == 'B2':
+        m = it.m_item_g_B2_sensitivity
+    elif scn.get('m') == 'nocordova':
+        m = pd.Series(M_NOCORDOVA, index=it.index)
+    items = it.items_yr / it.A_factor if scn.get('C0') else it.items_yr
+    it['t_yr'] = items * it.P_plastic * m * 1e-6 * (R_VIS if scn.get('E', True) else 1.0)
+    it['cls'] = 'items_C'
+    it['lb'] = it.lower_bound_C.eq('y')
+    it['sig'] = np.sqrt(it.sigma_obs_C ** 2 + it.sigma_B_dex ** 2 + it.sigma_P_dex.fillna(0) ** 2)
+    cols = ['obs_id', 'analysis_unit', 'river', 'cls', 't_yr', 'meijer_ton_yr', 'outfall_idx', 'lb', 'sig']
+    d = pd.concat([e[cols], it[cols]], ignore_index=True)
+    d = d[(d.t_yr > 0) & (d.meijer_ton_yr > 0)]
+    d['lo'] = np.log10(d.t_yr)
+    d['lm'] = np.log10(d.meijer_ton_yr)
+    u = d.groupby(['analysis_unit', 'cls']).agg(river=('river', 'first'), lo=('lo', 'median'), lm=('lm', 'median'),
+                                                sig=('sig', 'median'), lb=('lb', 'all'), n=('obs_id', 'size'),
+                                                outfall=('outfall_idx', lambda s: first_outfall(s.iloc[0]))).reset_index()
+    u['lr'] = u.lo - u.lm
+    return d, u
+
+
+def summarise(name, u):
+    row = dict(scenario=name)
+    for c in ['weighed', 'converted_stibora', 'converted_other', 'items_C']:
+        k = u[u.cls == c]
+        row[f'n_{c}'] = len(k)
+        row[f'med_lr_{c}'] = k.lr.median()
+        k2 = k[~k.lb]
+        row[f'med_lr_{c}_noLB'] = k2.lr.median()
+    for lab, k in [('all', u), ('noLB', u[~u.lb])]:
+        X = [(k.cls == 'converted_stibora').astype(float), (k.cls == 'converted_other').astype(float),
+             (k.cls == 'items_C').astype(float)]
+        beta, se = ols(k.lr, X)
+        bw, sew = ols(k.lr, X, w=1 / np.maximum(k.sig, 0.1) ** 2)
+        row.update({f'{lab}_a_weighed': beta[0], f'{lab}_c_items': beta[3], f'{lab}_c_items_se': se[3],
+                    f'{lab}_c_stibora': beta[1], f'{lab}_c_other': beta[2],
+                    f'{lab}_w_c_items': bw[3], f'{lab}_w_c_items_se': sew[3]})
+        X2 = np.column_stack([np.ones(len(k)), k.lm])
+        sl = np.linalg.lstsq(X2, k.lo, rcond=None)[0][1]
+        row[f'{lab}_spearman_all_units'] = spearman(k.lo, k.lm)
+        row[f'{lab}_slope_logobs_on_logmeijer'] = sl
+        ko = k[k.cls != 'items_C']
+        row[f'{lab}_spearman_without_items'] = spearman(ko.lo, ko.lm)
+        row[f'{lab}_n_units'] = len(k)
+    ki = u[(u.cls == 'items_C') & ~u.lb]
+    row['spearman_items_only_noLB'] = spearman(ki.lo, ki.lm)
+    return row
+
+
+def paired(u):
+    """Same outfall, item-derived vs weighed (no model involved)."""
+    w = u[u.cls == 'weighed'].groupby('outfall').agg(lo_w=('lo', 'median'), units_w=('analysis_unit', ' | '.join),
+                                                     lb_w=('lb', 'all'))
+    i = u[u.cls == 'items_C'].groupby('outfall').agg(lo_i=('lo', 'median'), units_i=('analysis_unit', ' | '.join),
+                                                     river=('river', 'first'), lb_i=('lb', 'all'))
+    p = i.join(w, how='inner')
+    p['diff_items_minus_weighed'] = p.lo_i - p.lo_w
+    return p.reset_index()
+
+
+def main():
+    scns = {'primary (C1, B1+P, E 1.33)': {}, 'B2 (HIC 4.2 g)': {'m': 'B2'}, 'B1 without Cordova (9.4 g)': {'m': 'nocordova'},
+            'C0 (no ERA5 factor)': {'C0': True}, 'E off': {'E': False},
+            'Stibora swap B1': {'stibora': 'factor_B1'}, 'Stibora swap B2_HIC': {'stibora': 'factor_B2_HIC'}}
+    rows, pairs = [], []
+    for name, s in scns.items():
+        d, u = build(s)
+        rows.append(summarise(name, u))
+        p = paired(u)
+        p.insert(0, 'scenario', name)
+        pairs.append(p)
+        if name.startswith('primary'):
+            u.to_csv(REF / 'combined_U3_units.csv', index=False)
+    s = pd.DataFrame(rows)
+    p = pd.concat(pairs)
+    s.to_csv(REF / 'combined_U3_summary.csv', index=False)
+    p.to_csv(REF / 'combined_U3_paired.csv', index=False)
+    pd.set_option('display.width', 250)
+    pd.set_option('display.max_columns', 80)
+    show = ['scenario', 'n_weighed', 'n_converted_stibora', 'n_items_C', 'med_lr_weighed', 'med_lr_converted_stibora',
+            'med_lr_items_C', 'med_lr_items_C_noLB', 'all_a_weighed', 'all_c_items', 'all_c_items_se', 'all_c_stibora',
+            'all_w_c_items', 'noLB_c_items', 'noLB_c_items_se', 'all_spearman_without_items', 'all_spearman_all_units',
+            'all_slope_logobs_on_logmeijer', 'spearman_items_only_noLB']
+    print(s[show].round(3).T.to_string())
+    pp = p[p.scenario.str.startswith('primary')]
+    print('\npaired same-outfall (primary):\n' + pp.round(2).to_string(index=False))
+    print('\nmedian paired diff by scenario:\n' + p.groupby('scenario').diff_items_minus_weighed.agg(['size', 'median']).round(2).to_string())
+    _, u = build({})
+    print('\nitem units (primary):\n' + u[u.cls == 'items_C'][['analysis_unit', 'river', 'lo', 'lm', 'lr', 'sig', 'lb']].round(2).to_string(index=False))
+
+
+if __name__ == '__main__':
+    main()
