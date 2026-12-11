@@ -43,3 +43,23 @@ not significant) holds in all of them.
   Gasperi 2014 Seine booms, Tramoy 2022, Cowger 2022 OSF, Husrin 2022 Citarum, van Emmerik 2019 per-item data).
   Adding them requires a logged re-run under the same pre-registration, not a new rule.
 - The Cordova Jakarta nets (5 cm mesh, about 170 g/item) pass QC but pull the mean up: 9.4 g without them.
+
+# Update R1: rule v2 (17.1 g, σ 0.567 dex; 21 studies), U3 rerun
+
+| Quantity | v1 | v2 |
+|---|---|---|
+| Median log10(obs/Meijer), items (all / no LB) | −0.68 / −0.65 | −0.68 / −0.64 |
+| c_items vs weighed (OLS all; no LB) | −0.26 ± 0.28 | −0.26 ± 0.28; −0.71 ± 0.32 |
+| Spearman all units, with items | 0.776 | 0.776 |
+| B2 sensitivity: median items / c_items / Spearman | −0.94 / −0.38 / 0.787 | −0.67 / −0.29 / 0.780 |
+| Stibora swap B1: c_stibora (all / no LB), Spearman | +0.45 / –, 0.668 | +0.45 / −0.04, 0.668 |
+| Stibora swap B2-HIC: Stibora median, c_stibora, Spearman | −0.76, −0.16, 0.742 | −0.46 (= weighed median), +0.25, 0.699 |
+| Same-outfall pairs, median items − weighed | −0.47 | −0.46 |
+
+Reading: v2 leaves the primary result unchanged. The heavier HIC estimate in v2 removes most of the B2 penalty,
+so the conclusion no longer depends on B1 vs B2. Caveat: without lower-bound units the item offset is
+−0.71 ± 0.32 dex, so the "compatible with zero" reading holds only for the full set and should be reported with
+both numbers. For Stibora, any item mass that fixes the level (×6–10) lowers rank agreement (0.77 → 0.67–0.70) and
+the slope (0.86 → 0.58–0.63). Their offset is therefore not only item mass: it also involves how items/h are
+annualised (24 × 365 on snapshot means). That part belongs to Workstream C.
+Files: data/reference/v3/combined_U3_*_v2.csv (C thread).
