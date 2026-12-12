@@ -1662,3 +1662,16 @@ Louhajang (D7) is rejected: the deposit never had files. The abstract gives 7.58
 Summary in `data/raw/v3/louhajang/README.md`.
 
 Totals: 219 observations; model test 87 obs / 65 units.
+
+## V3 U3 Tobit with item units: TO REVIEW (2026-12-12)
+
+`scripts/v3_U3_tobit.py` -> `results/v3_U3_tobit.md`. Adding the 19 item-derived units (B v2 + C1 + E) moves the
+pooled Meijer 2021 slope from 1.03 [0.89, 1.19] (n = 66) to 0.94 [0.80, 1.09] (n = 85). The fit line is then no
+longer near-parallel to the 1:1 line (slope 1 = Meijer scales correctly from small to large rivers, only a constant
+offset). The shift is inside both CIs, so it is not a significant break, but it needs checking before it is used:
+
+- Are the item units biased with river size? Item counts come mostly from large Asian rivers; a constant 17.1 g/item
+  and a constant x1.33 may under-convert large rivers (bigger items, more submerged load) and flatten the slope.
+- Item-only OLS slope is 0.69 (n = 19): check which units pull it (Pacific: Citarum, Saigon, Ciliwung).
+- Repeat with B2 (10.8 g for high-income countries) and C0 (no ERA5 factor) to see whether the flattening survives.
+- Status: kept as a sensitivity, NOT the primary result. Primary stays the 66-unit fit.
