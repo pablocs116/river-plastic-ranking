@@ -8,7 +8,7 @@ Update 20:20 (Claude, built-in browser):
   surface (0-0.3 m), middle and deep nets, 28 surveys. Pooled g/item: surface 0.048, middle 0.025, deep 0.075.
   The mesh is 3x4 mm and the catch includes <5 mm nurdles, so the pre-registered QC (b) (cut-off <0.5 cm) excludes it from B.
   It does not change the rule; useful for E (depth profile).
-- Gasperi 2014: open copy on HAL https://enpc.hal.science/hal-01067211/file/gasperi2014.pdf (I could not save it
+- Gasperi 2014: OBTAINED 12-12 (data/raw/v3/manual/workstreamB/gasperi2014/); only mass percentages of crushed boom debris, no item counts -> not usable for B. Was: open copy on HAL https://enpc.hal.science/hal-01067211/file/gasperi2014.pdf (I could not save it
   automatically; open it and save it to Downloads).
 - ScienceDirect blocks automated access with a captcha: the Elsevier items (Velimirovic 2022, etc.) must be downloaded by hand.
 
@@ -27,3 +27,7 @@ Priority (count + mass of the same floating items, ideally high-income rivers):
 11. Husrin et al. 2022 (Citarum): confirm the net depth (1 m vs 2 m).
 
 Put the files in data/raw/v3/manual/workstreamB/ and ask for an update round (R2).
+
+
+## 2026-12-12: obtained and evaluated (see B_final_rule.md, round R3)
+Gasperi 2014, Velimirovic 2022, de Lange 4TU, Cowger OSF: none qualifies for the primary set. Still open: Schöneich-Argent 2020 supplement (depth, for E), RWS Meuse trawl reports, Nash Run attachments, Japanese prefecture re-checks.

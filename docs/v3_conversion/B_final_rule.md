@@ -97,3 +97,12 @@ light (Fukuoka). European surface studies (Rotterdam 5.5, Deba 5.3, Cologne 24) 
   EPS→foam, PO hard→rigid, PO soft→film, rest→other). This adds a 6th B3 study: B3 LOSO MdAE 1.15 dex vs B1 0.55 on
   the same studies. B3 still fails. B1 v2 is unchanged (17.1 g).
 - Not obtained: Gasperi 2014 (open copy at enpc.hal.science/hal-01067211, needs manual save); Elsevier items (captcha).
+
+## Round R3 (2026-12-12, files downloaded by Pablo; same A1/A2 criteria)
+
+- Gasperi 2014 (Seine booms): mass percentages of crushed debris only, no item counts → not a pair.
+- Velimirovic 2022 (Sea Scheldt anchor nets, 0–10 m): ≈0.24 g/item, but it is a water-column sample → layer=depth (for E).
+- de Lange 2023 4TU dataset: riverbank items → bank sensitivity only (already in as 6.1 g/item).
+- Cowger 2022 OSF archive: per-sample weighed mass exists, but the image-analysis particle tables include sub-5 mm particles
+  (e.g. 1,384 particles in 0.07 g, none with Feret ≥ 5 in most tables), so the ≥0.5 cm items cannot be isolated → QC (b/c).
+- None of these enters the primary set, so **rule v2 (17.1 g) is unchanged and no re-run is needed**.
