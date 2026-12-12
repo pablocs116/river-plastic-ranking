@@ -1,0 +1,51 @@
+ref_id,Q_m3s,q_quality,basis
+afam_011,0.05,low,stormwater stream ~5 km2 x Cape runoff
+afam_013,0.5,low,Sand/Keysers canals into Zandvlei ~50 km2
+afam_015,0.3,low,Liesbeek ~30 km2 urban
+asia_001,200,med,Saigon freshwater mean at HCMC (tidal; net)
+asia_003,200,med,same site
+asia_006,10,low,Dadap outlet small urban river
+asia_007,20,low,Jakarta outlets typical (Ciliwung/Angke ~10-30)
+asia_008,30,low,Kali Bekasi outlet
+asia_014,5,low,Cilincing/Marunda small drains
+asia_015,70,med,Citarum upper (Nanjung gauge ~70)
+asia_016,150,med,Citarum reservoir cascade
+asia_017,200,med,Citarum lower
+asia_018,150,med,whole-river log mean
+asia_024,2700,high,Mekong Chiang Saen
+asia_029,9000,high,Mekong below Mun confluence (Khong Chiam)
+asia_030,7000,high,Mekong Phosai above Mun
+asia_031,6000,med,Hau branch Can Tho (~45% Mekong)
+asia_036,6000,med,Hau near Tran De
+asia_037,6000,med,same
+EU01,2100,high,Rhine Cologne
+EU03,1000,med,Nieuwe Maas freshwater share
+EU04,1000,med,same
+EU08,1000,low,pooled 80% Nieuwe Waterweg/Maas + Groningen canals
+EU09,14,med,Deba ~530 km2
+sweep_024,6000,med,Hau
+sweep_025,6000,med,Hau
+sweep_034,5,low,Imus ~115 km2
+sweep_035,5,low,same
+sweep_038,10,low,Keruh small Java river
+sweep_039,5,low,Kalisantri small
+r1a_01,200,med,Citarum mouth
+r1a_02,200,med,same
+r1b_001,20,med,Neya (urban; pumped)
+r1b_002,20,med,same
+r1b_003,20,med,same
+r1b_004,20,med,same
+r1b_005,20,med,same
+r1b_006,20,med,same
+r1b_007,20,med,same
+r1b_008,20,med,same
+r1b_029,3,low,Mikasa ~94 km2
+r1b_030,3,low,Tsuri ~100 km2
+r1b_031,0.5,low,Nagao small stream
+r1b_032,0.5,low,Kenkaji small stream
+r1b_033,1,low,Domen small river
+r1b_034,3,low,Mikasa
+r1b_035,3,low,Tsuri
+r1b_036,0.5,low,Nagao
+r1b_037,0.5,low,Kenkaji
+r1b_038,1,low,Domen

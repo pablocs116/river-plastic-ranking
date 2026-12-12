@@ -1687,3 +1687,4 @@ offset). The shift is inside both CIs, so it is not a significant break, but it 
   primary; report the with-items fit as a sensitivity with this caveat. Possible fix to test later: a size-dependent
   conversion (e.g. item mass or visibility factor as a function of discharge) calibrated on rivers with both items and
   weighed mass.
+- Workstream S (12-12): item mass vs discharge gamma -0.02±0.10 dex/decade, B1 stays; U3 85-unit size trend not explained by item mass or depth correction; see docs/v3_conversion/workstreamS/S_final_rule.md
