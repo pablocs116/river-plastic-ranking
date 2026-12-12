@@ -1675,3 +1675,15 @@ offset). The shift is inside both CIs, so it is not a significant break, but it 
 - Item-only OLS slope is 0.69 (n = 19): check which units pull it (Pacific: Citarum, Saigon, Ciliwung).
 - Repeat with B2 (10.8 g for high-income countries) and C0 (no ERA5 factor) to see whether the flattening survives.
 - Status: kept as a sensitivity, NOT the primary result. Primary stays the 66-unit fit.
+
+### Review result (2026-12-12, `scripts/v3_U3_tobit_review.py` -> `results/v3_U3_tobit_review.md`)
+
+- Robust to the conversion choices: the shift is -0.09 in every scenario (primary, B2, C0, E off).
+- Not driven by one river: dropping any single item unit moves the slope by at most +0.017 (Citarum, Kuantan).
+- It is a property of the item class: items-only slope 0.46-0.53, and item residuals against the 66-unit fit fall
+  about 0.19 dex per decade of Meijer flux faster than the main units' own residuals.
+- Reading: item-derived fluxes are increasingly low for larger rivers. Most likely the conversion (fixed g/item,
+  fixed visibility factor, surface counts missing submerged load in big rivers), not Meijer. Keep the 66-unit fit as
+  primary; report the with-items fit as a sensitivity with this caveat. Possible fix to test later: a size-dependent
+  conversion (e.g. item mass or visibility factor as a function of discharge) calibrated on rivers with both items and
+  weighed mass.

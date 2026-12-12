@@ -1,0 +1,20 @@
+analysis_unit,river,lm,lo,lb,sig,slope_without_it,delta
+aisyah2022_citarum|2968,Citarum,2.946,0.272,False,0.6808,0.9534,0.01729
+vancalcar2019|13414,Kuantan,3.34,0.7609,False,0.8878,0.953,0.01684
+pogojeva2023_ne_blacksea|24028,Matsesta,-0.09153,-0.2665,True,0.6707,0.9503,0.01417
+vancalcar2019|13361,Klang,4.108,2.627,False,0.6707,0.95,0.01383
+hurley2025_bago|16411,Bago,3.143,1.381,False,0.6707,0.9475,0.01136
+vancalcar2019|24512,Seine,0.8154,1.731,False,0.8097,0.9447,0.008562
+jia2025_saigon|14525,Saigon,3.616,2.32,False,0.8954,0.9426,0.00641
+vancalcar2019|13390;13391;13392;13393,Pahang,3.093,1.852,False,0.8878,0.9406,0.004431
+vancalcar2019|23961,Rhone,0.9729,0.9421,False,0.5865,0.9395,0.003324
+vanemmerik2023_meuseflood|24722,Meuse,1.357,1.604,False,0.6286,0.9388,0.002659
+requiron2022_pulauan|9296,Pulauan,2.341,1.074,False,0.7794,0.9386,0.002449
+pogojeva2023_ne_blacksea|24430,Don,1.551,0.3156,True,0.5865,0.9369,0.000793
+pinto2024_odaw|21576,Odaw,3.114,2.438,False,0.8441,0.9364,0.0002317
+kuizenga2023_rhine|24743,Oude Maas,1.75,1.423,False,0.8878,0.9362,8.889e-05
+pogojeva2023_ne_blacksea|24044,Sochi,1.851,0.1699,True,0.5865,0.936,-0.0001119
+vancalcar2019|15365,Chao Phraya,3.605,2.994,False,0.8878,0.9354,-0.0007265
+vancalcar2019|2861;2862,Ciliwung,3.448,3.663,False,0.8878,0.9277,-0.008461
+vancalcar2019|2855,Ciliwung,3.216,3.524,False,0.7316,0.9265,-0.009676
+vancalcar2019|14525,Saigon,3.616,3.881,False,0.7792,0.9246,-0.01153
