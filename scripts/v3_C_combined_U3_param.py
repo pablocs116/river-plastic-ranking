@@ -24,6 +24,12 @@ R_VIS = 1.33
 BV = os.environ.get("V3_B_VERSION", "v1")
 assert BV in ("v1", "v2"), BV
 SFX = "" if BV == "v1" else "_" + BV
+# Item annualisation (Workstream W, 2026-12-12): C1 = frozen C rule; C3 = naive x 365.25 shifted by the C0 design bias
+# (k = 0), the best held-out family in C's blind validation. Declared deviation adopted by Pablo for item rows.
+CI = os.environ.get("V3_C_ITEMS", "C1")
+assert CI in ("C1", "C3"), CI
+SFX += "" if CI == "C1" else "_" + CI
+B_C0 = {'D1': -0.41, 'D3': -0.36, 'D7': -0.22, 'D14': -0.13, 'D30': -0.04, 'M2': -0.04, 'M3': -0.03, 'full_year': 0.0}
 B_APPLIED = "item_mass_applied_B.csv" if BV == "v1" else f"item_mass_applied_B_{BV}.csv"
 B_SWAP = "B_secondary_stibora_swap.csv" if BV == "v1" else f"B_secondary_stibora_swap_{BV}.csv"
 # B v1 defines a no-Cordova sensitivity (9.4 g); B v2 (addendum A2) defines none -> scenario dropped
@@ -83,6 +89,9 @@ def build(scn):
         m = it.m_item_g_B2_sensitivity
     elif scn.get('m') == 'nocordova':
         m = pd.Series(M_NOCORDOVA, index=it.index)
+    if CI == "C3":
+        it['items_yr'] = it.items_yr / it.A_factor * 10 ** (-it.design.map(B_C0))
+        it['A_factor'] = 10 ** (-it.design.map(B_C0))
     items = it.items_yr / it.A_factor if scn.get('C0') else it.items_yr
     if scn.get('items_mult') is not None:  # Workstream W: per-row multiplier (annualisation / width rules)
         items = items * it.obs_id.map(scn['items_mult']).fillna(1.0)
@@ -143,7 +152,7 @@ def paired(u):
 
 
 def main():
-    scns = {'primary (C1, B1+P, E 1.33)': {}, 'B2 (HIC 4.2 g)': {'m': 'B2'}, 'B1 without Cordova (9.4 g)': {'m': 'nocordova'},
+    scns = {f'primary ({CI}, B1+P, E 1.33)': {}, 'B2 (HIC 4.2 g)': {'m': 'B2'}, 'B1 without Cordova (9.4 g)': {'m': 'nocordova'},
             'C0 (no ERA5 factor)': {'C0': True}, 'E off': {'E': False},
             'Stibora swap B1': {'stibora': 'factor_B1'}, 'Stibora swap B2_HIC': {'stibora': 'factor_B2_HIC'}}
     if M_NOCORDOVA is None:

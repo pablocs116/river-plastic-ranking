@@ -1699,3 +1699,8 @@ Prereg `docs/v3_conversion/workstreamW/W_preregistration.md`, result `W_final_re
   and the 85-unit slope 0.936 -> 0.968; combined with the width worst case 0.981 (excess -0.075). Not promoted: the
   width rule needs source evidence and C3 alone misses the frozen thresholds. 66-unit fit stays primary.
 - C1 leaves item units ~0.25 dex low on average (single-day campaigns); C3 for item rows is a pending decision.
+- 2026-12-12 (Pablo): **C3 adopted for item rows** (declared deviation, justified by C's blind validation).
+  `V3_C_ITEMS=C3` -> combined_U3_*_v2_C3.csv, results/v3_U3_tobit_C3.md. 85-unit slope 0.968 [0.84, 1.12]; item offset
+  vs weighed -0.26 -> -0.01 dex; Pacific with items 0.56 [0.02, 1.43]. Frozen W thresholds still missed by ~0.01
+  (shift -0.060, excess -0.107): 66-unit fit stays primary, 85-unit is the main sensitivity.
+  v3_U3_tobit.py now falls back to river_outfalls.csv (row index = outfall_idx) when ranking_v2.csv is absent.

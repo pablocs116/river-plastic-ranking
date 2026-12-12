@@ -62,3 +62,23 @@ reproduces results/v3_U3_tobit_review.md (0.936, excess trend -0.187).
   plots) to settle H_W.
 - Remaining ~0.1 dex/decade: selection (small urban hotspot rivers among item units) or the model itself; not testable
   with 19 units.
+
+# Addendum 2026-12-12: C3 adopted for item rows (declared deviation)
+
+Pablo adopted C3 (naive x 365.25 shifted by the C0 design bias, k = 0) as the primary annualisation for item-count
+rows. Justification is the blind ground-truth validation of Workstream C (best held-out score, 0.375 vs 0.392 for C1;
+k ~ 0.05 in every fold), not the slope. Mass snapshot rows keep C1. This is a deviation from C's parsimony rule and
+from the frozen W section 3 (which did not propose R_A); the W promotion thresholds are NOT relaxed.
+
+Implementation: `V3_C_ITEMS=C3` in `scripts/v3_C_combined_U3_param.py` -> `combined_U3_*_v2_C3.csv`;
+`V3_C_ITEMS=C3 scripts/v3_U3_tobit.py` -> `results/v3_U3_tobit_C3.md`.
+
+| set | C1 with items | C3 with items |
+|---|---|---|
+| all (85) | 0.936 [0.80, 1.09] | **0.968 [0.84, 1.12]** |
+| Pacific (24) | 0.562 [-0.05, 1.48] | 0.563 [0.02, 1.43] |
+| Atlantic (56) | 0.848 [0.62, 1.10] | 0.855 [0.63, 1.11] |
+
+Item class offset vs weighed units (OLS, all units): C1 -0.26 +/- 0.28 dex -> **C3 -0.01**: with C3 the
+item-derived fluxes sit at the same level as weighed fluxes relative to Meijer. Shift with items -0.060 (threshold
+0.05) and excess trend -0.107 (threshold 0.10): by the frozen rule the 85-unit fit stays a sensitivity, now a close one.
