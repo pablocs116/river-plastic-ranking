@@ -1688,3 +1688,14 @@ offset). The shift is inside both CIs, so it is not a significant break, but it 
   conversion (e.g. item mass or visibility factor as a function of discharge) calibrated on rivers with both items and
   weighed mass.
 - Workstream S (12-12): item mass vs discharge gamma -0.02±0.10 dex/decade, B1 stays; U3 85-unit size trend not explained by item mass or depth correction; see docs/v3_conversion/workstreamS/S_final_rule.md
+
+### Workstream W (2026-12-12): does step C flatten the U3 slope?
+
+Prereg `docs/v3_conversion/workstreamW/W_preregistration.md`, result `W_final_report.md`, script
+`scripts/v3_W_width_annualisation.py` (blind / unblind stages), `results/v3_W_width_annualisation.md`.
+- Width extrapolation is not the cause: Kuizenga/van Emmerik 2023/Jia scale by R/O; only van Calcar 2019 sums sections
+  without a track width, and even a 15 m track worst case moves the 85-unit slope by +0.014.
+- Annualisation explains part: C3 (design-bias correction, k=0) takes the item excess trend -0.19 -> -0.11 dex/decade
+  and the 85-unit slope 0.936 -> 0.968; combined with the width worst case 0.981 (excess -0.075). Not promoted: the
+  width rule needs source evidence and C3 alone misses the frozen thresholds. 66-unit fit stays primary.
+- C1 leaves item units ~0.25 dex low on average (single-day campaigns); C3 for item rows is a pending decision.

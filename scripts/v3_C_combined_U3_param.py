@@ -84,10 +84,13 @@ def build(scn):
     elif scn.get('m') == 'nocordova':
         m = pd.Series(M_NOCORDOVA, index=it.index)
     items = it.items_yr / it.A_factor if scn.get('C0') else it.items_yr
+    if scn.get('items_mult') is not None:  # Workstream W: per-row multiplier (annualisation / width rules)
+        items = items * it.obs_id.map(scn['items_mult']).fillna(1.0)
     it['t_yr'] = items * it.P_plastic * m * 1e-6 * (R_VIS if scn.get('E', True) else 1.0)
     it['cls'] = 'items_C'
     it['lb'] = it.lower_bound_C.eq('y')
-    it['sig'] = np.sqrt(it.sigma_obs_C ** 2 + it.sigma_B_dex ** 2 + it.sigma_P_dex.fillna(0) ** 2)
+    it['sig'] = np.sqrt(it.sigma_obs_C ** 2 + it.sigma_B_dex ** 2 + it.sigma_P_dex.fillna(0) ** 2
+                        + (it.obs_id.map(scn['sig_add']).fillna(0.0) ** 2 if scn.get('sig_add') is not None else 0.0))
     cols = ['obs_id', 'analysis_unit', 'river', 'cls', 't_yr', 'meijer_ton_yr', 'outfall_idx', 'lb', 'sig']
     d = pd.concat([e[cols], it[cols]], ignore_index=True)
     d = d[(d.t_yr > 0) & (d.meijer_ton_yr > 0)]

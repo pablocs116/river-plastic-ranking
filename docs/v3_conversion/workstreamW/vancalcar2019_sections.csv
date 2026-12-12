@@ -1,0 +1,15 @@
+obs_id,river,site,W_m,n_sections,n_basis
+vancalcar2019_seine_villeneuve_le_roi,Seine,Villeneuve-le-Roi,118,5,5 runs in 20-bin profile
+vancalcar2019_seine_triel,Seine,Triel,148,5,5 runs in 20-bin profile
+vancalcar2019_seine_meulan_en_yvelines,Seine,Meulan-en-Yvelines,132,4,4 runs in 20-bin profile
+vancalcar2019_seine_rouen,Seine,Rouen,133,5,5 runs in 20-bin profile
+vancalcar2019_rhone_arles,Rhône,Arles,150,7.5,no profile -> midpoint 7.5
+vancalcar2019_saigon_thu_thiem,Saigon,Thu Thiem,300,12,20 runs in 20-bin profile (capped 12)
+vancalcar2019_saigon_saigon,Saigon,Saigon,300,7.5,no profile -> midpoint 7.5
+vancalcar2019_ciliwung_bkb_angke,Ciliwung,BKB-Angke,18,12,20 runs in 20-bin profile (capped 12)
+vancalcar2019_ciliwung_haryono,Ciliwung,Haryono,70,12,20 runs in 20-bin profile (capped 12)
+vancalcar2019_chao_phraya_ratchawithi,Chao Phraya,Ratchawithi,309,12,17 runs in 20-bin profile (capped 12)
+vancalcar2019_chao_phraya_mahaisawan,Chao Phraya,Mahaisawan,373,12,20 runs in 20-bin profile (capped 12)
+vancalcar2019_klang_klang,Klang,Klang,115,5,5 runs in 20-bin profile
+vancalcar2019_pahang_pekan,Pahang,Pekan,545,12,17 runs in 20-bin profile (capped 12)
+vancalcar2019_kuantan_kuantan,Kuantan,Kuantan,370,12,13 runs in 20-bin profile (capped 12)
