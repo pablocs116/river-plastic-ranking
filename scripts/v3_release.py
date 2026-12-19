@@ -5,7 +5,11 @@ Output: data/zenodo_v3/river-plastic-flux-observations-v<version>/   (gitignored
         data/zenodo_v3/zenodo_metadata.json   (fields for the Zenodo upload form / API)
 The package holds the database CSVs, README, sources, licence, citation file and the pipeline scripts.
 Analysis outputs (revalidation_*, redteam_*) are not part of the database release.
-Run with the venv: .river-env/bin/python -I scripts/v3_release.py --version 3.0.0
+Run with the venv: .river-env/bin/python -I scripts/v3_release.py --version 3.1.0
+
+From v3.1.0 the package also holds conversion/ (the pre-registered item-count, annualisation and visibility
+conversions) and CHANGELOG.md. A new version gets its own DOI from Zenodo: upload it with "New version" on the
+v3.0.0 record, so the metadata names v3.0.0 as the previous version instead of reusing its DOI.
 """
 import argparse
 import hashlib
@@ -22,8 +26,14 @@ REF = ROOT / 'data/reference/v3'
 OUT = ROOT / 'data/zenodo_v3'
 DATA = ['observations_qc.csv', 'extractions.csv', 'observations.csv', 'site_matches.csv', 'multi_sites.csv',
         'site_match_overrides.csv', 'sources.csv', 'lit_candidates.csv', 'audit_extractions.csv', 'manual_findings.csv']
-CODE = ['v3_build_observations.py', 'v3_match_sites.py', 'v3_qc.py', 'v3_visibility_correction.py', 'v3_audit_extractions.py', 'v3_release.py']
-DOI = '10.5281/zenodo.24983625'  # Zenodo DOI reserved for the V3 database record
+CODE = ['v3_build_observations.py', 'v3_match_sites.py', 'v3_qc.py', 'v3_visibility_correction.py', 'v3_audit_extractions.py', 'v3_release.py',
+        'v3_C_apply.py', 'v3_item_rows_table.py']
+# conversions of item counts and snapshots (Workstreams B, C, E; pre-registrations in docs/v3_conversion/), from v3.1.0
+CONV = ['item_rows_harmonised.csv', 'annualised_C.csv', 'annualisation_rule.csv', 'item_mass_reference_v2.csv',
+        'item_mass_applied_B_v2.csv', 'surface_depth_pairs.csv']
+PREREG = ['B_preregistration.md', 'B_final_rule.md', 'C_preregistration.md', 'C_final_report.md', 'E_preregistration.md',
+          'E_final_report.md']
+DOI_V300 = '10.5281/zenodo.24983625'  # DOI of v3.0.0; later versions get their own DOI from Zenodo
 TITLE = 'Harmonised river macroplastic flux observations (V3 database)'
 AUTHOR = dict(family='Cabriada Sierra', given='Pablo', affiliation='Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza',
               orcid='0009-0001-0699-4013')
@@ -66,6 +76,13 @@ def main():
     shutil.copy2(REF / 'README.md', pkg / 'README.md')
     for f in CODE:
         shutil.copy2(ROOT / 'scripts' / f, pkg / 'code' / f)
+    if v != '3.0.0':
+        (pkg / 'conversion' / 'preregistrations').mkdir(parents=True)
+        for f in CONV:
+            shutil.copy2(REF / f, pkg / 'conversion' / f)
+        for f in PREREG:
+            shutil.copy2(ROOT / 'docs/v3_conversion' / f, pkg / 'conversion' / 'preregistrations' / f)
+        shutil.copy2(REF / 'CHANGELOG.md', pkg / 'CHANGELOG.md')
     (pkg / 'LICENSE.txt').write_text(LICENCE)
     (pkg / 'CITATION.cff').write_text(f"""cff-version: 1.2.0
 message: "If you use this database, please cite it and the original studies listed in sources.csv."
@@ -74,7 +91,7 @@ type: dataset
 version: "{v}"
 date-released: "{date.today().isoformat()}"
 license: CC-BY-4.0
-doi: "{DOI}"
+doi: "{DOI_V300 if v == '3.0.0' else '(assigned by Zenodo on publication)'}"
 authors:
   - family-names: "{AUTHOR['family']}"
     given-names: "{AUTHOR['given']}"
@@ -100,15 +117,22 @@ repository-code: "https://github.com/pablocs116/river-plastic-ranking"
             f"{st['n_units']} independent units ({st['n_rivers_test']} rivers, {st['n_countries_test']} countries) "
             f"flagged for model comparison. Each value is traceable to a page or table of its source and was re-located "
             f"in the source text. See README.md for columns, methods and limitations.</p>")
-    meta = dict(metadata=dict(
-        title=TITLE, upload_type='dataset', version=v, description=desc, access_right='open', license='cc-by-4.0', doi=DOI,
+    if v != '3.0.0':
+        desc += ("<p>Version " + v + " adds observations and the pre-registered conversions of item counts and "
+                 "snapshots to annual plastic mass (folder conversion/); see CHANGELOG.md.</p>")
+    rel = [dict(identifier='https://github.com/pablocs116/river-plastic-ranking', relation='isSupplementTo', scheme='url'),
+           dict(identifier='10.5281/zenodo.20793131', relation='references', scheme='doi'),
+           dict(identifier='10.1126/sciadv.aaz5803', relation='references', scheme='doi')]
+    if v != '3.0.0':
+        rel.append(dict(identifier=DOI_V300, relation='isNewVersionOf', scheme='doi'))
+    md = dict(title=TITLE, upload_type='dataset', version=v, description=desc, access_right='open', license='cc-by-4.0')
+    if v == '3.0.0':
+        md['doi'] = DOI_V300
+    meta = dict(metadata=dict(**md,
         creators=[dict(name=f"{AUTHOR['family']}, {AUTHOR['given']}", affiliation=AUTHOR['affiliation'], orcid=AUTHOR['orcid'])],
         keywords=['river plastic', 'macroplastic', 'plastic flux', 'marine litter', 'model validation', 'Meijer 2021', 'HydroRIVERS'],
-        related_identifiers=[
-            dict(identifier='https://github.com/pablocs116/river-plastic-ranking', relation='isSupplementTo', scheme='url'),
-            dict(identifier='10.5281/zenodo.20793131', relation='references', scheme='doi'),
-            dict(identifier='10.1126/sciadv.aaz5803', relation='references', scheme='doi')]))
-    (OUT / 'zenodo_metadata.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+        related_identifiers=rel))
+    (OUT / f'zenodo_metadata_v{v}.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     print(f'{z} ({z.stat().st_size / 1e6:.2f} MB)', st)
 
 

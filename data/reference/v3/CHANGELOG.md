@@ -1,0 +1,35 @@
+# Changelog — Harmonised river macroplastic flux observations (V3 database)
+
+## v3.1.0 (2026-12-19)
+
+**Observations.** 219 observations (was 166) from 34 sources (was 22), 94 rivers (76), 35 countries (30).
+Model-test subset: 89 observations in 66 independent analysis units (was 80 / 59).
+
+New sources: van Calcar & van Emmerik 2019 (10 Asian/European rivers, items), van der Wal et al. 2015 (Danube, Rhine,
+Po, nets), van Emmerik et al. 2023 (Meuse, including the July 2021 flood), Pessenlehner et al. 2024 (Danube, Austria),
+Pogojeva et al. 2023 (Black Sea rivers), Pinto et al. 2024 (Odaw), Requiron & Bacosa 2022 (Pulauan), Jia et al. 2025
+(Saigon, camera counts), Meijer et al. 2020 Motagua (figshare; the source of the Meijer 2021 S3 Motagua value),
+Pinheiro et al. 2025 (Portoviejo, EIDC; first South American river), MRC 2022 (Can Tho; excluded from the model test,
+inside the Mekong delta), Eco 2024 (Feza River trap; excluded, below HydroRIVERS resolution).
+
+**Conversions (new folder `conversion/`).** Item counts and short campaigns are converted to annual plastic mass with
+three pre-registered rules fitted on ground truth only (no model value was used):
+- Annualisation (Workstream C): blind validation on long records. Item rows use C3 (naive x 365.25, shifted by the
+  campaign-design bias; no seasonal factor), a declared deviation from the frozen C1 justified by the blind score.
+  Mass snapshot rows keep C1 with the annualisation uncertainty sigma_A added.
+- Item mass (Workstream B, rule v2): 17.1 g per visible plastic item (sigma 0.567 dex, 5-95 % 2.0-146 g; 21 paired
+  count-and-weight studies), plastic item share P = 0.86 for all-litter counts unless reported.
+- Visibility (Workstream E, rule E0_mass_v2): surface-visual and camera fluxes x 1.33 (5-95 % 1.0-1.6) for the
+  submerged load, from paired surface/depth sampling.
+`item_rows_harmonised.csv` gives the 44 item rows in plastic t/yr with their combined uncertainty.
+
+**Corrections and changes in existing tables.**
+- `observations_qc.csv`: visibility columns `visibility_rule`, `plastic_t_yr_ann_vis(_lo/_hi)` (E0_mass_v2). The primary
+  analysis of the accompanying paper uses these columns.
+- Matching (`site_match_overrides.csv`): 20 new decisions (Workstream A coordinate review).
+- Extraction audit extended to all new rows; no unresolved value.
+- README: method-gap wording updated to the paired contrast (4-40x on the same river).
+
+## v3.0.0 (2026-12-08)
+
+First release: 166 observations, 22 sources, 76 rivers, 30 countries. DOI 10.5281/zenodo.24983625.

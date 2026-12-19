@@ -4,10 +4,12 @@ A database of **measured** river plastic fluxes (mass or items per time at a kno
 literature and open datasets, harmonised to plastic tonnes per year, matched to the river network and to the
 Meijer et al. (2021) river outfalls, and quality-controlled for model validation.
 
-- 166 observations from 22 sources (measurements 2015–2025), 76 rivers in 30 countries
-  (tiers: A 65, B 52, C 49; 141 mass, 25 items-only).
-- 80 observations (59 independent analysis units, 54 rivers, 24 countries) are flagged for comparison with the
+- 219 observations from 34 sources, 94 rivers in 35 countries
+  (tiers: A 71, B 54, C 94; 95 weighed mass, 60 mass converted from counts, 64 items-only).
+- 89 observations (66 independent analysis units, 26 countries) are flagged for comparison with the
   Meijer et al. (2021) model (`model_test == "y"`).
+- The 44 item-count rows are converted to plastic mass with pre-registered rules in `conversion/`
+  (`item_rows_harmonised.csv`); 19 of their analysis units serve as a sensitivity set. Changes: `CHANGELOG.md`.
 - Every value is traceable to a page, table or dataset of its source (`page_table`, `source_doi`) and was
   re-located automatically in the source text (`audit_extractions.csv`).
 
@@ -27,6 +29,11 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 | `lit_candidates.csv` | Literature screening: every candidate study with status (extracted / to_extract / rejected) and reason. |
 | `audit_extractions.csv` | Where each reported number was found in its source text (body / converted / checked by hand). |
 | `manual_findings.csv` | Record of steps that needed a human (paywalled papers, figure reading, coordinates). |
+| `conversion/item_rows_harmonised.csv` | The 44 item-count rows converted to plastic t/yr: annualisation C3 x plastic share P x item mass 17.1 g x visibility 1.33, with combined uncertainty and 5–95 % range. |
+| `conversion/annualised_C.csv`, `annualisation_rule.csv` | Annualisation of item counts and mass snapshots (Workstream C): campaign design, factors, sigma_A; the validated rule table. |
+| `conversion/item_mass_reference_v2.csv`, `item_mass_applied_B_v2.csv` | Paired count-and-weight studies behind the item mass rule (Workstream B v2) and the values applied per row. |
+| `conversion/surface_depth_pairs.csv` | Paired surface / depth-resolved sampling behind the visibility factor (Workstream E). |
+| `conversion/preregistrations/` | The frozen pre-registrations and final reports of the three rules. |
 
 ## Key columns of `observations_qc.csv`
 
@@ -66,7 +73,7 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 | `variant_role`, `variant_note` | `primary`; `variant` (same data, other extrapolation or re-harmonisation); `upstream_site` (other site of the same campaign on the same outfall) |
 | `analysis_unit` | campaign x outfall set: observations of one unit are not independent |
 | `model_test` | `y` = usable for a comparison with Meijer et al. (2021): mass, matched, primary |
-| `visibility_rule`, `plastic_t_yr_ann_vis` (+ `_lo_vis`, `_hi_vis`) | Workstream E visibility correction (submerged load missed by surface counts): `plastic_t_yr_ann` of `surface_visual` and `camera` rows x1.33 (lo x1.00, hi x1.60; rule `E0_mass_v2`, `scripts/v3_visibility_correction.py`); other rows unchanged and `visibility_rule` empty. An optional sensitivity: the default analysis uses the uncorrected columns |
+| `visibility_rule`, `plastic_t_yr_ann_vis` (+ `_lo_vis`, `_hi_vis`) | Workstream E visibility correction (submerged load missed by surface counts): `plastic_t_yr_ann` of `surface_visual` and `camera` rows x1.33 (lo x1.00, hi x1.60; rule `E0_mass_v2`, `scripts/v3_visibility_correction.py`); other rows unchanged and `visibility_rule` empty. The primary analysis of the accompanying paper uses these columns; the uncorrected columns are kept |
 
 ## Methods in brief
 
@@ -84,10 +91,11 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 
 ## Known limitations
 
-- Methods differ strongly: on the same river, surface visual counts are ~4-13x lower than net or trap estimates
-  (Rhine, Danube, Saigon). Use `method_class` and `mass_basis`; do not pool methods without a method term.
+- Methods differ strongly: on the same river, surface visual counts are ~4-40x lower than net or trap estimates
+  (Rhine 4x, Saigon 13x, lower Danube 40x). Use `method_class` and `mass_basis`; do not pool methods without a method term.
 - Device catches (`capture_device_lower_bound == "y"`) are lower bounds; treat them as censored.
-- Most tropical "mass" values are counts converted with item masses; weighed tropical fluxes are few.
+- Most tropical "mass" values are counts converted with item masses; weighed tropical fluxes are few. Item mass is
+  the largest single conversion uncertainty (typical error x3).
 - European observations are dominated by one visual-counting programme (RIMMEL, via Stibora et al. 2026).
 - Baltimore Trash Wheel rows are all-litter without a plastic share and are not in the model test.
 - Some coordinates are approximate (`coord_quality`); multi-site observations use `multi_sites.csv`.
@@ -96,13 +104,15 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 
 The CSVs are produced by scripts in the project repository (run with Python 3.10 and `requirements.txt`):
 `v3_build_observations.py` -> `v3_match_sites.py` -> `v3_qc.py` (which also applies `v3_visibility_correction.py` for the `*_vis` columns) -> `v3_audit_extractions.py`.
+The conversions in `conversion/`: `v3_C_apply.py` (annualisation) and `v3_item_rows_table.py` (item rows to mass);
+the fitting scripts of each rule are in the project repository (`scripts/v3_C_*`, `docs/v3_conversion/workstreamB/`, `scripts/v3_E_*`).
 Matching needs HydroRIVERS and the Meijer et al. (2021) outfall data (Zenodo 10.5281/zenodo.20793131);
 the source PDFs are not redistributed.
 
 ## Licence and citation
 
-Cite as: Cabriada Sierra, P. (2026). *Harmonised river macroplastic flux observations (V3 database)* (v3.0.0)
-[Data set]. Zenodo. https://doi.org/10.5281/zenodo.24983625
+Cite as: Cabriada Sierra, P. (2026). *Harmonised river macroplastic flux observations (V3 database)* (v3.1.0)
+[Data set]. Zenodo. (DOI of this version: see the Zenodo record; v3.0.0: https://doi.org/10.5281/zenodo.24983625)
 
 Database: **CC BY 4.0**. The values are factual data from the cited sources; please also cite the original
 studies (`sources.csv`), in particular when using single rivers. Data reused under their own terms: Clean Currents
