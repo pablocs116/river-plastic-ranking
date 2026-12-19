@@ -21,8 +21,8 @@ looks the way it does. Use only the two attached CSV files. Do not invent rivers
   of the global models.
 - The two models are Meijer et al. (2021, Science Advances) and Lebreton et al. (2017, Nature Communications). Both
   estimate how much plastic each river emits to the sea (tonnes per year).
-- **The ratio is not pure model error.** On the same river, visual counts from bridges come out about 10x lower than
-  nets or traps (Saigon, Danube, Rhine). So part of every ratio is the measurement method. The artifact must say this
+- **The ratio is not pure model error.** On the same river, visual counts from bridges come out 4-40x lower than
+  nets or traps (Saigon 13x, Danube ~40x, Rhine 4x; mean 1.1 dex). So part of every ratio is the measurement method. The artifact must say this
   near the legend, not only in a footnote.
 
 ## The data

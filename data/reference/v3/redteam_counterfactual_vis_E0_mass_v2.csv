@@ -1,0 +1,4 @@
+scenario,slope,intercept,offset_slope1,scatter_dex
+as observed,0.9927,-0.4944,-0.5062,0.7646
+visual + paired contrast (1.13 dex),0.7377,0.4861,0.06116,0.6047
+visual + 1.0 dex,0.7656,0.3773,-0.005404,0.6064

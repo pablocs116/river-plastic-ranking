@@ -1704,3 +1704,24 @@ Prereg `docs/v3_conversion/workstreamW/W_preregistration.md`, result `W_final_re
   vs weighed -0.26 -> -0.01 dex; Pacific with items 0.56 [0.02, 1.43]. Frozen W thresholds still missed by ~0.01
   (shift -0.060, excess -0.107): 66-unit fit stays primary, 85-unit is the main sensitivity.
   v3_U3_tobit.py now falls back to river_outfalls.csv (row index = outfall_idx) when ranking_v2.csv is absent.
+
+## V3 re-run of revalidation / red-team / other models on the primary units (2026-12-19)
+
+- The committed uncorrected outputs already had the 66 units (re-run 2026-12-10, `4e1cc52`); re-running
+  `v3_revalidate`, `v3_revalidate2`, `v3_other_models` reproduces them byte-identical. New: the same four scripts with
+  `V3_VISIBILITY=E0_mass_v2` (the unit definition of the primary fit) -> `*_vis_E0_mass_v2.csv` in data/reference/v3
+  and results/map. Pooled Tobit 0.993 [0.85, 1.15], n = 66, 12 censored (matches v3_visibility_comparison);
+  common-slope method model 0.72; Lebreton 2017 slope 0.56. The 85-unit items set (C3) stays in `v3_U3_tobit.py`;
+  these scripts build units from observations_qc and do not include item-derived units.
+- Red-team covariate fixes (`v3_redteam.unit_covariates`): only model_test rows enter a unit's covariates (Isaccea was
+  averaged with Procop's Gruia / Moldova Veche: 736 -> 143 km, frac 0.80 -> 0.99; Hainburg 2154 -> 2010 km); Weser
+  (Bremerhaven, past the end of the HydroRIVERS main stem) set to frac 1, 0 km. Distance to mouth: +0.22 -> +0.48 per
+  100 km [0.24, 1.54]; log upstream fraction -0.65 -> -1.65 [-18.7, -0.36] (bootstrap unstable: Lat Phrao frac 0.001).
+- Paired visual-vs-other contrast: the "same reach" filter was a name filter (Gruia, Moldova Veche) and let the round-6
+  Pessenlehner Hainburg / Aschach rows (2,000+ km up the Danube) in; now sites > 500 km from the mouth are dropped.
+  Saigon -1.12, Danube -1.62 (Isaccea 9.5 and van der Wal Galati 570 t/yr disagree by 60x), Rhine -0.65; mean
+  **-1.13 dex** (the -0.82 of 2026-12-08 had only Isaccea on the Danube). Counterfactual slope 0.76 (0.74 with E0_mass_v2),
+  offset ~0. The "~10x" wording is replaced by the range 4-40x (0.6-1.6 dex) in the map export and brief.
+- Map export notes: censored non-device units no longer say "device catch"; other-sites layer distinguishes variants
+  of a shown unit from secondary estimates with no unit (Haberstroh 2021 Mekong) and adds the harmonised
+  `plastic_t_yr` next to the raw `value`; Rhine note 3-5x -> 3-7x.

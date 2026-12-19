@@ -47,13 +47,14 @@ NOTES = {
     ('schreyers2024_saigon', None): 'Visual counts in Ho Chi Minh City. Nets on the same river (van Emmerik 2026) give a value ~13x higher: the gap is the measurement method.',
     ('vanemmerik2026_estuaries', 'Saigon'): 'Nets across the Saigon in Ho Chi Minh City. ~13x the visual counts on the same river; close to Meijer.',
     ('gnann2026_cologne', None): 'Litter trap at Cologne, scaled to the surface flux of the river. The same data give 0.3 to 560 t/yr depending on the extrapolation; this is the primary one.',
-    ('vanemmerik2022_rhinemeuse', 'Rhine'): 'Visual counts at Rotterdam. Nets and traps on the Rhine give 3-5x more.',
+    ('vanemmerik2022_rhinemeuse', 'Rhine'): 'Visual counts at Rotterdam. Nets and traps on the Rhine give 3-7x more.',
     ('pinto2023_odaw', None): 'Visual counts converted to mass in Accra. The source paper itself notes the result is 1-2 orders of magnitude below Meijer.',
     ('cordova2019_jakarta', 'Dadap'): 'Small river west of Jakarta where nets measured ~6x the Meijer estimate.',
     ('mani2026_threerivers', 'Ozama'): 'Camera counts in Santo Domingo, converted to mass; ~25x below Meijer.',
 }
 RIMMEL_NOTE = ('RIMMEL visual counts (2016-17) converted to yearly mass by Stibora et al. 2026. '
-               'Visual counts read about 1 dex (10x) low against nets and traps on the same rivers.')
+               'On the three rivers measured both ways (Saigon, Danube, Rhine), visual counts read 0.6-1.6 dex '
+               '(4-40x) below nets and traps on the same reach (scripts/v3_redteam.py, paired contrast).')
 
 
 def unit_coords(q):
@@ -75,7 +76,8 @@ def note(r):
         hand = RIMMEL_NOTE
     auto = [f'Method: {METHOD.get(r.method_class, r.method_class)}.', f'Quality tier {TIER.get(r.tier, r.tier)}.']
     if r.censored:
-        auto.append('Lower bound (device catch).')
+        auto.append('Lower bound (device catch).' if r.method_class == 'collection_surface'
+                    else 'Lower bound (the source flags the value as an underestimate).')
     if pd.notna(r.upstream_area_frac) and r.upstream_area_frac < 0.5:
         auto.append(f'Site drains {r.upstream_area_frac:.0%} of the basin at the outlet.')
     if pd.notna(r.dist_to_mouth_km) and r.dist_to_mouth_km > 50:
@@ -113,11 +115,18 @@ def main():
 
     rest = q[~q.obs_id.isin(ids.obs_id)].copy()
     rest = rest.merge(unit_coords(rest), on='obs_id', how='inner')
-    why = np.select([rest.quantity.eq('items'), rest.variant_role.ne('primary'), rest.match_status.ne('ok')],
-                    ['item counts only (no mass)', 'variant or upstream site of a unit already shown', 'not matched to a model outlet'],
+    shown = rest.analysis_unit.isin(u.analysis_unit)
+    why = np.select([rest.quantity.eq('items'), rest.variant_role.ne('primary') & shown,
+                     rest.variant_role.ne('primary'), rest.match_status.ne('ok')],
+                    ['item counts only (no mass)', 'variant or upstream site of a unit already shown',
+                     'secondary estimate (variant or upstream site); this campaign has no unit in the model test',
+                     'not matched to a model outlet'],
                     'excluded from the model test')
     rest['why_not_in_test'] = why
-    keep = ['obs_id', 'river', 'country', 'lat', 'lon', 'source_key', 'method_class', 'quantity', 'value', 'unit', 'site_name', 'why_not_in_test']
+    # value/unit are the source's raw numbers; plastic_t_yr is the harmonised, annualised plastic flux (NaN for items)
+    rest['plastic_t_yr'] = rest.plastic_t_yr_ann.fillna(rest.plastic_t_yr)  # not annualised where unmatched
+    keep = ['obs_id', 'river', 'country', 'lat', 'lon', 'source_key', 'method_class', 'quantity', 'value', 'unit',
+            'plastic_t_yr', 'site_name', 'why_not_in_test']
     rest[keep].drop_duplicates(['obs_id', 'lat', 'lon']).to_csv(vis_out(OUT / 'v3_map_other_sites.csv'), index=False, float_format='%.5g')
     print(f'{len(u)} units ({u.lat.notna().sum()} with coordinates), {rest.obs_id.nunique()} other observations with coordinates')
     print(u.meijer_verdict.value_counts().to_string())

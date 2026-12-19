@@ -1,0 +1,4 @@
+term,estimate,ci_lo,ci_hi
+offset: capture methods outside Europe,0.1016,-0.3123,0.6555
+"surface counting (visual, camera)",-0.8072,-1.298,-0.3721
+Europe,-0.261,-0.7869,0.235

@@ -28,12 +28,24 @@ from v3_revalidate2 import tobit, v2_units  # noqa: E402
 
 N_BOOT = 300
 rng = np.random.default_rng(11)
+SAME_REACH_KM = 500  # paired contrast: non-visual sites farther than this from the mouth are another reach
 EUROPE = {'DEU', 'NLD', 'FRA', 'ITA', 'ESP', 'PRT', 'GBR', 'IRL', 'BEL', 'ROU', 'POL', 'GRC', 'HRV', 'ALB',
           'MNE', 'GEO', 'TUR', 'BGR', 'UKR', 'AUT', 'CHE', 'SVN', 'DNK', 'SWE', 'NOR', 'FIN'}
 
 
+# Site-position covariates that the HydroRIVERS match gets wrong (2026-12-19). The Weser site (Bremerhaven) lies
+# ~25 km past the end of the HydroRIVERS main stem, so the outfall override keeps a 330 km2 snapped reach
+# (upstream_area_frac 0.007); the site is at the outlet, so all of the basin drains past it.
+COV_OVERRIDES = {'stibora2026_weser': dict(upstream_area_frac=1.0, site_dist_to_mouth_km=0.0)}
+
+
 def unit_covariates(q, d):
-    q = q[q.analysis_unit.isin(d.analysis_unit)]
+    # only the rows that enter the unit (model_test == 'y'): upstream_site / variant rows of the same unit
+    # (e.g. Procop's Gruia and Moldova Veche, 930-1140 km up the Danube) must not move the Isaccea site position
+    q = q[q.analysis_unit.isin(d.analysis_unit) & q.model_test.eq('y')].copy()
+    for oid, kv in COV_OVERRIDES.items():
+        for c, v in kv.items():
+            q.loc[q.obs_id == oid, c] = v
     f = lambda s: s.iloc[0] if s.nunique() <= 1 else s.mode().iloc[0]
     agg = q.groupby('analysis_unit').agg(
         mass_basis=('mass_basis', f), coverage=('coverage', lambda s: float(s.eq('full_year').mean())), size_cutoff_cm=('size_cutoff_cm', 'median'),
@@ -82,6 +94,7 @@ def main():
 
     # 2. paired methods at the same outfall (all variant roles; seasonal-annualised plastic t/yr)
     k = (q.plastic_t_yr_ann > 0) & q.outfall_idx.notna() & q.match_status.str.startswith('ok')
+    dist = q.set_index('obs_id').site_dist_to_mouth_km
     pr = []
     for o, g in q[k].groupby('outfall_idx'):
         if g.method_class.nunique() < 2:
@@ -97,7 +110,10 @@ def main():
     for o, g in pr.groupby('outfall_idx'):
         vis = g[g.method_class == 'surface_visual']
         oth = g[(g.method_class != 'surface_visual') & g.variant_role.isin(['primary', 'upstream_site'])]
-        oth = oth[~oth.obs_id.str.contains('gruia|moldovaveche')]  # same reach as the visual site only
+        # same reach as the visual site only (visual sites are all < 50 km from the mouth): drop sites more than
+        # SAME_REACH_KM from the mouth. Was a name filter for Procop's Gruia / Moldova Veche, which let the round-6
+        # Pessenlehner Hainburg / Aschach rows (2,000-2,300 km up the Danube) into the contrast.
+        oth = oth[oth.obs_id.map(dist).le(SAME_REACH_KM)]
         if len(vis) and len(oth):
             contrasts.append(dict(river=g.river.iloc[0], visual=np.log10(vis.plastic_t_yr).mean(),
                                   other=np.log10(oth.plastic_t_yr).mean(), other_methods=','.join(sorted(oth.method_class.unique()))))
