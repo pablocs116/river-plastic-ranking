@@ -1,6 +1,6 @@
 # Changelog — Harmonised river macroplastic flux observations (V3 database)
 
-## v3.1.0 (2026-12-19)
+## v3.1.0 (2026-12-19), DOI 10.5281/zenodo.25418308
 
 **Observations.** 219 observations (was 166) from 34 sources (was 22), 94 rivers (76), 35 countries (30).
 Model-test subset: 89 observations in 66 independent analysis units (was 80 / 59).

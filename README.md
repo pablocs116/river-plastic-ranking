@@ -2,15 +2,16 @@
 
 > An independent recalibration of the Meijer et al. (2021) global river plastic emission model against 64 location-matched observed fluxes, with updated waste statistics (World Bank What a Waste 3.0).
 >
-> **v3 (Dec 2026)** publishes an open, harmonised database of 166 measured river plastic fluxes
-> ([10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)) and uses it to re-test Meijer 2021.
+> **v3 (Dec 2026)** publishes an open, harmonised database of 219 measured river plastic fluxes
+> (v3.1.0, [10.5281/zenodo.25418308](https://doi.org/10.5281/zenodo.25418308); first release v3.0.0, [10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625))
+> and uses it to re-test Meijer 2021.
 >
 > **v2 (branch `v2`, Dec 2026)** fixes the v1 observation matching and supersedes the v1 numbers. See *v2 results* below, `methods.md` and `DEV_NOTES.md`.
 
 [License: MIT](LICENSE)
 [Python 3.10](https://www.python.org/)
 [Raw data DOI: 10.5281/zenodo.20793131](https://doi.org/10.5281/zenodo.20793131)
-[V3 database DOI: 10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)
+[V3 database DOI: 10.5281/zenodo.25418308](https://doi.org/10.5281/zenodo.25418308)
 [Status: In Progress](#)
 
 ---
@@ -24,7 +25,8 @@ What a Waste 3.0, VIIRS nightlights, ERA5-Land runoff) are archived on Zenodo:
 to reproduce the processed feature matrix via `notebooks/02_feature_engineering.ipynb`.
 
 The **V3 flux observation database** is archived separately:
-**[10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)** (CC BY 4.0, v3.0.0). The same
+**[10.5281/zenodo.25418308](https://doi.org/10.5281/zenodo.25418308)** (CC BY 4.0, v3.1.0; first release v3.0.0:
+[10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)). The same
 files live in `data/reference/v3/`; see `data/reference/v3/README.md` for columns, methods and limitations.
 
 ---
@@ -48,7 +50,7 @@ V2 found that only 25 of Meijer's 64 calibration values are measurements (12 cou
 surface-only). V3 builds an **open, harmonised database of measured river plastic fluxes** and re-tests
 Meijer 2021 against it (`V3_PLAN.md`, `DEV_NOTES.md`).
 
-**Database (v3.0.0, [10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)):** 166 observations
+**Database (first release v3.0.0, [10.5281/zenodo.24983625](https://doi.org/10.5281/zenodo.24983625)):** 166 observations
 from 22 sources (76 rivers, 30 countries, 2015–2025), each traceable to a page or table of its source and
 re-located in the source text by an automated audit. Observations are harmonised to plastic t/yr, matched
 to HydroRIVERS and the Meijer outfalls, seasonally annualised, tiered (A/B/C) and given an uncertainty;
@@ -246,9 +248,9 @@ If you use the flux observation database, cite it and the original studies in `d
   author    = {Cabriada Sierra, Pablo},
   title     = {Harmonised river macroplastic flux observations (V3 database)},
   year      = {2026},
-  version   = {3.0.0},
+  version   = {3.1.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24983625}
+  doi       = {10.5281/zenodo.25418308}
 }
 ```
 

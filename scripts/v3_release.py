@@ -34,6 +34,7 @@ CONV = ['item_rows_harmonised.csv', 'annualised_C.csv', 'annualisation_rule.csv'
 PREREG = ['B_preregistration.md', 'B_final_rule.md', 'C_preregistration.md', 'C_final_report.md', 'E_preregistration.md',
           'E_final_report.md']
 DOI_V300 = '10.5281/zenodo.24983625'  # DOI of v3.0.0; later versions get their own DOI from Zenodo
+DOI_V310 = '10.5281/zenodo.25418308'  # v3.1.0, published 2026-12-19 (concept DOI of all versions: 10.5281/zenodo.24983624)
 TITLE = 'Harmonised river macroplastic flux observations (V3 database)'
 AUTHOR = dict(family='Cabriada Sierra', given='Pablo', affiliation='Instituto de Nanociencia y Materiales de Aragón (INMA), CSIC – Universidad de Zaragoza',
               orcid='0009-0001-0699-4013')

@@ -204,8 +204,8 @@ seas to the Pacific; Malacca Strait and Arafura/Timor to the Indian Ocean).
 | item-derived sensitivity | + 44 item rows → 19 units (3 lower bounds), 85 units in total |
 
 *Table 1 (to format).* Figure 1: map of observations by method (`results/figures/v3/fig1_observation_map.png`).
-The interactive map is published separately. Release: Zenodo 10.5281/zenodo.24983625 (v3.0.0, CC BY 4.0; v3.1.0
-with the current state is pending).
+The interactive map is published separately. Release: Zenodo 10.5281/zenodo.25418308 (v3.1.0, CC BY 4.0; first release v3.0.0,
+10.5281/zenodo.24983625).
 
 ---
 
@@ -390,7 +390,7 @@ the item units. Appendix A asks whether satellite remote sensing can fill this g
 
 ## 7. Data and code availability
 
-Database: Zenodo 10.5281/zenodo.24983625 (v3.0.0, CC BY 4.0; v3.1.0 pending). Code:
+Database: Zenodo 10.5281/zenodo.25418308 (v3.1.0, CC BY 4.0; first release v3.0.0, 10.5281/zenodo.24983625). Code:
 github.com/pablocs116/river-plastic-ranking (`scripts/v3_*.py`, `notebooks/12_v3_revalidation.ipynb`;
 pre-registrations in `docs/v3_conversion/`). Third-party inputs: HydroRIVERS, ERA5-Land, Meijer et al. 2021
 (figshare 14515590), Lebreton et al. 2017 (figshare 4725541).
@@ -505,5 +505,5 @@ in our data requests.
 - [x] Figures 2–6 redrawn from the `*_vis_E0_mass_v2` outputs: `results/figures/v3_paper/`
   (`scripts/v3_paper_figures.py`). Figures 1, 7 and 8 do not depend on the visibility rule.
 - [x] Pacific share of modelled emission checked: 56 % with `scripts/v3_ocean.py` (the appendix draft said 54 %).
-- [ ] Release v3.1.0 on Zenodo so the database version matches the numbers (needs Pablo's account).
+- [x] v3.1.0 released on Zenodo (10.5281/zenodo.25418308, 2026-12-19).
 - [ ] Introduction and discussion in full; author contributions, funding, competing interests.
