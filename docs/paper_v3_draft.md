@@ -1,6 +1,6 @@
 # Measured river macroplastic fluxes: a harmonised, audited database and what it shows about global emission models
 
-*Working draft, methods and results, 2026-12-19. Database state: `observations_qc.csv` at commit 13fdf70 (219
+*Working draft, methods and results, 2026-12-19 (§4.8, figures and Pacific share updated the same day). Database state: `observations_qc.csv` at commit 13fdf70 (219
 observations; primary model test 66 analysis units). Primary unit definition: visibility rule E0_mass_v2, item
 rows annualised with C3. Every number below is taken from a committed output file, named in brackets; re-check
 them after any data update (planned v3.1.0). Introduction and discussion are skeletons; see
@@ -24,7 +24,7 @@ changes the measured flux by a factor of 4–40 on the same river: relative to t
 about 0.8 dex (×6) below other methods, and only about 0.1 dex of this gap is explained by submerged plastic.
 Second, within comparable data (Europe, surface counts) the slope is 0.70–0.74, the level expected if the model
 carries about ×3 of independent error per river. Lebreton et al. (2017) shows a stronger compression (slope 0.56).
-The Pacific basin, which carries about half of modelled emission, has only 15 measured units and an
+The Pacific basin, which carries more than half of modelled emission, has only 15 measured units and an
 undetermined slope. We conclude that model validation needs explicit method terms, that per-river model values
 carry factor-3 or larger uncertainty, and that the largest gap in the evidence is weighed, full-cross-section
 measurements on large tropical rivers.
@@ -200,7 +200,7 @@ seas to the Pacific; Malacca Strait and Arafura/Timor to the Indian Ocean).
 | method class | surface visual 117, collection devices 67, multi-depth 14, surface net 10, full-width net 6, camera 3, unknown 2 |
 | mass basis | weighed 95, converted from counts 60, items only 64 |
 | tier | A 71, B 54, C 94 |
-| primary model test | 89 observations → **66 units**, 58 rivers, 26 countries, 18 sources, 12 censored |
+| primary model test | 89 observations → **66 units**, 57 rivers, 26 countries, 18 sources, 12 censored |
 | item-derived sensitivity | + 44 item rows → 19 units (3 lower bounds), 85 units in total |
 
 *Table 1 (to format).* Figure 1: map of observations by method (`results/figures/v3/fig1_observation_map.png`).
@@ -215,7 +215,7 @@ with the current state is pending).
 
 On the 66 primary units, observed flux scales with the model with a slope of **0.99 [0.85, 1.15]** (Tobit, 12
 censored; intercept −0.49, scatter 0.76 dex). At slope 1 the offset is **−0.51 dex**: observed fluxes sit about
-×3.2 below the model; the median ratio is 0.17. Spearman ρ = 0.77. Figure 2 (`fig2_observed_vs_meijer.png`).
+×3.2 below the model; the median ratio is 0.17. Spearman ρ = 0.77. Figure 2 (`results/figures/v3_paper/fig2_observed_vs_meijer.png`).
 [`revalidation_summary_vis_E0_mass_v2.csv`]
 
 | subset | n (censored) | slope [95 % CI] | offset at slope 1 (dex) |
@@ -238,7 +238,7 @@ values are within ×10 of the measurement for 58 % of units and within ×3 for 2
 Independently of any model, rivers measured with more than one method show large method gaps. Visual counts sit
 below nets and traps by −1.12 dex on the Saigon, −1.62 dex on the lower Danube and −0.65 dex on the Rhine (sites
 within 500 km of the mouth; mean −1.13 dex), i.e. a factor of 4 to 40 [`redteam_paired_vis_E0_mass_v2.csv`].
-Figure 3 (`fig3_same_river_methods.png`). On the Danube the spread is itself large: a multi-depth estimate at
+Figure 3 (`v3_paper/fig3_same_river_methods.png`). On the Danube the spread is itself large: a multi-depth estimate at
 Isaccea (9.5 t/yr) and a surface-net estimate at Galați (570 t/yr) differ by ×60.
 
 ### 4.3 Method and region offsets
@@ -258,7 +258,7 @@ lowest [`revalidation_methods_vis_E0_mass_v2.csv`]:
 Method and region are confounded: almost all visual units are European (RIMMEL). Fitted jointly at slope 1,
 surface counting is −0.81 dex [−1.30, −0.37] below other methods, capture methods outside Europe sit at the model's
 level (+0.10 [−0.31, 0.66]), and a Europe offset is not established (−0.26 [−0.79, 0.24])
-[`redteam_method_by_region_vis_E0_mass_v2.csv`]. Figure 5 (`fig5_method_region_offsets.png`). As covariates in the
+[`redteam_method_by_region_vis_E0_mass_v2.csv`]. Figure 5 (`v3_paper/fig5_method_region_offsets.png`). As covariates in the
 free-slope model, converted (vs weighed) mass, full-year coverage (+0.73 [0.13, 1.33]) and distance to the mouth
 (+0.45 per 100 km [0.21, 1.51]) all matter; size cut-off does not (−0.02 per cm, n = 23)
 [`redteam_covariates_vis_E0_mass_v2.csv`].
@@ -285,7 +285,7 @@ method or a region, slopes are below one [`redteam_within_groups_vis_E0_mass_v2.
 The within-group slopes match the attenuation expected if Meijer's per-river values carry 0.45–0.65 dex (×3–4.5)
 of independent error. Counterfactual: adding the paired visual contrast (1.13 dex) back to the visual units gives a
 pooled slope of 0.74 and an offset of +0.06 dex [`redteam_counterfactual_vis_E0_mass_v2.csv`]. Figure 4
-(`fig4_slopes_vs_attenuation.png`).
+(`v3_paper/fig4_slopes_vs_attenuation.png`).
 
 ### 4.5 Second model: Lebreton et al. (2017)
 
@@ -299,7 +299,7 @@ et al. (2021) in every group [`othermodels_summary_vis_E0_mass_v2.csv`]:
 | surface counting (37) | 0.78 [0.56, 0.99] | 0.52 [0.31, 0.67] |
 
 Read as noise, Lebreton's per-river error is 1.2–1.3 dex. The two models agree only moderately with each other
-(r = 0.71; SD of log ratio 1.39 dex; median Lebreton/Meijer 0.18). Figure 6 (`fig6_lebreton_vs_meijer.png`).
+(r = 0.71; SD of log ratio 1.39 dex; median Lebreton/Meijer 0.18). Figure 6 (`v3_paper/fig6_lebreton_vs_meijer.png`).
 
 ### 4.6 Item-count rivers (sensitivity)
 
@@ -328,27 +328,34 @@ there are only four (Saigon −0.75, Rhine −0.19, Ciliwung +1.35, Citarum −2
 | Atlantic | 48 (3), 0.86 [0.62, 1.17] | 56 (6), 0.86 [0.63, 1.11] |
 | Pacific | 15 (7), 0.34 [−0.36, 1.28] | 24 (7), 0.56 [0.02, 1.43] |
 
-[`results/v3_U3_tobit_C3.md`]. Pacific-draining rivers carry about half of Meijer's modelled emission (54 % in our
-basin assignment), but only 15 measured units, 7 of them lower bounds. The Pacific slope is undetermined even with
+[`results/v3_U3_tobit_C3.md`]. Pacific-draining rivers carry more than half of Meijer's modelled emission (56 % of the 31,819 outlets' emission
+with `scripts/v3_ocean.py`, from 52 % of outlets), but only 15 measured units, 7 of them lower bounds. The Pacific slope is undetermined even with
 the item units. Appendix A asks whether satellite remote sensing can fill this gap; it cannot at present.
 
-### 4.8 Within-campaign ranks, accuracy and retention (working copy, to regenerate at v3.1.0)
+### 4.8 Within-campaign ranks, transferable accuracy and retention
 
-These analyses were run on the earlier, uncorrected 62–63-unit set (DEV_NOTES "alternative tests 1–3") and will be
-regenerated on the primary units.
-
-- **Rank tests within campaigns** (`v3_rank_tests.py`, fig 7). Within mass campaigns, pair concordance is 0.58 for
-  Meijer, 0.65 for basin area and 0.68 for discharge (50 outfalls). Without RIMMEL, Meijer (0.74 [0.55, 0.91])
-  beats basin area by +0.34 [0.09, 0.60]. Meijer's ranking skill comes from contrasts between regions (driven by the
-  waste data); within the 28 RIMMEL rivers it has none (ρ 0.05–0.19).
-- **Accuracy that transfers** (`v3_accuracy.py`). Leave-one-source-out, a level correction with the slope fixed at
-  1 and a method offset (Meijer ÷2.6 for weighed catches, ÷11 for counts converted to mass in the old conversion)
-  puts 76 % [66, 85] of units within ×10 and 47 % within ×3, against 55 % and 24 % as published. A free-slope
-  recalibration does not transfer (44 % within ×10). The slope below one describes these data; it is not a
-  correction to apply to new rivers.
-- **Along-river retention** (`v3_along_river.py`, fig 8). On 23 consecutive same-campaign site pairs, Meijer's
-  ~100 km e-folding retention and no retention fit equally well (RMS 0.33 vs 0.35 dex without the 2021 Meuse
-  flood). The data cannot test the river-transport term.
+- **Rank tests within campaigns** (`v3_rank_tests.py`; `ranktest_pooled_vis_E0_mass_v2.csv`; fig 7). Within one
+  campaign the method offset cancels, and a constant visibility factor cannot change ranks. Across the six mass
+  campaigns (50 outfalls, 425 pairs) pair concordance is 0.58 [0.45, 0.70] for Meijer, 0.62 for Lebreton, 0.65 for
+  basin area and 0.68 for discharge (Meijer − discharge −0.10 [−0.23, 0.02]). RIMMEL supplies most pairs, and within
+  its 28 rivers Meijer has no ranking skill (ρ = 0.19; 0.05 on per-track counts). Without RIMMEL (5 campaigns, 32
+  outfalls, 172 pairs) Meijer reaches 0.72 [0.60, 0.83] and beats basin area by +0.37 [0.18, 0.57] and discharge by
+  +0.34 [0.14, 0.54]. Meijer's ranking skill comes from contrasts between regions (driven by the waste data), not
+  from ordering rivers within a region.
+- **Accuracy that transfers** (`v3_accuracy.py`; `accuracy_metrics_vis_E0_mass_v2.csv`; 65 units, the Douro has
+  no Lebreton value). As published, Meijer is within ×10 for 58 % [46, 71] of units and within ×3 for 26 %.
+  Recalibrated leave-one-river-out it reaches 80 % within ×10, but that flatters it: the fit learns each campaign's
+  level from its sister units. Held out by source, a free-slope recalibration falls to 54 % [42, 66] (48 % with a
+  method offset), no better than the raw model. What transfers is a level correction with Meijer's slope kept at
+  1 plus a method offset (counts converted to mass vs weighed): **75 % [65, 86] within ×10 and 43 % within ×3**,
+  mean error +0.10 dex. It holds for uncensored units (81 %) and in Europe (81 %), less so outside Europe (65 %
+  [43, 83], 23 units). Lebreton, basin area and a constant, each with a method offset, reach 29–32 %. The slope
+  below one describes these data; it is not a correction to apply to new rivers.
+- **Along-river retention** (`v3_along_river.py`; `alongriver_fit.csv`; fig 8). Retention is tested on down/up
+  flux ratios within one campaign, so the visibility factor cancels and the result is unchanged. On 23 consecutive
+  same-campaign site pairs, Meijer's ~100 km e-folding retention and no retention fit equally well (RMS 0.33 vs
+  0.35 dex without the July 2021 Meuse flood; best e-fold 176 km [10, 979]). The data cannot test the
+  river-transport term. The flood pair itself drops by −1.58 dex over 156 km, consistent with floodplain deposition.
 
 ---
 
@@ -398,8 +405,8 @@ A3 = `sentinel2_pasig/pasig_maps_turbcorr.png` (optional panel `pasig_examples.p
 
 ### A.1 Motivation
 
-Pacific-draining rivers carry about half of the modelled emission in Meijer et al. (2021): 54 % in our basin
-assignment, from 49 % of outlets. Yet only 15 of our measured units are in this basin, and the Pacific-only
+Pacific-draining rivers carry more than half of the modelled emission in Meijer et al. (2021): 56 % in our basin
+assignment (`scripts/v3_ocean.py`), from 52 % of outlets. Yet only 15 of our measured units are in this basin, and the Pacific-only
 calibration slope is undetermined (Section 4.7). We therefore asked whether spaceborne optical sensors could
 provide independent, spatially extensive observations of floating plastic at Pacific river mouths. We used two
 tests: a sensor-level detectability study for the EnMAP hyperspectral imager (30 m, 224 bands, 420–2450 nm), and a
@@ -494,8 +501,9 @@ in our data requests.
 
 ## Open before sharing outside the project
 
-- [ ] Regenerate §4.8 (rank tests, leave-one-source-out accuracy, retention) on the 66 primary units with E0_mass_v2.
-- [ ] Redraw figures 2–6 from the `*_vis_E0_mass_v2` outputs (current PNGs come from the earlier, uncorrected run of notebook 12).
-- [ ] Confirm the Pacific share of modelled emission (54 %) against the basin assignment script.
-- [ ] Release v3.1.0 on Zenodo so the database version matches the numbers.
+- [x] §4.8 regenerated on the primary units with E0_mass_v2 (2026-12-19).
+- [x] Figures 2–6 redrawn from the `*_vis_E0_mass_v2` outputs: `results/figures/v3_paper/`
+  (`scripts/v3_paper_figures.py`). Figures 1, 7 and 8 do not depend on the visibility rule.
+- [x] Pacific share of modelled emission checked: 56 % with `scripts/v3_ocean.py` (the appendix draft said 54 %).
+- [ ] Release v3.1.0 on Zenodo so the database version matches the numbers (needs Pablo's account).
 - [ ] Introduction and discussion in full; author contributions, funding, competing interests.
