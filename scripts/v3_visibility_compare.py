@@ -100,7 +100,7 @@ def scenario(rule):
     f = rt.outfall_predictors()
     main_d = rt.database_rows(q, rt.MIN_FRAC, rule)
     sets = {'main (mass campaigns)': main_d,
-            'main + van Calcar (items)': pd.concat([main_d, rt.vancalcar_rows(q)], ignore_index=True)}
+            'main + van Calcar (items)': pd.concat([main_d, rt.vancalcar_rows(q, main_d)], ignore_index=True)}
     rk = []
     for label, dd in sets.items():
         dd = dd.reset_index(drop=True)

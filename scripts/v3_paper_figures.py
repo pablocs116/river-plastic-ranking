@@ -1,9 +1,9 @@
-"""Redraw the V3 paper figures 2-6 from the primary-unit outputs (visibility rule E0_mass_v2).
+"""Redraw the V3 paper figures 1-6 from the current database and the primary-unit outputs (visibility rule E0_mass_v2).
 
 Notebook 12 is the frozen v3.0.0 analysis and draws its figures from the uncorrected outputs. The paper draft
 (docs/paper_v3_draft.md) uses the E0_mass_v2 unit definition, so this script reuses the figure code of
 scripts/v3_make_notebook12.py unchanged, reads the *_vis_E0_mass_v2.csv tables instead, and writes to
-results/figures/v3_paper/. Run with the project venv after the four scripts were run with V3_VISIBILITY=E0_mass_v2.
+results/figures/v3_paper/. Figure 7 comes from scripts/v3_rank_tests_figure.py. Run with the project venv after the four scripts were run with V3_VISIBILITY=E0_mass_v2.
 
     .river-env/bin/python scripts/v3_paper_figures.py
 """
@@ -34,11 +34,13 @@ def main():
     keep += [c for c in cells if c.startswith("s = pd.read_csv(REF / 'revalidation_summary.csv')")]
     keep += [c for c in cells if c.startswith("u = pd.read_csv(REF / 'revalidation_units.csv')")]
     figs = [c for c in cells if any(f in c for f in FIGS) and 'savefig' in c and 'fig1_' not in c]
+    q_cell = [c for c in cells if c.startswith("q = pd.read_csv(REF / 'observations_qc.csv')")]
+    fig1 = [c for c in cells if 'fig1_observation_map' in c]
     lebreton = [c for c in cells if c.startswith('import v3_other_models')]
     keep += figs[:-1] + lebreton + figs[-1:]  # fig 6 needs the Lebreton tables
+    keep += q_cell + fig1  # last: the map needs cartopy (and its Natural Earth download)
     src = '\n\n'.join(keep)
 
-    src = src.replace('import cartopy.crs as ccrs, cartopy.feature as cfeature', '')
     src = src.replace("FIG = ROOT / 'results/figures/v3'", "FIG = ROOT / 'results/figures/v3_paper'")
     src = src.replace("ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()", f"ROOT = Path(r'{ROOT}')")
     for t in TABLES:

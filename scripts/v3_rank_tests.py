@@ -15,10 +15,12 @@ Statistics:
 - paired comparison of predictors on the same pairs (bootstrap CI of the difference in C)
 
 Sets:
-- main: primary observations at sites draining >= 50 % of the outlet basin, mass campaigns
+- main: primary observations at sites draining >= 50 % of the outlet basin (mass, or item counts within a campaign)
 - + van Calcar 2019 (items/h, 24 sites without coordinates): linked at river level to the V2 outfall matches of the
-  same rivers (Meijer S3 site list), the site nearest the mouth per river
-- sensitivity: without capture devices (lower bounds), without RIMMEL, all sites regardless of basin share
+  same rivers (Meijer S3 site list), the site nearest the mouth per river. Only rivers whose outfall is not already in
+  the main set: since v3.1.0 the database itself matches most van Calcar rivers, and adding them again counts them twice
+- sensitivity: without capture devices (lower bounds), without RIMMEL, all sites regardless of basin share; main,
+  without RIMMEL (no van Calcar rivers added)
 - RIMMEL from its raw session counts (Gonzalez-Fernandez et al. 2021, Supplementary Data 2: items/h per session),
   instead of the Stibora 2026 count->mass harmonisation: (a) items/h as reported, (b) items/h x (observed track width /
   river width), i.e. with any width scaling removed. If the RIMMEL result holds in (b), it is not an artefact of
@@ -81,12 +83,15 @@ def database_rows(q, min_frac, rule=None):
     return g
 
 
-def vancalcar_rows(q):
+def vancalcar_rows(q, base):
+    """van Calcar rivers linked via the V2 matches, without those whose outfall `base` already has for this campaign"""
     v2 = pd.read_csv(ROOT / 'data/processed/v2/observed_flux_matched_v2.csv').dropna(subset=['outfall_idx']).set_index('name')
     vc = q[q.campaign_id == 'vancalcar2019'].copy()
     vc['dist_km'] = vc.site_name.str.extract(r'([\d.]+) km from mouth', expand=False).astype(float)
     vc = vc[vc.river.isin(VC_V2)].sort_values('dist_km').groupby('river').head(1)
     vc['outfall_idx'] = [str(int(v2.loc[VC_V2[r], 'outfall_idx'])) for r in vc.river]
+    have = {int(float(i)) for s in base[base.campaign_id == 'vancalcar2019'].outfall_idx for i in str(s).split(';')}
+    vc = vc[~vc.outfall_idx.astype(int).isin(have)]
     return pd.DataFrame(dict(campaign_id='vancalcar2019', outfall_idx=vc.outfall_idx, river=vc.river, country=vc.country,
                              method_class=vc.method_class, quantity='items', ly=np.log10(pd.to_numeric(vc.value)),
                              n_obs=1, lower_bound=False))
@@ -205,17 +210,22 @@ def main():
     f = outfall_predictors()
     sets = {}
     main_d = database_rows(q, MIN_FRAC)
-    vc = vancalcar_rows(q)
+    vc = vancalcar_rows(q, main_d)
+    all_d = database_rows(q, 0.0)
     sets['main (mass campaigns)'] = main_d
     sets['main + van Calcar (items)'] = pd.concat([main_d, vc], ignore_index=True)
     sets['without capture devices'] = sets['main + van Calcar (items)'].query('method_class != "collection_surface"')
     sets['without RIMMEL'] = sets['main + van Calcar (items)'].query('campaign_id != "rimmel2016_17"')
-    sets['all sites (any basin share)'] = pd.concat([database_rows(q, 0.0), vc], ignore_index=True)
+    sets['all sites (any basin share)'] = pd.concat([all_d, vancalcar_rows(q, all_d)], ignore_index=True)
     base = sets['main + van Calcar (items)']
     no_rimmel = base[base.campaign_id != 'rimmel2016_17']
     sets['RIMMEL as raw counts (reported items/h)'] = pd.concat([no_rimmel, rimmel_raw_rows(q, False)], ignore_index=True)
     sets['RIMMEL as raw counts per observed track'] = pd.concat([no_rimmel, rimmel_raw_rows(q, True)], ignore_index=True)
     sets['van Calcar firm links only'] = base[~((base.campaign_id == 'vancalcar2019') & base.river.isin(VC_UNSURE))]
+    sets['main, without RIMMEL'] = main_d.query('campaign_id != "rimmel2016_17"')
+    for label, d in sets.items():
+        n = [(c, int(float(i))) for c, s in zip(d.campaign_id, d.outfall_idx) for i in str(s).split(';')]
+        assert len(n) == len(set(n)), f'outfall counted twice within a campaign in set {label!r}'
     allp, allc, units = [], [], []
     for label, d in sets.items():
         d = d.reset_index(drop=True)

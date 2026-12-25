@@ -1,6 +1,6 @@
 # Measured river macroplastic fluxes: a harmonised, audited database and what it shows about global emission models
 
-*Working draft, methods and results, 2026-12-19 (§4.8, figures and Pacific share updated the same day). Database state: `observations_qc.csv` at commit 13fdf70 (219
+*Working draft, methods and results, 2026-12-19 (§4.8, figures and Pacific share updated the same day; rank tests in §4.8 and figures 1 and 7 corrected 2026-12-25). Database state: `observations_qc.csv` at commit 13fdf70 (219
 observations; primary model test 66 analysis units). Primary unit definition: visibility rule E0_mass_v2, item
 rows annualised with C3. Every number below is taken from a committed output file, named in brackets; re-check
 them after any data update (planned v3.1.0). Introduction and discussion are skeletons; see
@@ -203,7 +203,7 @@ seas to the Pacific; Malacca Strait and Arafura/Timor to the Indian Ocean).
 | primary model test | 89 observations → **66 units**, 57 rivers, 26 countries, 18 sources, 12 censored |
 | item-derived sensitivity | + 44 item rows → 19 units (3 lower bounds), 85 units in total |
 
-*Table 1 (to format).* Figure 1: map of observations by method (`results/figures/v3/fig1_observation_map.png`).
+*Table 1 (to format).* Figure 1: map of observations by method (`results/figures/v3_paper/fig1_observation_map.png`).
 The interactive map is published separately. Release: Zenodo 10.5281/zenodo.25418308 (v3.1.0, CC BY 4.0; first release v3.0.0,
 10.5281/zenodo.24983625).
 
@@ -335,13 +335,16 @@ the item units. Appendix A asks whether satellite remote sensing can fill this g
 ### 4.8 Within-campaign ranks, transferable accuracy and retention
 
 - **Rank tests within campaigns** (`v3_rank_tests.py`; `ranktest_pooled_vis_E0_mass_v2.csv`; fig 7). Within one
-  campaign the method offset cancels, and a constant visibility factor cannot change ranks. Across the six mass
-  campaigns (50 outfalls, 425 pairs) pair concordance is 0.58 [0.45, 0.70] for Meijer, 0.62 for Lebreton, 0.65 for
+  campaign the method offset cancels, and a constant visibility factor cannot change ranks. Across the six
+  campaigns with at least three outfalls (50 outfalls, 425 pairs; four campaigns in mass, two in item counts) pair
+  concordance is 0.58 [0.45, 0.70] for Meijer, 0.62 for Lebreton, 0.65 for
   basin area and 0.68 for discharge (Meijer − discharge −0.10 [−0.23, 0.02]). RIMMEL supplies most pairs, and within
-  its 28 rivers Meijer has no ranking skill (ρ = 0.19; 0.05 on per-track counts). Without RIMMEL (5 campaigns, 32
-  outfalls, 172 pairs) Meijer reaches 0.72 [0.60, 0.83] and beats basin area by +0.37 [0.18, 0.57] and discharge by
-  +0.34 [0.14, 0.54]. Meijer's ranking skill comes from contrasts between regions (driven by the waste data), not
-  from ordering rivers within a region.
+  its 28 rivers Meijer has no ranking skill (ρ = 0.19; 0.05 on per-track counts). Without RIMMEL (5 campaigns, 22
+  outfalls, 47 pairs) Meijer reaches 0.68 [0.46, 0.86], against 0.38 for basin area and 0.45 for discharge. Its lead
+  is +0.30 [0.00, 0.63] over basin area and +0.23 [−0.03, 0.48] over discharge, so it is not established on these
+  rivers alone. Adding four van Calcar rivers linked at river level (26 outfalls, 85 pairs) gives 0.71 [0.54, 0.85],
+  with leads of +0.34 [0.13, 0.56] and +0.28 [0.08, 0.49]. What ranking skill Meijer has appears to come from
+  contrasts between regions (driven by the waste data), not from ordering rivers within a region.
 - **Accuracy that transfers** (`v3_accuracy.py`; `accuracy_metrics_vis_E0_mass_v2.csv`; 65 units, the Douro has
   no Lebreton value). As published, Meijer is within ×10 for 58 % [46, 71] of units and within ×3 for 26 %.
   Recalibrated leave-one-river-out it reaches 80 % within ×10, but that flatters it: the fit learns each campaign's
@@ -504,6 +507,8 @@ in our data requests.
 - [x] §4.8 regenerated on the primary units with E0_mass_v2 (2026-12-19).
 - [x] Figures 2–6 redrawn from the `*_vis_E0_mass_v2` outputs: `results/figures/v3_paper/`
   (`scripts/v3_paper_figures.py`). Figures 1, 7 and 8 do not depend on the visibility rule.
+- [x] Figures 1 and 7 redrawn on the v3.1.0 data (they still showed v3.0.0), and six van Calcar rivers that were
+  counted twice in the rank tests without RIMMEL removed (2026-12-25).
 - [x] Pacific share of modelled emission checked: 56 % with `scripts/v3_ocean.py` (the appendix draft said 54 %).
 - [x] v3.1.0 released on Zenodo (10.5281/zenodo.25418308, 2026-12-19).
 - [ ] Introduction and discussion in full; author contributions, funding, competing interests.
