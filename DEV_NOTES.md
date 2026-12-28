@@ -1725,3 +1725,10 @@ Prereg `docs/v3_conversion/workstreamW/W_preregistration.md`, result `W_final_re
 - Map export notes: censored non-device units no longer say "device catch"; other-sites layer distinguishes variants
   of a shown unit from secondary estimates with no unit (Haberstroh 2021 Mekong) and adds the harmonised
   `plastic_t_yr` next to the raw `value`; Rhine note 3-5x -> 3-7x.
+
+### 2026-12-28: Hagenbeek 2026 (Chao Phraya) added
+
+4 item-count rows (4 Bangkok bridges, 2025); 223 observations, 35 sources. Primary test unchanged (66 units). Item set 86 units:
+slope 0.968 -> 0.975 [0.84, 1.11], Pacific 0.563 -> 0.588 [0.02, 1.53]. Stays a sensitivity (shift -0.053 vs 0.05).
+Decisions, sensitivities and the item-mass refit: `docs/v3_conversion/R4_hagenbeek2026_addendum.md`. The paper draft and
+the Zenodo release (v3.1.0) still describe the 219-observation database.

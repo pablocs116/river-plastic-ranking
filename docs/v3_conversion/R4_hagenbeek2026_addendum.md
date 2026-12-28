@@ -29,3 +29,29 @@ Hagenbeek et al. (2026), iScience, 10.1016/j.isci.2026.116238; data 10.4121/f771
    added to the reference set and B1/B2/B3 are refitted with unchanged code and selection rule. Because this round is not
    blind, **v2 (17.1 g) stays the applied rule** and the refit is reported as a sensitivity.
    Caveat: these items were trapped in water hyacinth and many are not visible from a bridge.
+
+# Results (2026-12-28, after the decisions above)
+
+- Database: 219 -> 223 observations, 34 -> 35 sources, still 94 rivers and 35 countries. No existing row changed.
+- Primary model test: **unchanged** (89 observations, 66 units, slope 1.028 [0.894, 1.190] in the U3 table).
+- B4 converts to **4,390 t/yr** (5-95 % 275-70,100; sigma 0.73 dex). Same river, other campaigns: Mani 2026 708 t/yr
+  as reported (942 with the visibility factor), van Calcar 2019 1,264 and 2,743 t/yr. Meijer 2021: 4,027 t/yr.
+  The agreement with Meijer is within a very wide interval and is not evidence that the model is right here.
+- Item sensitivity set, 85 -> 86 units:
+
+| case | all units (86) | Pacific (25) |
+|---|---|---|
+| before (85 / 24 units) | 0.968 [0.839, 1.119] | 0.563 [0.024, 1.426] |
+| **with Hagenbeek 2026** | **0.975 [0.840, 1.106]** | **0.588 [0.019, 1.532]** |
+| tidal factor x 0.27 | 0.968 [0.837, 1.099] | 0.561 [0.006, 1.484] |
+| net seaward transport of the campaign | 0.974 [0.840, 1.105] | 0.584 [0.017, 1.526] |
+| without rubber | 0.973 [0.840, 1.102] | 0.581 [0.017, 1.521] |
+| net and without rubber | 0.972 [0.839, 1.101] | 0.577 [0.017, 1.514] |
+
+- Workstream W promotion thresholds: slope shift -0.053 (limit 0.05, still missed), excess trend -0.073 (limit 0.10,
+  now met; it was -0.107). Not both are met, so the item set **stays a sensitivity**.
+- Item mass refit (22 studies): B1 **16.0 g**, sigma 0.570 (v2: 17.1 g, 0.567); LOSO MdAE 0.47 dex (0.49). With rubber
+  15.8 g. B1 is still selected, B3 still fails (this study was not added to B3). A change of -0.03 dex; v2 stays applied.
+- Files: `workstreamB/r4_reference_hagenbeek2026.csv`, `workstreamB/B_fit_primary_r4_sensitivity.json`,
+  `results/v3_U3_tobit_C3.md`.
+- Net values assume the sampled daytime hours represent the tidal cycle; most counts were made on the falling tide.

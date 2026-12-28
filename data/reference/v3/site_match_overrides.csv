@@ -57,3 +57,4 @@ site_lat,site_lon,obs_example,rule,reason
 51.90917,4.48667,vancalcar2019_rhine_erasmusbrug,exclude,"Rhine delta (Nieuwe Maas, Rotterdam); brief section 2 keeps Rhine delta sites excluded"
 41.77086,12.22822,vancalcar2019_tiber_fiumicino,exclude,"Fiumicino canal (31 m), the artificial northern distributary of the Tiber, not the main mouth; distributary sites stay excluded"
 3.805,103.3365,vancalcar2019_galing_kuantan,exclude,"Galing (30 m tributary) below HydroRIVERS resolution: snap lands on the Kuantan main stem (same reach as the Kuantan site), which the Galing does not sample"
+13.915699,100.493942,hagenbeek2026_chao_phraya_b1_rama4,largest_within_15km,"Hagenbeek 2026 B1 (Rama IV Bridge): the bridge spans the Chao Phraya main stem; the default snap took a 37 km2 side canal"

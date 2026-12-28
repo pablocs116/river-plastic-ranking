@@ -25,7 +25,7 @@ SIGMA_W = 0.15
 SIGMA_D = 0.15
 DAYTIME = {'surface_visual', 'camera'}
 TIDAL = ['requiron2022', 'jia2025', 'hurley2025', 'schreyers2024_saigon', 'vancalcar2019_saigon',
-         'vancalcar2019_chao_phraya', 'vancalcar2019_klang', 'aisyah2022']
+         'vancalcar2019_chao_phraya', 'vancalcar2019_klang', 'aisyah2022', 'hagenbeek2026']
 COLS = ['obs_id', 'source_key', 'river', 'quantity', 'value', 'value_lo', 'value_hi', 'unit', 'method_class',
         'width_covered_frac', 'extrapolation', 'notes', 'period_start', 'period_end', 'n_sampling_days',
         'months_sampled', 'coverage', 'season_factor_era5', 'outfall_idx', 'match_status', 'variant_role',

@@ -1,5 +1,11 @@
 # Changelog — Harmonised river macroplastic flux observations (V3 database)
 
+## Unreleased
+
+- New source: Hagenbeek et al. 2026 (Chao Phraya, 4 Bangkok bridges, March-April 2025, item counts; 4 observations, one in
+  the item sensitivity set). 223 observations, 35 sources. The model-test subset is unchanged (89 observations, 66 units).
+  Decisions and results: `docs/v3_conversion/R4_hagenbeek2026_addendum.md` in the project repository.
+
 ## v3.1.0 (2026-12-19), DOI 10.5281/zenodo.25418308
 
 **Observations.** 219 observations (was 166) from 34 sources (was 22), 94 rivers (76), 35 countries (30).
