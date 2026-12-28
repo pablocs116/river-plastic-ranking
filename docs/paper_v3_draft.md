@@ -405,7 +405,7 @@ pre-registrations in `docs/v3_conversion/`). Third-party inputs: HydroRIVERS, ER
 
 *Figures: A1 = `phase1/results/fig2_detectability_curves.png`, A2 = `phase1/results/fig3_limit_vs_residual.png`,
 A3 = `sentinel2_pasig/pasig_maps_turbcorr.png` (optional panel `pasig_examples.png`). Code and data:
-`satellite/phase1/` and `satellite/sentinel2_pasig/` (project library, not in this repository).*
+`satellite/phase1/`, `satellite/phase1c_devries/` and `satellite/sentinel2_pasig/` (project library, not in this repository).*
 
 ### A.1 Motivation
 
@@ -444,9 +444,23 @@ On the measured mixtures, reflectance is only weakly linear in cover fraction (m
 item-to-item variability. FCLS retrieves abundance with a mean absolute error of about 3 percentage points at
 f < 5 %. Hyperspectral data at 30 m can therefore flag accumulations but cannot quantify them.
 
+**Test on independent spectra.** The split above reuses a single library, so we also applied the same MF, unchanged,
+to spectra from a different laboratory (de Vries et al. 2023): 65 non-submerged samples of pristine,
+ocean-harvested, medical and biofouled plastics. The criterion, a median f₈₀ no more than twice that of held-out
+Olyaei spectra, was fixed before the run. Here f₈₀ is computed for each spectrum separately, foam is among the
+backgrounds, and σ_r = 0.0007, the residual we measured over water in the visible and near-infrared bands (VNIR) of
+real EnMAP scenes. With VNIR and shortwave-infrared (SWIR) bands, the median f₈₀ was 1.6 % against 0.9 % for the
+held-out spectra (ratio 1.8), so the criterion was met narrowly; with σ_r = 0.0015 it was 3.2 % against 1.6 %
+(ratio 2.0). With VNIR bands only (≤ 860 nm) it was 11 % against 4.5 % (ratio 2.5), and the criterion was not met.
+Differences between materials were large: PP was detected below 1 % cover in most cases, whereas most XPS and some
+PET samples required more than 10 %. Under 5 mm of water, 85 % of the laboratory samples were undetectable at any
+cover with VNIR and SWIR bands. The filter therefore transfers to unseen floating plastics only when SWIR bands are
+available, and not to submerged ones.
+
 **Caveats.** The library contains no spectra of aquatic vegetation (e.g. water hyacinth), wood or bank material.
-The split is by spectrum rather than by specimen. Laboratory and satellite reflectance conventions are assumed
-equivalent. All three make the limits above optimistic.
+The split is by spectrum rather than by specimen, and the independent samples include several thicknesses of the same
+materials. Their empty sample holder reflects 2–5 %, so the values for transparent dry samples are uncertain.
+Laboratory and satellite reflectance conventions are assumed equivalent. These choices make the limits above optimistic.
 
 ### A.3 What cover fractions do rivers produce?
 
@@ -492,6 +506,8 @@ in our data requests.
 
 - Andreadis, K. M., Schumann, G. J.-P., Pavelsky, T. (2013) Water Resour. Res. 49, 7164–7168.
 - Biermann, L. et al. (2020) Sci. Rep. 10, 5364. doi:10.1038/s41598-020-62298-z
+- de Vries, R., Garaba, S. P., Royer, S.-J. (2023) Earth Syst. Sci. Data 15, 5575. doi:10.5194/essd-15-5575-2023
+  (data: 10.4121/769cc482-b104-4927-a94b-b16f6618c3b3 and 10.4121/7c53b72a-be97-478b-9288-ff9c850de64b)
 - González-Fernández, D. et al. (2021) Nat. Sustain. 4, 474–483. doi:10.1038/s41893-021-00722-6
 - Guanter, L. et al. (2015) Remote Sens. 7, 8830–8857.
 - Hou, J. et al. (2019) Earth Syst. Sci. Data 11, 1003–1015.
