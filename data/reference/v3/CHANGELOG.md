@@ -5,6 +5,10 @@
 - New source: Hagenbeek et al. 2026 (Chao Phraya, 4 Bangkok bridges, March-April 2025, item counts; 4 observations, one in
   the item sensitivity set). 223 observations, 35 sources. The model-test subset is unchanged (89 observations, 66 units).
   Decisions and results: `docs/v3_conversion/R4_hagenbeek2026_addendum.md` in the project repository.
+- New source: ISPRA 2024 (Quaderni ISPRA - Ricerca marina 19/2024; 12 Italian rivers, June 2022 - May 2023, item counts; 12
+  observations, 10 in the item sensitivity set; Tiber and Po kept in the database but excluded from the test). 235
+  observations, 36 sources, 103 rivers. The model-test subset is unchanged. Decisions and results:
+  `docs/v3_conversion/R5_ispra2024_addendum.md`.
 
 ## v3.1.0 (2026-12-19), DOI 10.5281/zenodo.25418308
 

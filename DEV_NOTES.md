@@ -1732,3 +1732,11 @@ Prereg `docs/v3_conversion/workstreamW/W_preregistration.md`, result `W_final_re
 slope 0.968 -> 0.975 [0.84, 1.11], Pacific 0.563 -> 0.588 [0.02, 1.53]. Stays a sensitivity (shift -0.053 vs 0.05).
 Decisions, sensitivities and the item-mass refit: `docs/v3_conversion/R4_hagenbeek2026_addendum.md`. The paper draft is updated;
 the Zenodo release (v3.1.0) still describes the 219-observation database.
+
+### 2026-12-29: ISPRA 2024 (12 Italian rivers) added
+
+12 item-count rows (visual counts, June 2022 - May 2023); 235 observations, 36 sources, 103 rivers. Primary test unchanged (66
+units). Tiber (Fiumicino canal) and Po (delta) excluded by existing rules. Item set 96 units: slope 0.975 -> 0.978 [0.86, 1.09].
+Stays a sensitivity: slope shift -0.0502 vs the 0.05 limit, not moved. Decisions and sensitivities:
+`docs/v3_conversion/R5_ispra2024_addendum.md`. The paper draft text is updated; figures and maps are not regenerated; the
+Zenodo release (v3.1.0) still describes the 219-observation database.

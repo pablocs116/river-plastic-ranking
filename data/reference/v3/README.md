@@ -4,12 +4,12 @@ A database of **measured** river plastic fluxes (mass or items per time at a kno
 literature and open datasets, harmonised to plastic tonnes per year, matched to the river network and to the
 Meijer et al. (2021) river outfalls, and quality-controlled for model validation.
 
-- 223 observations from 35 sources, 94 rivers in 35 countries
-  (tiers: A 71, B 54, C 98; 95 weighed mass, 60 mass converted from counts, 68 items-only).
+- 235 observations from 36 sources, 103 rivers in 35 countries
+  (tiers: A 71, B 54, C 110; 95 weighed mass, 60 mass converted from counts, 80 items-only).
 - 89 observations (66 independent analysis units, 26 countries) are flagged for comparison with the
   Meijer et al. (2021) model (`model_test == "y"`).
-- The 45 item-count rows are converted to plastic mass with pre-registered rules in `conversion/`
-  (`item_rows_harmonised.csv`); 20 of their analysis units serve as a sensitivity set. Changes: `CHANGELOG.md`.
+- The 57 item-count rows are converted to plastic mass with pre-registered rules in `conversion/`
+  (`item_rows_harmonised.csv`); 30 of their analysis units serve as a sensitivity set. Changes: `CHANGELOG.md`.
 - Every value is traceable to a page, table or dataset of its source (`page_table`, `source_doi`) and was
   re-located automatically in the source text (`audit_extractions.csv`).
 
@@ -29,7 +29,7 @@ Part of the project https://github.com/pablocs116/river-plastic-ranking (V3, `V3
 | `lit_candidates.csv` | Literature screening: every candidate study with status (extracted / to_extract / rejected) and reason. |
 | `audit_extractions.csv` | Where each reported number was found in its source text (body / converted / checked by hand). |
 | `manual_findings.csv` | Record of steps that needed a human (paywalled papers, figure reading, coordinates). |
-| `conversion/item_rows_harmonised.csv` | The 45 item-count rows converted to plastic t/yr: annualisation C3 x plastic share P x item mass 17.1 g x visibility 1.33, with combined uncertainty and 5–95 % range. |
+| `conversion/item_rows_harmonised.csv` | The 57 item-count rows converted to plastic t/yr: annualisation C3 x plastic share P x item mass 17.1 g x visibility 1.33, with combined uncertainty and 5–95 % range. |
 | `conversion/annualised_C.csv`, `annualisation_rule.csv` | Annualisation of item counts and mass snapshots (Workstream C): campaign design, factors, sigma_A; the validated rule table. |
 | `conversion/item_mass_reference_v2.csv`, `item_mass_applied_B_v2.csv` | Paired count-and-weight studies behind the item mass rule (Workstream B v2) and the values applied per row. |
 | `conversion/surface_depth_pairs.csv` | Paired surface / depth-resolved sampling behind the visibility factor (Workstream E). |

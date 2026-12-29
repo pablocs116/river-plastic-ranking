@@ -58,3 +58,6 @@ site_lat,site_lon,obs_example,rule,reason
 41.77086,12.22822,vancalcar2019_tiber_fiumicino,exclude,"Fiumicino canal (31 m), the artificial northern distributary of the Tiber, not the main mouth; distributary sites stay excluded"
 3.805,103.3365,vancalcar2019_galing_kuantan,exclude,"Galing (30 m tributary) below HydroRIVERS resolution: snap lands on the Kuantan main stem (same reach as the Kuantan site), which the Galing does not sample"
 13.915699,100.493942,hagenbeek2026_chao_phraya_b1_rama4,largest_within_15km,"Hagenbeek 2026 B1 (Rama IV Bridge): the bridge spans the Chao Phraya main stem; the default snap took a 37 km2 side canal"
+44.956224,12.361314,ispra2024_po,exclude,"Po delta (Porto Tolle), one of several mouths; delta sites stay excluded, as for Can Tho and the Rhine delta"
+41.771538,12.235223,ispra2024_tevere,exclude,"Fiumicino canal, the minor distributary of the Tiber, not the main mouth; same rule as vancalcar2019_tiber_fiumicino"
+45.138044,12.081175,ispra2024_adige,default_confirmed,"Cavarzere is on the Adige: snapped reach 14,324 km2 (source prints ~12,100 km2 for the Adige basin); the larger river nearby is the Po"

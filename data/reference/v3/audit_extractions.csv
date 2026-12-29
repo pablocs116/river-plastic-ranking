@@ -169,3 +169,15 @@ hagenbeek2026_chao_phraya_b1_rama4,hagenbeek2026,items/h,1114,,,body,,,n/a,,n/a,
 hagenbeek2026_chao_phraya_b2_nonthaburi,hagenbeek2026,items/h,1788,,,computed,,,n/a,,n/a,,ok_manual,,computed from the raw counts (mean of daily mean rates x width / 15 m); same calculation reproduces the printed B1 and B4 values within 1 %
 hagenbeek2026_chao_phraya_b3_krungthon,hagenbeek2026,items/h,9872,,,computed,,,n/a,,n/a,,ok_manual,,computed from the raw counts (mean of daily mean rates x width / 15 m); same calculation reproduces the printed B1 and B4 values within 1 %
 hagenbeek2026_chao_phraya_b4_krungthep,hagenbeek2026,items/h,20025,,,body,,,n/a,,n/a,,ok_manual,,printed in the paper; reproduced within 1 % from the raw counts
+ispra2024_adige,ispra2024,items/h,5.5,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_agri,ispra2024,items/h,0.9,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_magra,ispra2024,items/h,17.0,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_misa,ispra2024,items/h,6.1,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_neto,ispra2024,items/h,0.8,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_ombrone,ispra2024,items/h,1.8,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_pescara,ispra2024,items/h,4.1,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_po,ispra2024,items/h,33.2,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_reno,ispra2024,items/h,8.2,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_sarno,ispra2024,items/h,65.9,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_simeto,ispra2024,items/h,3.4,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+ispra2024_tevere,ispra2024,items/h,62.4,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29

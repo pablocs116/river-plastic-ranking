@@ -15,7 +15,7 @@ E13,Seine estuary,FR,rejected,,"upper-bound hybrid estimate, not a measurement",
 E14,Danube,AT,extracted,pessenlehner2024,"round 6: Hainburg mean annual load 2009-2014 (total and >5 mm computed); large items excluded, lower bound",Medium (check macro fraction)
 E15,Danube,AT,rejected,,"micro/meso (pellets, flakes)",Low (micro/meso)
 E16,Danube,RO,extracted,procop2024,,Medium (check size classes)
-E17,"12 Italian rivers (incl. Tiber, Sarno, Po)",IT,data_request,,"ISPRA agency data, per-river values not in the text; data request","High (full year, agency)"
+E17,"12 Italian rivers (incl. Tiber, Sarno, Po)",IT,extracted,ispra2024,"ISPRA Quaderno Ricerca Marina 19/2024: per-river annual means printed inside the figures; ISPRA pointed to it on 2026-12-28 in reply to the data request","High (full year, agency)"
 E18,Tiber,IT,rejected,,Tiber already in stibora2026,Low
 E19,3 SE Black Sea rivers (names VERIFY),TR,rejected,,round 6: conference abstract only (EGU21-15887); no journal paper found,Medium
 E20,10 Black Sea rivers (incl. Fırtına),UA/RU/GE/TR,rejected,,"round 6: primary (González-Fernández 2020 / EMBLAS) not found; NE Black Sea rivers now covered by pogojeva2023 (E23), others partly by stibora2026",Medium

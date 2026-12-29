@@ -47,3 +47,15 @@ hagenbeek2026_chao_phraya_b1_rama4,hagenbeek2026,Chao Phraya,THA,ok,17.14,2.0,14
 hagenbeek2026_chao_phraya_b2_nonthaburi,hagenbeek2026,Chao Phraya,THA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
 hagenbeek2026_chao_phraya_b3_krungthon,hagenbeek2026,Chao Phraya,THA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
 hagenbeek2026_chao_phraya_b4_krungthep,hagenbeek2026,Chao Phraya,THA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2,17.42
+ispra2024_adige,ispra2024,Adige,ITA,ok,17.14,2.0,146.5,0.567,1.0,1.0,1.0,0.0,B1v2+P1,10.79
+ispra2024_agri,ispra2024,Agri,ITA,ok,17.14,2.0,146.5,0.567,0.89,0.89,0.89,0.0,B1v2+P1,10.79
+ispra2024_magra,ispra2024,Magra,ITA,ok,17.14,2.0,146.5,0.567,0.562,0.562,0.562,0.0,B1v2+P1,10.79
+ispra2024_misa,ispra2024,Misa,ITA,ok,17.14,2.0,146.5,0.567,0.66,0.66,0.66,0.0,B1v2+P1,10.79
+ispra2024_neto,ispra2024,Neto,ITA,ok,17.14,2.0,146.5,0.567,0.64,0.64,0.64,0.0,B1v2+P1,10.79
+ispra2024_ombrone,ispra2024,Ombrone,ITA,ok,17.14,2.0,146.5,0.567,0.809,0.809,0.809,0.0,B1v2+P1,10.79
+ispra2024_pescara,ispra2024,Pescara,ITA,ok,17.14,2.0,146.5,0.567,0.671,0.671,0.671,0.0,B1v2+P1,10.79
+ispra2024_po,ispra2024,Po,ITA,excluded,17.14,2.0,146.5,0.567,0.952,0.952,0.952,0.0,B1v2+P1,10.79
+ispra2024_reno,ispra2024,Reno,ITA,ok,17.14,2.0,146.5,0.567,0.922,0.922,0.922,0.0,B1v2+P1,10.79
+ispra2024_sarno,ispra2024,Sarno,ITA,ok,17.14,2.0,146.5,0.567,0.917,0.917,0.917,0.0,B1v2+P1,10.79
+ispra2024_simeto,ispra2024,Simeto,ITA,ok,17.14,2.0,146.5,0.567,0.412,0.412,0.412,0.0,B1v2+P1,10.79
+ispra2024_tevere,ispra2024,Tiber,ITA,excluded,17.14,2.0,146.5,0.567,0.813,0.813,0.813,0.0,B1v2+P1,10.79
