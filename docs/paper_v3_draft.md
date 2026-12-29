@@ -19,7 +19,9 @@ converted to plastic mass per year in code, and matched to the river network and
 counts were converted to mass, annual flux and visible-to-total flux with three pre-registered, model-blind
 rules. We then tested Meijer et al. (2021) and Lebreton et al. (2017) on 66 independent analysis units. Pooled,
 observed flux scales with Meijer's prediction with a slope close to one (0.99, 95 % CI 0.85–1.15), but observed
-values sit about three times below the model. This pooled agreement hides two effects. First, measurement method
+values sit about three times below the model. Adding 30 units converted from item counts leaves the slope practically
+unchanged (0.98 [0.86–1.09] with 96 units, against 1.03 [0.89–1.19] for the same 66 units in the same unit table); we report
+them as a sensitivity because the shift misses our pre-set limit of 0.05 by 0.0002. This pooled agreement hides two effects. First, measurement method
 changes the measured flux by a factor of 4–40 on the same river: relative to the model, surface visual counts sit
 about 0.8 dex (×6) below other methods, and only about 0.1 dex of this gap is explained by submerged plastic.
 Second, within comparable data (Europe, surface counts) the slope is 0.70–0.74, the level expected if the model
@@ -320,8 +322,9 @@ both frozen promotion thresholds were missed by about 0.01 dex (slope shift −0
 threshold (−0.073) but not the shift (−0.053), and that addition was not blind; its choices follow existing rules, and correcting it for tides or removing
 rubber items leaves the slope at 0.97 (`R4_hagenbeek2026_addendum.md`).
 Ten Italian rivers with a full year of visual counts (ISPRA 2024; 0.1–12 t/yr) were then added under the same rules, with the
-Tiber (minor distributary) and the Po (delta) left out. The trend disappears (+0.04) and the slope shift is −0.0502, still
-outside the 0.05 limit, so **the 66-unit fit stays primary and the 96-unit fit is the main sensitivity.** Including the Po,
+Tiber (minor distributary) and the Po (delta) left out. The trend disappears (+0.04) and the slope shift is −0.0502, which
+misses the 0.05 limit by 0.0002. The two fits are statistically indistinguishable (0.98 [0.86, 1.09] and 1.03 [0.89, 1.19])
+and support the same conclusion, but the limit was set in advance, so **the 66-unit fit stays primary and the 96-unit fit is the main sensitivity.** Including the Po,
 correcting two tidal sites or using a lighter item mass moves the slope between 0.97 and 1.00 (`R5_ispra2024_addendum.md`).
 The thresholds were not relaxed after seeing the result.
 
@@ -391,6 +394,8 @@ the item units. Appendix A asks whether satellite remote sensing can fill this g
   established.
 - One source (RIMMEL/Stibora) supplies 28 of 66 units; its removal changes the pooled slope from 0.99 to 0.77.
 - Item-derived values carry about 0.8 dex of uncertainty each; item mass (σ 0.57 dex) dominates.
+- The Hagenbeek et al. 2026 and ISPRA 2024 units were added after the first results were known. Their choices follow existing
+  rules and were written down before each fit, but they were not (or only partly) blind.
 - C3 for item rows is a declared deviation from the frozen annualisation rule.
 - Two models only (Mai et al. 2020 per-basin values are not public).
 - The noise reading of slope < 1 assumes model errors independent of the true flux.
