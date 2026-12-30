@@ -411,18 +411,22 @@ pre-registrations in `docs/v3_conversion/`). Third-party inputs: HydroRIVERS, ER
 
 ## Appendix A. Can satellite remote sensing fill the Pacific measurement gap?
 
-*Figures: A1 = `phase1/results/fig2_detectability_curves.png`, A2 = `phase1/results/fig3_limit_vs_residual.png`,
-A3 = `sentinel2_pasig/pasig_maps_turbcorr.png` (optional panel `pasig_examples.png`). Code and data:
-`satellite/phase1/`, `satellite/phase1c_devries/` and `satellite/sentinel2_pasig/` (project library, not in this repository).*
+*Figures: A1 = `phase1/results/fig2_detectability_curves.png`, A2 = `phase1/results/fig3_limit_vs_residual.png`
+(updated 2026-12-30 with the residuals measured in real EnMAP scenes and the real-background f₈₀),
+A3 = `sentinel2_pasig/pasig_maps_turbcorr.png` (optional panel `pasig_examples.png`), A4 (optional) =
+`phase1b_real_enmap/motagua/Motagua_2024-02-10_EnMAP_LAND_FDI_MF_vs_S2.png`. Code and data: `satellite/phase1/`,
+`satellite/phase1b_real_enmap/`, `satellite/phase1c_devries/` and `satellite/sentinel2_pasig/` (project library, not
+in this repository).*
 
 ### A.1 Motivation
 
 Pacific-draining rivers carry more than half of the modelled emission in Meijer et al. (2021): 56 % in our basin
 assignment (`scripts/v3_ocean.py`), from 52 % of outlets. Yet only 15 of our measured units are in this basin, and the Pacific-only
 calibration slope is undetermined (Section 4.7). We therefore asked whether spaceborne optical sensors could
-provide independent, spatially extensive observations of floating plastic at Pacific river mouths. We used two
-tests: a sensor-level detectability study for the EnMAP hyperspectral imager (30 m, 224 bands, 420–2450 nm), and a
-multi-year Sentinel-2 pilot at the largest modelled emitter, the Pasig River (Manila).
+provide independent, spatially extensive observations of floating plastic at Pacific river mouths. We used three
+tests: a sensor-level detectability study for the EnMAP hyperspectral imager (30 m, 224 bands, 420–2450 nm), a
+multi-year Sentinel-2 pilot at the largest modelled emitter, the Pasig River (Manila), and a check of the simulated
+detection limit against real EnMAP scenes over five river mouths and coastal waters (A.5).
 
 ### A.2 EnMAP detectability from a laboratory library
 
@@ -444,8 +448,8 @@ matched filter (MF), SAM, NNLS and FCLS. Thresholds were set at a 5 % false-posi
 plastic-free pixels. The detection limit f₈₀ is the smallest cover fraction reaching 80 % sensitivity.
 
 **Results** (Fig. A1, A2). Under sensor noise alone, the MF detects 0.1–0.5 % cover. The limit, however, is set by
-the unmodelled radiometric residual, not by the instrument. With σ_r = 0.0015 reflectance, a plausible value for
-water-leaving reflectance after atmospheric correction, the median f₈₀ is 2 % for the MF (1–5 % across polymers,
+the unmodelled radiometric residual, not by the instrument. With σ_r = 0.0015 reflectance, close to the residual
+later measured over water in real EnMAP scenes (0.0012 in the VNIR, 0.0017 in the SWIR; A.5), the median f₈₀ is 2 % for the MF (1–5 % across polymers,
 i.e. 9–45 m² per 900 m² pixel), 5 % for NNLS/FCLS and 10 % for SAM. f₈₀ roughly doubles for every additional 0.001
 of residual. Transparent PET, PP and weathered plastics are the hardest to detect; bright EPS foam is the easiest.
 On the measured mixtures, reflectance is only weakly linear in cover fraction (median R² ≈ 0.57) because of
@@ -456,10 +460,12 @@ f < 5 %. Hyperspectral data at 30 m can therefore flag accumulations but cannot 
 to spectra from a different laboratory (de Vries et al. 2023): 65 non-submerged samples of pristine,
 ocean-harvested, medical and biofouled plastics. The criterion, a median f₈₀ no more than twice that of held-out
 Olyaei spectra, was fixed before the run. Here f₈₀ is computed for each spectrum separately, foam is among the
-backgrounds, and σ_r = 0.0007, the residual we measured over water in the visible and near-infrared bands (VNIR) of
-real EnMAP scenes. With VNIR and shortwave-infrared (SWIR) bands, the median f₈₀ was 1.6 % against 0.9 % for the
-held-out spectra (ratio 1.8), so the criterion was met narrowly; with σ_r = 0.0015 it was 3.2 % against 1.6 %
-(ratio 2.0). With VNIR bands only (≤ 860 nm) it was 11 % against 4.5 % (ratio 2.5), and the criterion was not met.
+backgrounds, which are simulated, and σ_r = 0.0007, the residual first measured over water in the visible and
+near-infrared bands (VNIR) of the water-mode EnMAP product (A.5). With VNIR and shortwave-infrared (SWIR) bands, the
+median f₈₀ was 1.6 % against 0.9 % for the held-out spectra (ratio 1.8), so the criterion was met narrowly; with
+σ_r = 0.0015, close to the SWIR residual later measured in land-mode scenes, it was 3.2 % against 1.6 % (ratio 2.0).
+Applying the ratio of 1.8 to the real-background limit of A.5 (1.5 %) places these field plastics at an f₈₀ of about
+2.5–3 %; this is an extrapolation, not a rerun on real backgrounds. With VNIR bands only (≤ 860 nm) it was 11 % against 4.5 % (ratio 2.5), and the criterion was not met.
 Differences between materials were large: PP was detected below 1 % cover in most cases, whereas most XPS and some
 PET samples required more than 10 %. Under 5 mm of water, 85 % of the laboratory samples were undetectable at any
 cover with VNIR and SWIR bands. The filter therefore transfers to unseen floating plastics only when SWIR bands are
@@ -498,10 +504,43 @@ patches or filaments attributable to floating litter in open water on clear days
 often misclassified by the scene mask to be analysed. In a turbid urban estuary, FDI anomalies are dominated by
 suspended sediment and cannot be attributed to plastic without coincident ground truth.
 
-### A.5 Implications
+### A.5 Check against real EnMAP scenes
 
-Optical remote sensing at 10–30 m cannot currently provide emission-scale constraints for the Pacific. It would at
-best record episodic accumulation events in the minority of rivers wide enough to resolve. Any comparison with
+We tested the simulated detection limit against nine EnMAP L2A scenes over river mouths and coastal water: the Chao
+Phraya, the Mekong, the Yangtze, Manila Bay and the Motagua (2022–2026). The water-mode L2A product cannot be used
+for this purpose: over water it sets reflectance above ~870 nm to zero and partly clips the 800–870 nm range, which
+removes the near-infrared and SWIR bands where floating material stands out. We therefore used the same scenes
+processed with land-mode atmospheric correction, which keeps surface reflectance across the full spectrum, also
+over water. Over water the land-mode SWIR is not zero (median 0.005–0.006), an atmospheric-correction offset that is
+spectrally flat and varies slowly in space, so the matched filter largely absorbs it.
+
+From 400 × 400 px windows of open water we removed the first five principal components of each window. The RMS that
+remains is 0.0012 in the VNIR and 0.0017 in the SWIR (window ranges 0.0008–0.0017 and 0.0011–0.0024). That is close
+to the "realistic" residual assumed in A.2 (0.0015). Pixel-to-pixel noise is 2–3.3 times the mission-requirement
+sensor model. We then implanted library plastic spectra into the real water pixels. A matched filter reaches 80 %
+detection at a 5 % false-positive rate at a median cover of **1.5 %** of the pixel (0.5–3 % across windows, about
+14 m² per 30 m pixel), with or without implanted foam confusers. In dark, clear water (Manila Bay, Motagua) the limit
+falls to 0.5–0.75 %; in the Mekong plume fronts it rises to 2–3 %. With VNIR bands only, the median is 5 %
+(0.5–7.5 %). The SWIR bands therefore improve the limit about threefold and make it insensitive to foam. These limits
+are optimistic, because the plastic is implanted into already corrected reflectance, without the distortion the
+atmospheric correction would add to a real floating patch.
+
+Over the Motagua mouth on 10 February 2024, the linear surface feature seen in a Sentinel-2 image taken 40 minutes
+earlier is recovered in EnMAP with an FDI-equivalent index. More than 150 m from the coast, 32 % of the feature's
+pixels are anomalous (z > 3) against 0.35 % of other sea pixels, about 90 times more. However, its excess spectrum
+is strongest in the visible, with NDVI −0.3 (not vegetation) and a SWIR-to-NIR excess ratio of 0.2–0.3. That lies
+between the foam (0.13) and plastic (0.5–1.0) library spectra and shows no clear absorption at 1215 or 1730 nm. We
+therefore read it as a convergence line of foam, sediment and mixed floating material, not as confirmed plastic. If
+it were plastic, its excess at 865 nm would correspond to at most ~10 % pixel cover.
+
+### A.6 Implications
+
+Optical remote sensing at 10–30 m cannot currently provide emission-scale constraints for the Pacific. The ~1.5 %
+detection limit is now confirmed with real EnMAP backgrounds (A.5), so the obstacle is not the sensor: mean river
+fluxes produce cover fractions one to two orders of magnitude below it (A.3). EnMAP can resolve the same
+accumulation lines as Sentinel-2 and adds a full spectrum, but attributing them to plastic needs field confirmation,
+ideally a scene acquired just after a flood. It would at best
+record episodic accumulation events in the minority of rivers wide enough to resolve. Any comparison with
 Meijer et al. (2021) would therefore be limited to rank correlation of event counts, which has low statistical
 power with ~15 rivers and on-demand acquisitions. Very-high-resolution imagery (< 1 m) can resolve individual items
 but cannot yet be applied systematically to hundreds of rivers. Closing the Pacific gap therefore depends on in-situ
