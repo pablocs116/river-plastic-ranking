@@ -1,7 +1,7 @@
 ---
 title: "Addendum R6: Tiber main mouth, Aarhus, Odaw full year, and delta basins"
 date: 2026-12-30
-status: decisions written and committed before running the matching, the conversion or the fit
+status: decisions committed (d9ece0a) before running the matching, the conversion or the fit; results added below the same day
 blind: PARTLY. The author knew the U3 results (96 units, slope 0.978, shift -0.0502 against a limit of 0.05) and had seen that the Tiber, Odaw and Rhine outfalls are already in the database. The Meijer values of the Aarhus outfall and of the Mekong, Red River and Po delta outfalls had NOT been looked at. Every choice follows an existing rule or precedent where one exists.
 ---
 
@@ -58,3 +58,42 @@ blind: PARTLY. The author knew the U3 results (96 units, slope 0.978, shift -0.0
 # Fits reported
 
 (a) 66 units; (b) 96 units as before; (c) with Part 1; (d) with Parts 1 and 2; each sensitivity on (d); Pacific basin split.
+
+---
+
+# Results (added after the fit; nothing above was changed)
+
+Full table with every sensitivity: `results/v3_R6_deltas.md`.
+
+| fit | n (censored) | slope [95 % CI] | shift vs 66 |
+|---|---|---|---|
+| (a) 66 units, primary | 66 (12) | 1.028 [0.894, 1.190] | |
+| (b) 96 units, before R6 | 96 (15) | 0.978 [0.857, 1.094] | -0.050 |
+| (c) + Part 1 | 98 (16) | 0.958 [0.862, 1.079] | -0.071 |
+| (d) + deltas | 101 (19) | 0.965 [0.860, 1.086] | -0.063 |
+
+- The primary result does not change. The item set moves **further from** the 0.05 limit, so it stays a sensitivity.
+- Over the six sensitivities of (d) the slope is 0.946 to 0.973 and the shift -0.055 to -0.083: none meets the limit.
+- Pacific: 0.588 [0.019, 1.532] -> 0.604 [0.165, 1.442] with the Mekong and the Red River. Still undetermined.
+- Tiber 18.8 t/yr against 34.4 in the model (ratio 0.55). Aarhus: ratio 0.95 (lower bound). Odaw: 98 t/yr with the full year against
+  407 with December 2021 alone, ratio 0.08 (it was 0.31).
+- Deltas, observed lower bound / sum of the outfalls: Mekong 1,385 / 1,898 t/yr (0.73); Red River 89 / 4,701 (0.019; 0.060 with
+  15 m strips); Po 6.3 / 6.7 (0.94).
+
+## Seen only after the fit (post hoc, not used)
+
+- One at a time on the 96 units: Tiber 0.978, Odaw 0.972, Aarhus 0.964. Most of the drop is the Aarhus unit, a small river, although it is
+  censored.
+- Two outfalls in the delta boxes already have a weighed unit in the primary set: `cleancurrents|17321;17170` (Red River)
+  and `vanderwal2015_po|24243`. The delta units are therefore not fully independent. Without those two older units (d) gives 0.980;
+  without the Po delta unit 0.971. The two Po measurements also disagree: 65.6 t/yr by nets in 2015 against 6.3 (one branch, visual counts).
+- The Tiber now has two units on one outfall that disagree by a factor of 28: 0.67 t/yr (`stibora2026_tiber`, primary set) and 18.8 t/yr (this
+  source, item set). The primary set keeps the first, as committed.
+- The Mekong value rests on one wet campaign with nets: the wet season is 96 % of the annual mean.
+
+## How it was run
+
+In the cloud, without the gitignored inputs. The trash-wheel rows, HydroRIVERS matches and ERA5 factors of existing rows were reused
+from the committed tables, and all older rows came out unchanged except the intended edits (Part 3, the Odaw variant). The Meijer value
+of outfall 25210 (Aarhus) was read from `recalibrated_emissions_v1.csv`, whose row alignment was checked on 174 matched rows; its
+HydroRIVERS attributes are blank. The pipeline should be run once with the full data before merging.

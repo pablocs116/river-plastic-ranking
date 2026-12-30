@@ -9,6 +9,14 @@
   observations, 10 in the item sensitivity set; Tiber and Po kept in the database but excluded from the test). 235
   observations, 36 sources, 103 rivers. The model-test subset is unchanged. Decisions and results:
   `docs/v3_conversion/R5_ispra2024_addendum.md`.
+- New sources (addendum R6): Tiber, both mouths (2021-22), Aarhus boom (2021 and 2024 campaigns), Odaw bridge 7 over a full
+  year (4TU; replaces the December 2021 value, which becomes a variant). 239 observations, 39 sources, 104 rivers. The
+  model-test subset is unchanged.
+- Correction: the three `vanthi2024` rows (Red River) no longer claim full width; they are marked as lower bounds. Values and
+  the model test do not change (the rows were already excluded).
+- The visibility factor 1.33 is applied only to visual and camera item rows (no older value changes).
+- New table `R6_delta_units.csv` (project repository): Mekong, Red River and Po against the sum of all model outfalls of the delta.
+  Decisions and results: `docs/v3_conversion/R6_new_rivers_deltas_addendum.md`.
 
 ## v3.1.0 (2026-12-19), DOI 10.5281/zenodo.25418308
 

@@ -181,3 +181,7 @@ ispra2024_reno,ispra2024,items/h,8.2,,,figure,,,n/a,,n/a,,ok_manual,,printed ins
 ispra2024_sarno,ispra2024,items/h,65.9,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
 ispra2024_simeto,ispra2024,items/h,3.4,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
 ispra2024_tevere,ispra2024,items/h,62.4,,,figure,,,n/a,,n/a,,ok_manual,,printed inside the river figure (image); read by eye 2026-12-29
+tiber2025_total,tiber2025,items/h,104,,,abstract,,,n/a,,n/a,,ok_manual,,both mouths aggregated by the source; PDF not read
+aarhus2025_2021,aarhus2025,items/day,173.17,,,derived,,,n/a,,n/a,,ok_manual,,63035 pieces / 364 days
+aarhus2025_2024,aarhus2025,items/day,51.3,,,derived,,,n/a,,n/a,,ok_manual,,18725 pieces / 365 days
+pinto2024b_odaw_bridge7,pinto2024b,items/h,490.1,,,dataset,,,n/a,,n/a,,ok_manual,,computed from the 4TU workbook; same method reproduces the printed 890 items/h for Dec 2021

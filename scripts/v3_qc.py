@@ -56,6 +56,7 @@ VARIANTS = {
     'haberstroh2021_down': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
     'haberstroh2021_bassac': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
     'haberstroh2021_tonlesap': 'same 2019 campaign as mekong2023, unreconciled; primary = mekong2023 rows',
+    'pinto2024_odaw_bridge7': '3 of the 35 days of pinto2024b_odaw_bridge7 (same bridge, full year; addendum R6); primary = pinto2024b_odaw_bridge7',
     'vanthi2024_longbien': 'Hong branch downstream of the Hong-Duong bifurcation; primary = vanthi2024_nhattan (total upstream of the split)',
     'meijer2020_motagua_meijer_si': 'Meijer 2021 SI annualisation (7 months x 12/7, incl. the inconsistent January); primary = meijer2020_motagua_morales (May-Oct mean, ERA5-annualised)',
     'pinheiro2025_portoviejo_paper': 'paper value (6.2 t/2 yr) not reproducible from the EIDC data; primary = pinheiro2025_portoviejo_2022 (weighed categories, 2022)',
@@ -63,6 +64,8 @@ VARIANTS = {
     'pessenlehner2024_hainburg': 'total plastic incl. microplastic (250-500 um nets); primary = pessenlehner2024_hainburg_gt5mm (>5 mm, the macro-comparable size class)',
     'vanthi2024_dongtru': 'Duong distributary branch; primary = vanthi2024_nhattan (total upstream of the split)',
 }
+# upstream sites whose downstream partner (same bridge survey) was replaced by a longer record: they stay upstream (addendum R6)
+UPSTREAM = {k: 'pinto2024b_odaw_bridge7' for k in ('pinto2024_odaw_nonurban', 'pinto2024_odaw_urban', 'pinto2024_odaw_bridge6')}
 REHARMONISED = {'vanemmerik2022_rhinemeuse': 'stibora2026'}  # campaign -> source whose rows are re-harmonisations
 
 
@@ -141,6 +144,8 @@ def main():
     d['variant_role'], d['variant_note'] = 'primary', ''
     for oid, why in VARIANTS.items():
         d.loc[d.obs_id == oid, ['variant_role', 'variant_note']] = ['variant', why]
+    for oid, top in UPSTREAM.items():
+        d.loc[d.obs_id == oid, ['variant_role', 'variant_note']] = ['upstream_site', f'primary = {top} (further downstream)']
     for camp, src in REHARMONISED.items():
         k = (d.campaign_id == camp) & (d.source_key == src)
         d.loc[k, ['variant_role', 'variant_note']] = ['variant', f're-harmonisation by {src}; primary = original source rows']

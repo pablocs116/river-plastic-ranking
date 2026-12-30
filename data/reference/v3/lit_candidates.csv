@@ -116,3 +116,6 @@ D5,Tuul (Ulaanbaatar),MNG,rejected,,"DataCite: Lkhagvadorj 2026 Tuul River Plast
 D6,Portoviejo,ECU,extracted,pinheiro2025,"Harvard Dataverse W1QS11 deaccessioned (moved to NERC EIDC, OGL); downloaded by Claude Desktop 2026-12-09 to data/raw/v3/portoviejo. Weekly weighed Azure-barrier catches 2021-22 by OSPAR category. Extracted as pinheiro2025 (2022 plastic 1.2 t/yr, lower bound)",datacite 2026-12-09
 D7,Louhajang (Tangail),BGD,rejected,,"Harvard Dataverse G8BXMR deaccessioned as a publication-only deposit (never had files). Abstract only: 7.58 kg and 515 items in total from a 1.5 m pocket net, 24 h/month at 4 sites; no months, discharge or width; Advances in Public Health 2025 (DOI not found). No credible annual flux (tier C at best)",datacite 2026-12-09
 H1,Chao Phraya,THA,extracted,hagenbeek2026,"485 visual counts at 4 Bangkok bridges, Mar-Apr 2025; items only; found in the review of The Ocean Cleanup publications 2026-12-28",
+R6-1,"Tiber, both mouths",IT,extracted,tiber2025,"full year, visual counts at Fiumara Grande and Fiumicino; supersedes the E18 rejection for this measurement",search 2026-12-30
+R6-2,Aarhus,DK,extracted,aarhus2025,"boom, daily for two years; lower bound",search 2026-12-30
+R6-3,Odaw,Ghana,extracted,pinto2024b,"bridge 7, 35 days over 13 months; replaces the Dec 2021 value",search 2026-12-30

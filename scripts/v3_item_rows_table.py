@@ -1,4 +1,4 @@
-"""Row-level table of the 44 item-count observations converted to plastic mass (V3 database v3.1.0).
+"""Row-level table of the item-count observations converted to plastic mass (V3 database v3.1.0).
 
 Same conversion as the U3 sensitivity in scripts/v3_C_combined_U3_param.py with V3_B_VERSION=v2, V3_C_ITEMS=C3:
   plastic t/yr = items_yr (C3) x P_plastic (B sub-rule P) x m_item (B1 v2, 17.1 g) x 1e-6 x R_mass (E0_mass_v2, 1.33)
@@ -15,6 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'data/reference/v3'
 R_VIS = 1.33
+VISUAL = {'surface_visual', 'camera'}  # E0_mass_v2: never to nets, traps or devices (addendum R6)
 B_C0 = {'D1': -0.41, 'D3': -0.36, 'D7': -0.22, 'D14': -0.13, 'D30': -0.04, 'M2': -0.04, 'M3': -0.03, 'full_year': 0.0}
 
 
@@ -32,7 +33,7 @@ def main():
     it['items_yr_C3_lo'] = it.items_yr_lo / it.A_factor * c3
     it['items_yr_C3_hi'] = it.items_yr_hi / it.A_factor * c3
     k = it.P_plastic * 1e-6
-    it['plastic_t_yr'] = it.items_yr_C3 * k * it.m_item_g * R_VIS
+    it['plastic_t_yr'] = it.items_yr_C3 * k * it.m_item_g * np.where(it.method_class.isin(VISUAL), R_VIS, 1.0)
     it['sigma_total_dex'] = np.sqrt(it.sigma_obs_C ** 2 + it.sigma_B_dex ** 2 + it.sigma_P_dex.fillna(0) ** 2)
     # 5-95 % range from the combined log-normal uncertainty (multiplying the separate bounds would overstate it)
     it['plastic_t_yr_lo'] = it.plastic_t_yr * 10 ** (-1.645 * it.sigma_total_dex)
