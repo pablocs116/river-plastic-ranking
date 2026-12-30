@@ -1741,12 +1741,13 @@ Stays a sensitivity: slope shift -0.0502 vs the 0.05 limit, not moved. Decisions
 `docs/v3_conversion/R5_ispra2024_addendum.md`. The paper draft text is updated; figures and maps are not regenerated; the
 Zenodo release (v3.1.0) still describes the 219-observation database.
 
-### 2026-12-30: R6, Tiber, Aarhus, Odaw full year and delta basins (branch r6-new-rivers-deltas)
+### 2026-12-30: R6, Tiber, Aarhus, Odaw full year and delta basins
 
 4 item-count rows; 239 observations, 39 sources, 104 rivers. Primary test unchanged (66 units, 1.028). Item set 96 -> 98 units:
 slope 0.978 -> 0.958 [0.86, 1.08]; with the three delta units (101) 0.965 [0.86, 1.09]. Shift vs the 66 units -0.071 / -0.063,
 further outside the 0.05 limit, so it stays a sensitivity. Decisions, results and caveats:
 `docs/v3_conversion/R6_new_rivers_deltas_addendum.md`; `scripts/v3_R6_deltas.py`, `results/v3_R6_deltas.md`.
 Built in the cloud without the gitignored inputs (trash wheels, HydroRIVERS, ERA5): the values of existing rows that need them were
-reused, and the Aarhus HydroRIVERS attributes are blank. **Before merging, run the pipeline once with the full data on the laptop.**
+reused, and the Aarhus HydroRIVERS attributes were blank. Rerun the same day on the laptop with the full data (97549cc):
+every fit reproduced, the Aarhus attributes are now filled.
 The paper draft, figures, maps and Zenodo are not updated.

@@ -96,4 +96,7 @@ Full table with every sensitivity: `results/v3_R6_deltas.md`.
 In the cloud, without the gitignored inputs. The trash-wheel rows, HydroRIVERS matches and ERA5 factors of existing rows were reused
 from the committed tables, and all older rows came out unchanged except the intended edits (Part 3, the Odaw variant). The Meijer value
 of outfall 25210 (Aarhus) was read from `recalibrated_emissions_v1.csv`, whose row alignment was checked on 174 matched rows; its
-HydroRIVERS attributes are blank. The pipeline should be run once with the full data before merging.
+HydroRIVERS attributes were blank.
+
+The full pipeline was then run on the laptop with all the raw data (97549cc). Every fit and unit value is identical. The default matching
+rule gives the same Aarhus outfall (25210) and fills its attributes (basin 336 km2); only `snap_km` and notes changed for the Tiber and Odaw rows.
