@@ -1,6 +1,6 @@
 # Measured river macroplastic fluxes: a harmonised, audited database and what it shows about global emission models
 
-*Working draft, methods and results, 2026-12-19 (§4.8, figures and Pacific share updated the same day). Database state: `observations_qc.csv` after the Hagenbeek et al. 2026 and ISPRA 2024 additions of 2026-12-28/29 (235
+*Working draft, methods and results, 2026-12-19 (§4.8, figures and Pacific share updated the same day). Database state: `observations_qc.csv` after the additions of 2026-12-28/30 (Hagenbeek et al. 2026, ISPRA 2024 and addendum R6; 239
 observations; primary model test 66 analysis units). Primary unit definition: visibility rule E0_mass_v2, item
 rows annualised with C3. Every number below is taken from a committed output file, named in brackets; re-check
 them after any data update (the Zenodo release v3.1.0 has the previous 219-observation state). Introduction and discussion are skeletons; see
@@ -13,15 +13,15 @@ them after any data update (the Zenodo release v3.1.0 has the previous 219-obser
 Global models of river plastic emission, such as Meijer et al. (2021), are used to rank rivers and to target
 clean-up and interception. Their calibration rests on few measurements: of the 64 calibration values in Meijer
 et al. (2021), 39 are model estimates and 25 are measurements from 12 countries. We compiled an open,
-harmonised and audited database of measured river macroplastic fluxes: 235 observations from 36 sources, 103
-rivers and 35 countries. Every value is traced to a page or table of its source, tagged by measurement method,
+harmonised and audited database of measured river macroplastic fluxes: 239 observations from 39 sources, 104
+rivers and 36 countries. Every value is traced to a page or table of its source, tagged by measurement method,
 converted to plastic mass per year in code, and matched to the river network and to the model outlets. Item
 counts were converted to mass, annual flux and visible-to-total flux with three pre-registered, model-blind
 rules. We then tested Meijer et al. (2021) and Lebreton et al. (2017) on 66 independent analysis units. Pooled,
 observed flux scales with Meijer's prediction with a slope close to one (0.99, 95 % CI 0.85–1.15), but observed
-values sit about three times below the model. Adding 30 units converted from item counts leaves the slope practically
-unchanged (0.98 [0.86–1.09] with 96 units, against 1.03 [0.89–1.19] for the same 66 units in the same unit table); we report
-them as a sensitivity because the shift misses our pre-set limit of 0.05 by 0.0002. This pooled agreement hides two effects. First, measurement method
+values sit about three times below the model. Adding 32 units converted from item counts gives a statistically
+indistinguishable slope (0.96 [0.86–1.08] with 98 units, against 1.03 [0.89–1.19] for the same 66 units in the same unit table); we
+report them as a sensitivity because the shift (−0.07) exceeds our pre-set limit of 0.05. This pooled agreement hides two effects. First, measurement method
 changes the measured flux by a factor of 4–40 on the same river: relative to the model, surface visual counts sit
 about 0.8 dex (×6) below other methods, and only about 0.1 dex of this gap is explained by submerged plastic.
 Second, within comparable data (Europe, surface counts) the slope is 0.70–0.74, the level expected if the model
@@ -92,7 +92,7 @@ Each site is snapped to HydroRIVERS (largest reach within 5 km; manual overrides
 outlet reach. Observations that cover several outlets (e.g. Jakarta canals) take sub-site coordinates from
 `multi_sites.csv` and are compared with the sum of the model over the union of their outfalls. Sites upstream of
 the mouth keep their upstream area fraction and distance to the mouth as covariates. Exclusions by design:
-sites inside multi-mouth deltas (Mekong, where HydroRIVERS routes the whole river down one distributary) and
+sites inside multi-mouth deltas (Mekong, where HydroRIVERS routes the whole river down one distributary; see §4.6 for a sensitivity) and
 channels below HydroRIVERS resolution. We do not use MERIT Hydro upstream area at the outfalls; it disagrees with
 HydroRIVERS (snapped ρ = 0.36).
 
@@ -196,18 +196,19 @@ seas to the Pacific; Malacca Strait and Arafura/Timor to the Indian Ocean).
 
 | | count |
 |---|---|
-| observations | 235 (185 primary, 33 upstream sites, 17 variants) |
-| sources | 36 |
-| rivers / countries | 103 / 35 |
-| method class | surface visual 133, collection devices 67, multi-depth 14, surface net 10, full-width net 6, camera 3, unknown 2 |
-| mass basis | weighed 95, converted from counts 60, items only 80 |
-| tier | A 71, B 54, C 110 |
+| observations | 239 (188 primary, 33 upstream sites, 18 variants) |
+| sources | 39 |
+| rivers / countries | 104 / 36 |
+| method class | surface visual 135, collection devices 69, multi-depth 14, surface net 10, full-width net 6, camera 3, unknown 2 |
+| mass basis | weighed 95, converted from counts 60, items only 84 |
+| tier | A 71, B 54, C 114 |
 | primary model test | 89 observations → **66 units**, 57 rivers, 26 countries, 18 sources, 12 censored |
-| item-derived sensitivity | + 57 item rows → 30 units (3 lower bounds), 96 units in total |
+| item-derived sensitivity | + 60 item rows → 32 units (4 lower bounds), 98 units in total |
+| delta sensitivity | + 3 delta units (Mekong, Red River, Po; all lower bounds), 101 units in total |
 
 *Table 1 (to format).* Figure 1: map of observations by method (`results/figures/v3/fig1_observation_map.png`).
 The interactive map is published separately. Release: Zenodo 10.5281/zenodo.25418308 (v3.1.0, 219 observations, before the
-Hagenbeek et al. 2026 and ISPRA 2024 rows; CC BY 4.0; first release v3.0.0, 10.5281/zenodo.24983625).
+Hagenbeek et al. 2026, ISPRA 2024 and R6 rows; CC BY 4.0; first release v3.0.0, 10.5281/zenodo.24983625).
 
 ---
 
@@ -305,11 +306,11 @@ Read as noise, Lebreton's per-river error is 1.2–1.3 dex. The two models agree
 
 ### 4.6 Item-count rivers (sensitivity)
 
-The 57 item-count rows, converted with C3, B1 and E0_mass_v2, add 30 units, mostly tropical Asian and Italian rivers.
-They sit at the level of weighed data relative to Meijer (class offset vs weighed +0.02 ± 0.23 dex with C3; −0.26 ± 0.28
+The 60 item-count rows, converted with C3, B1 and E0_mass_v2 (visual rows only), add 32 units, mostly tropical Asian and Italian rivers.
+They sit at the level of weighed data relative to Meijer (class offset vs weighed +0.03 ± 0.22 dex with C3; −0.26 ± 0.28
 with C1 before the Hagenbeek et al. 2026 unit), so item mass resolves most of the old gap between converted and weighed values. They do not degrade rank
-agreement (Spearman over all units 0.773 → 0.806 with C3). With these units the pooled slope is **0.98 [0.86, 1.09]**
-(96 units, 15 censored), against 1.03 [0.89, 1.19] for the same 66-unit baseline built the same way
+agreement (Spearman over all units 0.773 → 0.807 with C3). With these units the pooled slope is **0.96 [0.86, 1.08]**
+(98 units, 16 censored), against 1.03 [0.89, 1.19] for the same 66-unit baseline built the same way
 [`results/v3_U3_tobit_C3.md`]. *(Note: the U3 unit table aggregates slightly differently from §4.1, hence 1.03
 here vs 0.99 there; the shift with items is what matters.)*
 
@@ -322,11 +323,22 @@ both frozen promotion thresholds were missed by about 0.01 dex (slope shift −0
 threshold (−0.073) but not the shift (−0.053), and that addition was not blind; its choices follow existing rules, and correcting it for tides or removing
 rubber items leaves the slope at 0.97 (`R4_hagenbeek2026_addendum.md`).
 Ten Italian rivers with a full year of visual counts (ISPRA 2024; 0.1–12 t/yr) were then added under the same rules, with the
-Tiber (minor distributary) and the Po (delta) left out. The trend disappears (+0.04) and the slope shift is −0.0502, which
-misses the 0.05 limit by 0.0002. The two fits are statistically indistinguishable (0.98 [0.86, 1.09] and 1.03 [0.89, 1.19])
-and support the same conclusion, but the limit was set in advance, so **the 66-unit fit stays primary and the 96-unit fit is the main sensitivity.** Including the Po,
+Tiber (minor distributary) and the Po (delta) left out. With these 96 units the trend disappears (+0.04) and the slope is 0.98 [0.86, 1.09], a shift of −0.0502 that
+misses the 0.05 limit by 0.0002. Including the Po,
 correcting two tidal sites or using a lighter item mass moves the slope between 0.97 and 1.00 (`R5_ispra2024_addendum.md`).
-The thresholds were not relaxed after seeing the result.
+A last batch, with its rules committed before the fit (`R6_new_rivers_deltas_addendum.md`), added the Tiber (both mouths, 18.8 t/yr), the
+Aarhus River (a boom, lower bound) and a full year of counts for the Odaw, which replaces a December-only value and lowers it from 407 to
+98 t/yr. The trend stays absent (+0.02), but the slope falls to 0.96 and the shift grows to −0.071. The two fits are statistically
+indistinguishable (0.96 [0.86, 1.08] and 1.03 [0.89, 1.19]) and support the same conclusion, but the limit was set in advance and is not
+met, so **the 66-unit fit stays primary and the 98-unit fit is the main sensitivity.** The thresholds were not relaxed after seeing
+the result.
+
+**Delta basins.** Sites above or inside a multi-mouth delta cannot be matched to one outlet. As a further sensitivity we compared three of
+them with the sum of all Meijer outlets of the delta, treating the measurement as a lower bound because it misses the plastic that enters
+downstream. The measured flux is 73 % of the model sum in the Mekong (1,385 of 1,898 t/yr), 94 % in the Po (6.3 of 6.7 t/yr) and 2 % in
+the Red River (89 of 4,701 t/yr). With them the slope is 0.97 [0.86, 1.09] (101 units, 19 censored), and between 0.95 and 0.97 over the
+six pre-set variants [`results/v3_R6_deltas.md`]. The Red River and Po units are not independent of older weighed units on outlets of the same deltas,
+and 96 % of the Mekong value comes from one wet-season net campaign.
 
 Same-outfall pairs of item-derived and weighed values (no model involved) differ by a median of −0.06 dex with
 C3 (−0.46 with C1), but there are only four (Saigon −0.50, Rhine +0.39, Ciliwung +1.72, Citarum −2.02).
@@ -335,12 +347,12 @@ C3 (−0.46 with C1), but there are only four (Saigon −0.50, Rhine +0.39, Cili
 
 | basin | without items: n (censored), slope | with items: n (censored), slope |
 |---|---|---|
-| Atlantic | 48 (3), 0.86 [0.62, 1.17] | 66 (6), 0.86 [0.66, 1.08] |
+| Atlantic | 48 (3), 0.86 [0.62, 1.17] | 68 (7), 0.82 [0.66, 1.02] |
 | Pacific | 15 (7), 0.34 [−0.36, 1.28] | 25 (7), 0.59 [0.02, 1.53] |
 
 [`results/v3_U3_tobit_C3.md`]. Pacific-draining rivers carry more than half of Meijer's modelled emission (56 % of the 31,819 outlets' emission
 with `scripts/v3_ocean.py`, from 52 % of outlets), but only 15 measured units, 7 of them lower bounds. The Pacific slope is undetermined even with
-the item units. Appendix A asks whether satellite remote sensing can fill this gap; it cannot at present.
+the item units, and with the Mekong and Red River deltas (0.60 [0.17, 1.44], 27 units). Appendix A asks whether satellite remote sensing can fill this gap; it cannot at present.
 
 ### 4.8 Within-campaign ranks, transferable accuracy and retention
 
@@ -394,7 +406,7 @@ the item units. Appendix A asks whether satellite remote sensing can fill this g
   established.
 - One source (RIMMEL/Stibora) supplies 28 of 66 units; its removal changes the pooled slope from 0.99 to 0.77.
 - Item-derived values carry about 0.8 dex of uncertainty each; item mass (σ 0.57 dex) dominates.
-- The Hagenbeek et al. 2026 and ISPRA 2024 units were added after the first results were known. Their choices follow existing
+- The Hagenbeek et al. 2026, ISPRA 2024 and R6 units were added after the first results were known. Their choices follow existing
   rules and were written down before each fit, but they were not (or only partly) blind.
 - C3 for item rows is a declared deviation from the frozen annualisation rule.
 - Two models only (Mai et al. 2020 per-basin values are not public).

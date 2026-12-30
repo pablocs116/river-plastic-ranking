@@ -74,6 +74,7 @@ Full table with every sensitivity: `results/v3_R6_deltas.md`.
 
 - The primary result does not change. The item set moves **further from** the 0.05 limit, so it stays a sensitivity.
 - Over the six sensitivities of (d) the slope is 0.946 to 0.973 and the shift -0.055 to -0.083: none meets the limit.
+- Excess trend of the item units (limit 0.10): +0.044 -> +0.020 dex per decade with Part 1, so the trend limit is met.
 - Pacific: 0.588 [0.019, 1.532] -> 0.604 [0.165, 1.442] with the Mekong and the Red River. Still undetermined.
 - Tiber 18.8 t/yr against 34.4 in the model (ratio 0.55). Aarhus: ratio 0.95 (lower bound). Odaw: 98 t/yr with the full year against
   407 with December 2021 alone, ratio 0.08 (it was 0.31).

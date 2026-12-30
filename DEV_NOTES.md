@@ -1750,4 +1750,4 @@ further outside the 0.05 limit, so it stays a sensitivity. Decisions, results an
 Built in the cloud without the gitignored inputs (trash wheels, HydroRIVERS, ERA5): the values of existing rows that need them were
 reused, and the Aarhus HydroRIVERS attributes were blank. Rerun the same day on the laptop with the full data (97549cc):
 every fit reproduced, the Aarhus attributes are now filled.
-The paper draft, figures, maps and Zenodo are not updated.
+The paper draft text is updated; figures, maps and Zenodo are not.
